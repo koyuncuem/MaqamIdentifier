@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Makam Identifier",
+  "schemaVersion": 1,
+  "description": "Live Turkish makam identifier: captures the microphone, tracks pitch with the YIN algorithm, builds a 1-cent pitch-class histogram, and matches it against 13 makam templates in the 53-comma (AEU) system with automatic karar detection.",
+  "mcpTools": [],
+  "mcpServerNames": []
+}
+</script>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Makam Tanıyıcı">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>Makam Tanıyıcı — Maqam Identifier</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b23; --panel2:#1c232e; --line:#28313f;
+    --text:#e8e6e0; --muted:#8b94a3; --gold:#d4a94e; --gold2:#f0c96e;
+    --teal:#4ec9b0; --red:#e06c75; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 50% -100px,#182030 0%,var(--bg) 60%);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+    padding:calc(28px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header{text-align:center;margin-bottom:26px}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:600;
+    font-size:clamp(26px,4.5vw,38px);letter-spacing:.5px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);margin-top:6px;font-size:14px}
+
+  .controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:18px 0 8px;flex-wrap:wrap}
+  #micBtn{
+    width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);
+    background:linear-gradient(180deg,#232c3a,#161b23);color:var(--gold2);
+    font-size:34px;cursor:pointer;transition:all .25s;box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;
+  }
+  #micBtn:hover{transform:scale(1.05)}
+  #micBtn.listening{border-color:var(--red);color:var(--red);animation:pulse 1.6s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(224,108,117,.45)}
+    70%{box-shadow:0 0 0 22px rgba(224,108,117,0)}
+    100%{box-shadow:0 0 0 0 rgba(224,108,117,0)}
+  }
+  .btn2{
+    background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+    border-radius:10px;padding:10px 16px;font-size:13px;cursor:pointer;transition:all .2s;
+  }
+  .btn2:hover{color:var(--text);border-color:var(--gold)}
+  .statusline{text-align:center;color:var(--muted);font-size:13px;min-height:20px;margin-bottom:14px}
+  .statusline b{color:var(--gold2);font-weight:600}
+
+  .live{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;
+  }
+  .tile{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;text-align:center;
+  }
+  .tile .lab{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+  .tile .val{font-size:22px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+  .tile .val small{font-size:12px;color:var(--muted);font-weight:400}
+  #levelBarWrap{height:8px;background:#0b0e13;border-radius:4px;margin-top:12px;overflow:hidden}
+  #levelBar{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .1s}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:18px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .card h2{
+    font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);
+    font-weight:600;margin-bottom:12px;
+  }
+  canvas{width:100%;height:200px;display:block;border-radius:8px}
+
+  .rank-row{display:flex;align-items:center;gap:12px;padding:7px 2px}
+  .rank-name{width:200px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rank-name small{color:var(--muted)}
+  .rank-barwrap{flex:1;height:14px;background:#0b0e13;border-radius:7px;overflow:hidden}
+  .rank-bar{height:100%;border-radius:7px;background:linear-gradient(90deg,#3d4c63,#5a6d8c);transition:width .4s}
+  .rank-row.top .rank-bar{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+  .rank-score{width:52px;text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .rank-row.top .rank-score{color:var(--gold2)}
+
+  #verdict{display:none}
+  #verdict.show{display:block;animation:fadein .5s}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .verdict-main{
+    text-align:center;padding:10px 0 16px;
+  }
+  .verdict-makam{
+    font-family:Georgia,serif;font-size:clamp(30px,6vw,44px);
+    background:linear-gradient(180deg,var(--gold2),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .verdict-meta{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.7}
+  .verdict-meta b{color:var(--text)}
+  .verdict-desc{
+    margin-top:12px;padding:12px 16px;background:var(--panel2);border-radius:10px;
+    font-size:13.5px;color:#c6ccd6;line-height:1.65;text-align:left;
+  }
+  .runners{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+  .runners b{color:var(--text)}
+
+  #errBox{
+    display:none;background:#2a1a1c;border:1px solid #5c3438;color:#f0b6bb;
+    border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.6;margin-bottom:14px;
+  }
+  .about{font-size:13px;color:var(--muted);line-height:1.7}
+  .about b{color:#c6ccd6}
+  .hint{color:var(--muted);font-size:13px;text-align:center;padding:18px 0}
+
+  /* phone layout */
+  @media (max-width:480px){
+    .live{gap:8px}
+    .tile{padding:10px 8px}
+    .tile .val{font-size:16px}
+    .rank-name{width:138px;font-size:12.5px}
+    .rank-name small{display:block;font-size:10.5px}
+    .rank-score{width:38px;font-size:12px}
+    #micBtn{width:84px;height:84px;font-size:30px}
+    canvas{height:150px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Makam Tanıyıcı</h1>
+    <div class="sub">Listens through your microphone and identifies the Turkish makam · 53-comma pitch analysis</div>
+  </header>
+
+  <div id="errBox"></div>
+
+  <div class="controls">
+    <button class="btn2" id="resetBtn" title="Clear collected data">↺ Reset</button>
+    <button id="micBtn" title="Start / stop listening">🎙</button>
+    <button class="btn2" id="finishBtn" title="Stop and give final verdict" disabled>✓ Verdict</button>
+  </div>
+  <div class="statusline" id="status">Press the microphone to start listening.</div>
+
+  <div class="live">
+    <div class="tile">
+      <div class="lab">Pitch</div>
+      <div class="val" id="pitchVal">—</div>
+    </div>
+    <div class="tile">
+      <div class="lab">Voiced audio</div>
+      <div class="val" id="timeVal">0.0<small> s</small></div>
+    </div>
+    <div class="tile">
+      <div class="lab">Input level</div>
+      <div class="val" id="lvlVal" style="font-size:14px;color:var(--muted)">quiet</div>
+      <div id="levelBarWrap"><div id="levelBar"></div></div>
+    </div>
+  </div>
+
+  <div class="card" id="verdict">
+    <h2>Final verdict</h2>
+    <div class="verdict-main">
+      <div class="verdict-makam" id="vMakam">—</div>
+      <div class="verdict-meta" id="vMeta"></div>
+      <div class="verdict-desc" id="vDesc"></div>
+      <div class="runners" id="vRunners"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pitch-class distribution <span style="color:#5a6d8c">— your audio</span> · <span style="color:var(--gold)">— best makam template</span></h2>
+    <canvas id="histCanvas" width="1600" height="400"></canvas>
+  </div>
+
+  <div class="card">
+    <h2>Live makam ranking</h2>
+    <div id="rankList"><div class="hint">Play or sing a melody — the ranking appears after ~5 seconds of voiced audio.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>How it works & limits</h2>
+    <div class="about">
+      The app tracks the fundamental pitch of what it hears (YIN algorithm), folds every note into one octave
+      at 1-cent resolution, and builds a pitch-class histogram. That histogram is cross-correlated against
+      theoretical interval templates of <b>13 common makam families</b> (Arel–Ezgi–Uzdilek, 53-comma system)
+      over every possible tonic, so it also finds the <b>karar (tonic)</b>. When you press <b>Verdict</b>,
+      the note you ended on is used as a karar prior — in makam music the melody characteristically resolves
+      to the karar.
+      <br><br>
+      <b>For best results:</b> use a solo melodic instrument or voice (ney, ud, kanun, keman, tanbur…), play
+      20–60 seconds, end the phrase on the karar, and keep background noise low. Heavy polyphony, percussion,
+      or reverb degrade pitch tracking. Makams that share the same scale but differ only in melodic direction
+      (seyir) — e.g. Uşşak vs. Beyati vs. Muhayyer — are reported as a family, since a histogram cannot see seyir.
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= Makam templates (Arel–Ezgi–Uzdilek, Holdrian commas) ================ */
+const HC = 1200/53; // one Holdrian comma in cents
+// deg: [comma position within octave, emphasis weight]
+const MAKAMS = [
+  {name:"Rast", deg:[[0,1],[9,.6],[17,.6],[22,.55],[31,.9],[40,.5],[48,.3],[44,.25]],
+   desc:"Rast pentachord + Rast tetrachord. Bright, majestic character; uses eviç ascending and acem descending. Güçlü on neva (5th)."},
+  {name:"Uşşak · Beyati", deg:[[0,1],[7,.6],[13,.55],[22,.9],[31,.5],[35,.4],[44,.35]],
+   desc:"Uşşak tetrachord + Buselik pentachord on neva. The segah degree is sung noticeably flat of a major second + comma. Warm, devotional character; güçlü on neva."},
+  {name:"Hüseyni · Muhayyer", deg:[[0,1],[8,.55],[13,.5],[22,.6],[31,.9],[39,.45],[44,.35]],
+   desc:"Hüseyni pentachord + Uşşak tetrachord on hüseyni. Open, pastoral Anatolian character; güçlü on hüseyni (5th)."},
+  {name:"Hicaz", deg:[[0,1],[5,.55],[17,.65],[22,.9],[31,.6],[39,.3],[35,.3],[44,.35]],
+   desc:"Hicaz tetrachord (with its signature augmented second) + Rast/Buselik pentachord on neva. Covers the Hicaz family (Hicaz, Hümâyun, Uzzâl). Güçlü on neva."},
+  {name:"Kürdî · Muhayyerkürdi", deg:[[0,1],[4,.6],[13,.55],[22,.9],[31,.5],[35,.4],[44,.35]],
+   desc:"Kürdî tetrachord + Buselik pentachord — close to the Phrygian colour. Güçlü on neva."},
+  {name:"Nihavend · Buselik", deg:[[0,1],[9,.6],[13,.6],[22,.6],[31,.9],[35,.45],[44,.35],[48,.2]],
+   desc:"Buselik pentachord + Kürdî/Hicaz tetrachord — close to the Western minor. Nihavend sits on rast, Buselik on dügah; the interval structures are the same. Güçlü on neva (5th)."},
+  {name:"Segâh", deg:[[0,1],[5,.55],[14,.75],[23,.5],[31,.55],[36,.4],[45,.3]],
+   desc:"Segâh tetrachord; karar on the segah degree itself (a comma-flat third). Spiritual, plaintive character; güçlü on neva."},
+  {name:"Hüzzam", deg:[[0,1],[5,.6],[14,.75],[19,.65],[31,.5],[36,.4],[45,.3]],
+   desc:"Hüzzam pentachord on segah with the striking hisar–eviç augmented second. Deeply expressive; a favourite of classical vocal repertoire. Güçlü on neva."},
+  {name:"Saba", deg:[[0,1],[8,.6],[13,.8],[18,.7],[30,.45],[35,.4],[44,.3]],
+   desc:"Saba tetrachord with its haunting low fourth degree (hicaz). Melancholic, prayerful character; güçlü on çargah (3rd)."},
+  {name:"Mahur", deg:[[0,1],[9,.6],[18,.6],[22,.55],[31,.9],[40,.45],[49,.35]],
+   desc:"Mahur is the bright counterpart of Rast with a raised seventh — close to the Western major. Güçlü on neva."},
+  {name:"Karcığar", deg:[[0,1],[8,.6],[13,.55],[22,.85],[27,.6],[39,.4],[44,.3]],
+   desc:"Uşşak tetrachord + Hicaz pentachord on neva. Lively, folk-flavoured; frequent in oyun havası. Güçlü on neva."},
+  {name:"Hicazkâr", deg:[[0,1],[5,.6],[17,.6],[22,.85],[31,.6],[36,.4],[48,.35]],
+   desc:"Zirgüleli Hicaz on rast: Hicaz pentachord + Hicaz tetrachord — two augmented seconds. Ornate, courtly character. Güçlü on neva."},
+  {name:"Nikriz", deg:[[0,1],[9,.6],[13,.6],[26,.65],[31,.9],[40,.4],[48,.3]],
+   desc:"Nikriz pentachord (with augmented second between 3rd and 4th degrees) + Rast tetrachord. Common in folk and Rumeli repertoire. Güçlü on neva."},
+];
+
+const BINS = 1200;              // 1-cent resolution, folded octave
+const TEMPLATE_SIGMA = 18;      // cents
+const HIST_SIGMA = 12;          // cents
+const SHIFT_STEP = 4;           // cents, tonic search step
+const MIN_VOICED_SEC = 5;
+
+/* Build unit-norm circular templates */
+function gaussianCircle(bins, center, sigma, amp, out){
+  const w = Math.ceil(sigma*4);
+  for(let d=-w; d<=w; d++){
+    const i = ((Math.round(center)+d)%bins+bins)%bins;
+    out[i] += amp*Math.exp(-(d*d)/(2*sigma*sigma));
+  }
+}
+MAKAMS.forEach(m=>{
+  const t = new Float32Array(BINS);
+  m.deg.forEach(([c,w])=>gaussianCircle(BINS, c*HC, TEMPLATE_SIGMA, w, t));
+  let n=0; for(let i=0;i<BINS;i++) n+=t[i]*t[i];
+  n=Math.sqrt(n)||1; for(let i=0;i<BINS;i++) t[i]/=n;
+  m.tmpl = t;
+});
+
+/* ================= Audio & pitch tracking ================ */
+let audioCtx=null, analyser=null, mediaStream=null;
+let listening=false, rafId=null, scoreTimer=null;
+const FFT = 4096;
+let timeBuf=null;
+
+const hist = new Float32Array(BINS);      // accumulated pitch-class histogram (cents rel. to C)
+let voicedTime = 0;                        // seconds of voiced audio collected
+let lastFrameT = 0;
+const recentNotes = [];                    // {t, cents} for karar detection
+let lastScores = [];                       // latest ranking
+
+const $ = id=>document.getElementById(id);
+const NOTE_NAMES = ["Do","Do♯","Re","Re♯","Mi","Fa","Fa♯","Sol","Sol♯","La","La♯","Si"];
+
+/* Perde table — AEU positions folded to one octave, cents relative to Do (çargah).
+   major:true perdeler get the prominent row on the histogram axis. */
+const PERDES = [
+  [0,   "Çargah",             true ],
+  [91,  "Nim Hicaz",          false],
+  [113, "Hicaz",              false],
+  [204, "Neva",               true ],
+  [294, "Nim Hisar",          false],
+  [317, "Hisar",              false],
+  [408, "Hüseyni",            true ],
+  [498, "Acem",               true ],
+  [589, "Eviç",               true ],
+  [679, "Mahur",              false],
+  [702, "Rast · Gerdaniye",   true ],
+  [792, "Nim Zirgüle",        false],
+  [815, "Zirgüle · Şehnaz",   false],
+  [906, "Dügah · Muhayyer",   true ],
+  [997, "Kürdi · Sünbüle",    false],
+  [1087,"Segah",              true ],
+  [1109,"Buselik",            false],
+];
+
+function noteName(foldedCents){
+  const st = Math.round(foldedCents/100)%12;
+  let dev = foldedCents - Math.round(foldedCents/100)*100;
+  dev = Math.round(dev);
+  const idx = (st+12)%12;
+  return NOTE_NAMES[idx] + (dev===0?"":(dev>0?`+${dev}¢`:`${dev}¢`));
+}
+
+function perdeOf(foldedCents, short){
+  let best=null, bd=1e9;
+  for(const [c,name] of PERDES.map(p=>[p[0],p[1]])){
+    const d=circDist(foldedCents,c);
+    if(d<bd){bd=d;best=name;}
+  }
+  if(short) best = best.split(" · ")[0];
+  return bd<=45 ? best : "≈"+best;
+}
+
+/* YIN pitch detector */
+function detectPitch(buf, sr){
+  const n = buf.length;
+  let rms=0; for(let i=0;i<n;i++) rms+=buf[i]*buf[i];
+  rms = Math.sqrt(rms/n);
+  if(rms < 0.008) return {rms, freq:null};
+
+  const maxTau = Math.min(Math.floor(sr/60), n>>1);   // down to 60 Hz
+  const minTau = Math.max(2, Math.floor(sr/1200));    // up to 1200 Hz
+  const win = n - maxTau;
+  const d = new Float32Array(maxTau+1);
+  for(let tau=minTau; tau<=maxTau; tau++){
+    let sum=0;
+    for(let i=0;i<win;i++){ const df=buf[i]-buf[i+tau]; sum+=df*df; }
+    d[tau]=sum;
+  }
+  // cumulative-mean-normalized difference
+  const cmnd = new Float32Array(maxTau+1);
+  let run=0;
+  for(let tau=minTau;tau<=maxTau;tau++){ run+=d[tau]; cmnd[tau]= run>0 ? d[tau]*(tau-minTau+1)/run : 1; }
+  const TH=0.15;
+  let tauEst=-1;
+  for(let tau=minTau+1;tau<maxTau;tau++){
+    if(cmnd[tau]<TH){
+      while(tau+1<maxTau && cmnd[tau+1]<cmnd[tau]) tau++;
+      tauEst=tau; break;
+    }
+  }
+  if(tauEst<0) return {rms, freq:null};
+  // parabolic interpolation
+  const a=cmnd[tauEst-1], b=cmnd[tauEst], c=cmnd[tauEst+1];
+  const denom = a - 2*b + c;
+  const shift = denom!==0 ? 0.5*(a-c)/denom : 0;
+  const tau = tauEst + Math.max(-1,Math.min(1,shift));
+  return {rms, freq: sr/tau, clarity: 1-b};
+}
+
+function centsFromC(freq){
+  // cents relative to C (fold to octave)
+  const c = 1200*Math.log2(freq/261.6256);
+  return ((c%1200)+1200)%1200;
+}
+
+/* frame loop */
+function frameLoop(ts){
+  if(!listening) return;
+  rafId = requestAnimationFrame(frameLoop);
+  const now = performance.now()/1000;
+  if(now - lastFrameT < 0.045) return;   // ~22 fps analysis
+  const dt = Math.min(now-lastFrameT, 0.1);
+  lastFrameT = now;
+
+  analyser.getFloatTimeDomainData(timeBuf);
+  const {rms, freq, clarity} = detectPitch(timeBuf, audioCtx.sampleRate);
+
+  // level UI
+  const pct = Math.min(100, rms*900);
+  $("levelBar").style.width = pct+"%";
+  $("lvlVal").textContent = rms<0.008 ? "quiet" : (rms<0.05?"ok":"strong");
+
+  if(freq && clarity > 0.6){
+    const fc = centsFromC(freq);
+    const w = dt * Math.min(1, clarity);
+    gaussianCircle(BINS, fc, 4, w, hist);   // tiny spread for tuning jitter
+    voicedTime += dt;
+    recentNotes.push({t:now, c:fc});
+    if(recentNotes.length>400) recentNotes.splice(0, recentNotes.length-400);
+    $("pitchVal").innerHTML = `${noteName(fc)}<br><small>${perdeOf(fc,true)} · ${freq.toFixed(1)} Hz</small>`;
+    $("timeVal").innerHTML = voicedTime.toFixed(1)+"<small> s</small>";
+  } else {
+    $("pitchVal").textContent = "—";
+  }
+}
+
+/* smoothing */
+function smoothCircular(src, sigma){
+  const w = Math.ceil(sigma*3);
+  const kern = new Float32Array(2*w+1);
+  let ks=0;
+  for(let d=-w;d<=w;d++){ kern[d+w]=Math.exp(-(d*d)/(2*sigma*sigma)); ks+=kern[d+w]; }
+  for(let i=0;i<kern.length;i++) kern[i]/=ks;
+  const out = new Float32Array(src.length);
+  const n=src.length;
+  for(let i=0;i<n;i++){
+    let s=0;
+    for(let d=-w;d<=w;d++) s += src[((i+d)%n+n)%n]*kern[d+w];
+    out[i]=s;
+  }
+  return out;
+}
+
+/* score all makams over all tonic shifts */
+function scoreAll(){
+  if(voicedTime < 0.5) return null;
+  const sm = smoothCircular(hist, HIST_SIGMA);
+  let hn=0; for(let i=0;i<BINS;i++) hn+=sm[i]*sm[i];
+  hn=Math.sqrt(hn)||1;
+  const results = MAKAMS.map(m=>{
+    let best=-1, bestShift=0;
+    const t=m.tmpl;
+    for(let s=0;s<BINS;s+=SHIFT_STEP){
+      let dot=0;
+      for(let i=0;i<BINS;i+=2){                 // stride 2: 2x faster, negligible loss
+        dot += t[i]*sm[(i+s)%BINS];
+      }
+      if(dot>best){best=dot;bestShift=s;}
+    }
+    // refine shift ±SHIFT_STEP at full stride 1 (true cosine)
+    let ref=-1, refS=bestShift;
+    for(let s=bestShift-SHIFT_STEP;s<=bestShift+SHIFT_STEP;s++){
+      const ss=((s%BINS)+BINS)%BINS;
+      let dot=0;
+      for(let i=0;i<BINS;i++) dot+=t[i]*sm[(i+ss)%BINS];
+      if(dot>ref){ref=dot;refS=ss;}
+    }
+    return {m, score:ref/hn, tonic:refS};
+  });
+  results.sort((a,b)=>b.score-a.score);
+  return {results, smoothed:sm};
+}
+
+/* karar (final-note) prior */
+function kararCents(){
+  if(!recentNotes.length) return null;
+  const tEnd = recentNotes[recentNotes.length-1].t;
+  const tail = recentNotes.filter(r=>tEnd - r.t <= 1.6).map(r=>r.c);
+  if(tail.length < 5) return null;
+  // circular median via best angular mean
+  let sx=0, sy=0;
+  tail.forEach(c=>{const a=c/1200*2*Math.PI; sx+=Math.cos(a); sy+=Math.sin(a);});
+  let ang=Math.atan2(sy,sx); if(ang<0)ang+=2*Math.PI;
+  return ang/(2*Math.PI)*1200;
+}
+function circDist(a,b){const d=Math.abs(a-b)%1200;return Math.min(d,1200-d);}
+
+/* ================= UI updates ================ */
+function updateRanking(final){
+  const res = scoreAll();
+  if(!res) return;
+  let {results} = res;
+
+  if(final){
+    const kc = kararCents();
+    if(kc!==null){
+      results = results.map(r=>{
+        const d = circDist(kc, r.tonic);
+        const bonus = Math.exp(-(d*d)/(2*30*30))*0.30;
+        return {...r, score:r.score*(1+bonus), kararMatch:d<45};
+      });
+      results.sort((a,b)=>b.score-a.score);
+    }
+  }
+  lastScores = results;
+
+  if(voicedTime < MIN_VOICED_SEC && !final){
+    $("rankList").innerHTML =
+      `<div class="hint">Collecting… ${voicedTime.toFixed(1)} / ${MIN_VOICED_SEC} s of voiced audio needed.</div>`;
+    drawHist(res.smoothed, null);
+    return;
+  }
+
+  const maxS = results[0].score || 1;
+  $("rankList").innerHTML = results.slice(0,8).map((r,i)=>`
+    <div class="rank-row ${i===0?'top':''}">
+      <div class="rank-name">${r.m.name} <small>karar ${noteName(r.tonic)} · ${perdeOf(r.tonic,true)}</small></div>
+      <div class="rank-barwrap"><div class="rank-bar" style="width:${(r.score/maxS*100).toFixed(1)}%"></div></div>
+      <div class="rank-score">${(r.score*100).toFixed(0)}</div>
+    </div>`).join("");
+
+  drawHist(res.smoothed, results[0]);
+}
+
+function drawHist(sm, top){
+  const cv=$("histCanvas"), ctx=cv.getContext("2d");
+  const W=cv.width, H=cv.height;
+  const yBase=H-72, yTop=18;               // chart area
+  ctx.clearRect(0,0,W,H);
+
+  // semitone grid + Turkish solfège row
+  ctx.font="20px sans-serif"; ctx.textAlign="center";
+  for(let s=0;s<12;s++){
+    const x=s*100/1200*W;
+    ctx.strokeStyle="#222b38";
+    ctx.beginPath();ctx.moveTo(x,yTop-10);ctx.lineTo(x,yBase);ctx.stroke();
+    ctx.fillStyle="#5b6575";
+    ctx.fillText(NOTE_NAMES[s], x+W/24, H-48);
+  }
+
+  // perde row (AEU positions)
+  const MINOR_LABELED = new Set([113,317,815,997]);
+  for(const [c,name,major] of PERDES){
+    const x=c/1200*W;
+    ctx.strokeStyle = major ? "rgba(212,169,78,.45)" : "rgba(90,109,140,.35)";
+    ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(x,yBase);ctx.lineTo(x,yBase+12);ctx.stroke();
+    if(major || MINOR_LABELED.has(c)){
+      ctx.fillStyle = major ? "#c9a558" : "#6b7484";
+      ctx.font = major ? "600 19px Georgia,serif" : "15px sans-serif";
+      ctx.textAlign = x<24 ? "left" : (x>W-60 ? "right" : "center");
+      ctx.fillText(name.split(" · ")[0], x, H-14);
+    }
+  }
+  ctx.textAlign="center";
+
+  let mx=0; for(let i=0;i<BINS;i++) mx=Math.max(mx,sm[i]);
+  if(mx>0){
+    ctx.beginPath();
+    for(let i=0;i<BINS;i++){
+      const x=i/BINS*W, y=yBase-(sm[i]/mx)*(yBase-yTop);
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.strokeStyle="#5a6d8c"; ctx.lineWidth=3; ctx.stroke();
+    ctx.lineTo(W,yBase);ctx.lineTo(0,yBase);ctx.closePath();
+    ctx.fillStyle="rgba(90,109,140,.18)";ctx.fill();
+  }
+  if(top){
+    const t=top.m.tmpl, s=top.tonic;
+    let tm=0;for(let i=0;i<BINS;i++)tm=Math.max(tm,t[i]);
+    ctx.beginPath();
+    for(let i=0;i<BINS;i++){
+      const v=t[((i - s)%BINS+BINS)%BINS];   // hist bin i ↔ template index (i − tonic)
+      const x=i/BINS*W, y=yBase-(v/tm)*(yBase-yTop);
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.strokeStyle="rgba(212,169,78,.9)"; ctx.lineWidth=2.5;
+    ctx.setLineDash([8,6]); ctx.stroke(); ctx.setLineDash([]);
+    // tonic (karar) marker
+    const tx=top.tonic/BINS*W;
+    ctx.strokeStyle="#d4a94e"; ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(tx,10);ctx.lineTo(tx,yBase);ctx.stroke();
+    ctx.fillStyle="#f0c96e"; ctx.font="18px sans-serif";
+    ctx.fillText("karar", tx, 30);
+  }
+}
+
+function showVerdict(){
+  if(!lastScores.length || voicedTime < 2){
+    $("status").innerHTML = "Not enough voiced audio for a verdict — play a bit longer.";
+    return;
+  }
+  updateRanking(true);
+  const [r1,r2,r3] = lastScores;
+  const margin = r2 ? (r1.score-r2.score)/r1.score : 1;
+  const quality = Math.min(0.99, r1.score);
+  const conf = Math.round(100*Math.max(0.05, Math.min(0.97, quality*0.55 + margin*1.8)));
+  $("vMakam").textContent = r1.m.name;
+  $("vMeta").innerHTML =
+    `Karar (tonic): <b>${noteName(r1.tonic)} — ${perdeOf(r1.tonic)} perdesi</b> · Template match: <b>${(r1.score*100).toFixed(0)}%</b> · Confidence: <b>${conf}%</b>` +
+    (r1.kararMatch ? ` · <b style="color:var(--teal)">phrase ended on the karar ✓</b>` : ``);
+  $("vDesc").textContent = r1.m.desc;
+  $("vRunners").innerHTML = (r2?`Also plausible: <b>${r2.m.name}</b> (${(r2.score*100).toFixed(0)})`:"")+
+    (r3?` · <b>${r3.m.name}</b> (${(r3.score*100).toFixed(0)})`:"");
+  $("verdict").classList.add("show");
+  $("verdict").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+/* ================= Start / stop ================ */
+async function start(){
+  $("errBox").style.display="none";
+  try{
+    mediaStream = await navigator.mediaDevices.getUserMedia({
+      audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}
+    });
+  }catch(e){
+    $("errBox").style.display="block";
+    $("errBox").innerHTML = `<b>Microphone unavailable.</b> ${e.name}: ${e.message}<br><br>
+      If you're viewing this inside a preview pane, the sandbox may block mic access —
+      <b>download the file and open it directly in Chrome/Edge/Safari</b> (double-click it), then allow the microphone.
+      The page must be opened as a local file or over HTTPS.`;
+    return;
+  }
+  audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  const src = audioCtx.createMediaStreamSource(mediaStream);
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = FFT;
+  src.connect(analyser);
+  timeBuf = new Float32Array(FFT);
+  listening = true;
+  lastFrameT = performance.now()/1000;
+  $("micBtn").classList.add("listening");
+  $("micBtn").textContent = "■";
+  $("finishBtn").disabled = false;
+  $("status").innerHTML = "Listening… play or sing. Press <b>✓ Verdict</b> when the phrase ends (ideally on the karar).";
+  $("verdict").classList.remove("show");
+  rafId = requestAnimationFrame(frameLoop);
+  scoreTimer = setInterval(()=>updateRanking(false), 700);
+}
+
+function stop(giveVerdict){
+  listening=false;
+  cancelAnimationFrame(rafId);
+  clearInterval(scoreTimer);
+  if(mediaStream) mediaStream.getTracks().forEach(t=>t.stop());
+  if(audioCtx){audioCtx.close();audioCtx=null;}
+  $("micBtn").classList.remove("listening");
+  $("micBtn").textContent="🎙";
+  $("finishBtn").disabled = true;
+  if(giveVerdict){
+    showVerdict();
+    $("status").innerHTML = "Done. Press ↺ Reset to analyse a new piece, or 🎙 to add more audio.";
+  } else {
+    $("status").textContent = "Paused. Press 🎙 to continue with the same data.";
+  }
+}
+
+function reset(){
+  hist.fill(0); voicedTime=0; recentNotes.length=0; lastScores=[];
+  $("rankList").innerHTML = `<div class="hint">Play or sing a melody — the ranking appears after ~5 seconds of voiced audio.</div>`;
+  $("verdict").classList.remove("show");
+  $("timeVal").innerHTML = "0.0<small> s</small>";
+  $("pitchVal").textContent="—";
+  const cv=$("histCanvas"); cv.getContext("2d").clearRect(0,0,cv.width,cv.height);
+  $("status").textContent = listening ? "Data cleared — still listening." : "Press the microphone to start listening.";
+}
+
+$("micBtn").addEventListener("click", ()=> listening ? stop(true) : start());
+$("finishBtn").addEventListener("click", ()=> stop(true));
+$("resetBtn").addEventListener("click", reset);
+
+/* PWA: offline support (skipped when running from file:// or inside a native wrapper) */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", ()=> navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+/* keep the screen awake while listening (supported on iOS 16.4+) */
+let wakeLock=null;
+async function requestWake(){ try{ wakeLock = await navigator.wakeLock?.request("screen"); }catch(e){} }
+document.addEventListener("visibilitychange", ()=>{ if(listening && document.visibilityState==="visible") requestWake(); });
+const _origStart = start;
+start = async function(){ await _origStart(); if(listening) requestWake(); };
+const _origStop = stop;
+stop = function(v){ _origStop(v); try{wakeLock?.release();wakeLock=null;}catch(e){} };
+</script>
+</body>
+</html>
