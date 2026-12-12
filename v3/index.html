@@ -130,14 +130,27 @@
     #compare{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;margin-top:14px;font-size:.8rem;font-variant-numeric:tabular-nums}
     #compare span{text-align:right}
     @media(max-width:520px){.panel{padding:14px}.metric{padding:10px}.hero-result{min-height:0;gap:12px}.confidence-ring{width:98px;height:98px}.confidence-value{font-size:1.4rem}.confidence-label{font-size:.65rem}.btn{padding:10px}.panel-head{flex-wrap:wrap}header{gap:10px}}
-  </style>
+    .perde{font-size:1rem;color:var(--accent);font-weight:650;margin:3px 0 6px;overflow-wrap:anywhere}
+    #traceCanvas{height:225px}
+    #degreeKey{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:7px;margin:10px 0}
+    #degreeKey div{background:#0a1529;border:1px solid var(--line);border-radius:10px;padding:9px}
+    #degreeKey small{color:var(--muted);font-size:.74rem}
+    #degreeKey b{display:block;font-size:.86rem;margin-top:4px;color:var(--accent)}
+    .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media(max-width:1050px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:380px){#degreeKey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  #phraseNotes{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+    #phraseNotes:empty{display:none}
+    #phraseNotes span{flex:none;border-radius:8px;background:#0a1529;color:var(--muted);padding:6px 9px;font-size:.76rem}
+    #phraseNotes span:last-child{color:var(--accent);border:1px solid #70e1c855}
+    </style>
 </head>
 <body>
   <main class="shell">
     <header>
       <div>
         <div class="eyebrow">Mikrotonal ezgi analizi</div>
-        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">3.0</span></h1>
+        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">3.1</span></h1>
         <p class="subtitle">Tek sesli bir ezgi dinlet veya kayıt aç. Sekiz makamı karşılaştır, karar perdesini ve melodinin seyrini incele.</p>
       </div>
       <div class="privacy">Sesin cihazında kalır</div>
@@ -186,11 +199,13 @@
             <div class="metric">
               <div class="metric-label">Son perde</div>
               <div id="pitchValue" class="metric-value">—</div>
+              <div class="perde" id="pitchTR"></div>
               <div id="pitchSub" class="metric-sub">Ses bekleniyor</div>
             </div>
             <div class="metric">
               <div class="metric-label">Karar adayı</div>
               <div id="tonicValue" class="metric-value">—</div>
+              <div class="perde" id="tonicTR"></div>
               <div id="tonicSub" class="metric-sub">Otomatik</div>
             </div>
             <div class="metric">
@@ -205,14 +220,17 @@
             </div>
           </div>
 
-          <div class="panel-head"><h2>Seyir</h2><span class="small">Son 20 saniye · gerçek perde yüksekliği</span></div>
+          <div class="panel-head"><h2>Seyir</h2><span class="small">Son 20 saniye · Batı notası ve Türk perdesi</span></div>
           <canvas id="traceCanvas"></canvas>
+          <div id="phraseNotes" aria-label="Son belirgin perdeler"></div>
         </article>
 
         <article class="panel" style="margin-top:18px">
           <div class="panel-head"><h2>Perde dağılımı</h2><span class="small">Karara göre · 10 sent</span></div>
           <canvas id="histCanvas"></canvas>
-          <div class="notice">Kesikli çizgiler önde gelen makamın temel perdelerini, sütunlar duyulan seslerin dağılımını gösterir. Yatay eksende 100 sent bir yarım sestir.</div>
+          <div id="degreeKey" aria-label="Makamın temel perdeleri"></div>
+          <div class="small">Türk perde adları yaklaşık eşleştirilir. Referans G3 = Rast, A3 = Dügâh. Başka ahenklerde adlar değişebilir.</div>
+          <div class="notice">Numaralar ve kesikli çizgiler önde gelen makamın temel perdelerini, sütunlar duyulan seslerin dağılımını gösterir. Yatay eksende 100 sent bir yarım sestir.</div>
         </article>
       </section>
 
@@ -398,7 +416,7 @@
     for (let midi = 36; midi <= 83; midi++) {
       const opt = document.createElement("option");
       opt.value = String(midi);
-      opt.textContent = midiToName(midi);
+      opt.textContent = dual(midi*100);
       if (midi === 60) opt.selected = true;
       ui.manualTonic.appendChild(opt);
     }
@@ -417,6 +435,77 @@
   function circularDistance(a, b, period = 1200) { const d = Math.abs(mod(a - b + period / 2, period) - period / 2); return d; }
   function frequencyToMidi(f) { return 69 + 12 * Math.log2(f / Number(ui.a4Input.value || 440)); }
   function midiToFrequency(m) { return Number(ui.a4Input.value || 440) * Math.pow(2, (m - 69) / 12); }
+  // Approximate 53-comma grid anchored at sounding G3 = Rast.
+  // Rows give comma offset from C and conventional names in registers 3 and 4.
+  const PERDE_GRID = [
+    [0,'Kaba Çargâh','Çargâh'],[4,'Kaba Nîm Hicaz','Nîm Hicaz'],
+    [5,'Kaba Hicaz','Hicaz'],[8,'Kaba Dik Hicaz','Dik Hicaz'],
+    [9,'Yegâh','Nevâ'],[13,'Kaba Nîm Hisar','Nîm Hisar'],
+    [14,'Kaba Hisar','Hisar'],[17,'Kaba Dik Hisar','Dik Hisar'],
+    [18,'Hüseynîaşiran','Hüseynî'],[22,'Acemaşiran','Acem'],
+    [23,'Dik Acemaşiran','Dik Acem'],[26,'Irak','Eviç'],
+    [27,'Geveşt','Mâhur'],[30,'Dik Geveşt','Dik Mâhur'],
+    [31,'Rast','Gerdâniye'],[35,'Nîm Zirgüle','Nîm Şehnaz'],
+    [36,'Zirgüle','Şehnaz'],[39,'Dik Zirgüle','Dik Şehnaz'],
+    [40,'Dügâh','Muhayyer'],[44,'Kürdî','Sünbüle'],
+    [45,'Dik Kürdî','Dik Sünbüle'],[48,'Segâh','Tiz Segâh'],
+    [49,'Bûselik','Tiz Bûselik'],[52,'Dik Bûselik','Tiz Dik Bûselik']
+  ];
+  function perde(c){
+    const rel=(c-5500)*53/1200+31;
+    const oct=Math.floor((rel+.5)/53)+3, step=mod(rel+.5,53)-.5;
+    let best=PERDE_GRID[0];
+    for(const row of PERDE_GRID)if(Math.abs(row[0]-step)<Math.abs(best[0]-step))best=row;
+    if(oct===3||oct===4)return best[oct-2];
+    // Outside the core registers, keep the Western octave explicit.
+    if(oct<3)return best[1].startsWith('Kaba ')?best[1]:'Kaba '+best[1];
+    return best[2].startsWith('Tiz ')?best[2]:'Tiz '+best[2];
+  }
+  function tonicHeight(pc){
+    if(ui.tonicMode.value==='manual')return Number(ui.manualTonic.value)*100;
+    const last=events.at(-1);
+    const center=events.length?median(events.map(e=>e.c)):lastPitch?.absCents??6000;
+    const ref=complete && el('cadence').checked && last && circularDistance(last.c,pc)<75
+      ?last.c:center-350;
+    return pc+1200*Math.round((ref-pc)/1200);
+  }
+  function dual(c){return midiToName(c/100)+' · '+perde(c);}
+  function degreeKey(){
+    const box=el('degreeKey'), best=currentRanking[0];
+    box.replaceChildren();
+    if(!best)return;
+    const root=tonicHeight(best.tonic);
+    best.degrees.forEach((d,i)=>{
+      const item=document.createElement('div'), header=document.createElement('small'), name=document.createElement('b');
+      header.textContent=(i+1)+' · '+midiToName((root+d)/100)+' · '+d+'¢';
+      name.textContent=perde(root+d);
+      item.append(header,name);box.append(item);
+    });
+  }
+  function traceLabels(ctx,pitches,yFor,w){
+    const chosen=[], bins=new Map();
+    for(const c of pitches){
+      const key=dual(c);
+      if(!bins.has(key))bins.set(key,{key,c,count:0});
+      const b=bins.get(key);b.c+=(c-b.c)/++b.count;
+    }
+    const sorted=[...bins.values()].sort((a,b)=>b.count-a.count);
+    const latest=dual(pitches.at(-1));
+    sorted.unshift(bins.get(latest));
+    const left=Math.min(153,w*.45);
+    ctx.font='11px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+    for(const {key,c} of sorted){
+      const y=yFor(c);
+      if(chosen.some(v=>Math.abs(v-y)<19))continue;
+      chosen.push(y);
+      ctx.fillStyle=key===latest?'#70e1c8':'#c1cfe7';
+      ctx.fillText(key,6,y,left-12);
+      ctx.strokeStyle='rgba(173,197,255,.18)';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w,y);ctx.stroke();
+    }
+    return left;
+  }
+
   function midiToName(midi) { return `${NOTE_NAMES[mod(Math.round(midi), 12)]}${Math.floor(Math.round(midi) / 12) - 1}`; }
   function centsToName(absCents) {
     const midi = absCents / 100;
@@ -661,8 +750,10 @@
     ui.confidenceValue.textContent = `${shownConfidence}%`;
     ui.confidenceRing.style.setProperty("--p", shownConfidence);
     ui.reliabilityText.textContent = ambiguous ? "Belirsiz sonuç" : (complete ? "Analiz tamamlandı" : "Geçici sonuç");
-    ui.tonicValue.textContent = pitchClassName(best.tonic);
-    ui.tonicSub.textContent = ui.tonicMode.value === "manual" ? "Elle seçilen karar" : "En iyi eşleşme";
+    const root=tonicHeight(best.tonic), delta=centsToName(root).delta;
+    ui.tonicValue.textContent = midiToName(root/100);
+    el('tonicTR').textContent=perde(root);
+    ui.tonicSub.textContent = ui.tonicMode.value === "manual" ? "Elle seçilen karar" : `Tahmini oktav · ${delta>0?"+":""}${delta}¢`;
 
     ranking.forEach(item => {
       const originalIndex = MAKAMS.findIndex(m => m.name === item.name);
@@ -676,6 +767,7 @@
   }
 
   function updateEmptyRanking() {
+    el('tonicTR').textContent='';ui.tonicSub.textContent='Karar bekleniyor';
     currentRanking=[];estimatedTonic=null;el("compare").replaceChildren();ui.tonicValue.textContent="—";el("evidence").textContent="En az dört farklı perde ve 1,6 saniye belirgin ses gerekiyor.";drawHistogram();
     ui.reliabilityText.textContent = "Daha fazla ezgi gerekiyor";
     ui.makamName.textContent="—";ui.confidenceValue.textContent="0%";ui.confidenceRing.style.setProperty("--p",0);
@@ -685,6 +777,7 @@
   function updatePitchUI(pitch) {
     const note = centsToName(pitch.absCents);
     ui.pitchValue.textContent = note.name;
+    el('pitchTR').textContent=perde(pitch.absCents);
     ui.pitchSub.textContent = `${pitch.frequency.toFixed(1)} Hz · ${note.delta >= 0 ? "+" : ""}${note.delta} sent`;
   }
 
@@ -711,6 +804,7 @@
     voicedSeconds = 0; acceptedSamples = 0; rejectedSamples = 0; lastPitch = null; estimatedTonic = null; currentRanking = [];
     ui.makamName.textContent = "—"; ui.makamNote.textContent = "Mikrofonu açıp 15–30 saniye çal veya söyle. Uygulamayı keşfetmek için örnek bir ezgi de seçebilirsin.";
     ui.confidenceValue.textContent = "0%"; ui.confidenceRing.style.setProperty("--p", 0); ui.reliabilityText.textContent = "Ezgi bekleniyor";
+    el('pitchTR').textContent='';
     ui.pitchValue.textContent = "—"; ui.pitchSub.textContent = "Ses bekleniyor"; ui.tonicValue.textContent = "—"; ui.tonicSub.textContent = "Otomatik";
     ui.timeValue.textContent = "0.0 s"; ui.qualityValue.textContent = "—"; ui.qualitySub.textContent = "Perde kararlılığı";
     updateEmptyRanking(); drawTrace(); drawHistogram();
@@ -729,6 +823,17 @@
   function canvasSize(canvas) { const dpr = window.devicePixelRatio || 1; return { w: canvas.width / dpr, h: canvas.height / dpr }; }
 
   function drawTrace() {
+    const strip=el('phraseNotes');
+    const tail=events.slice(-24).filter(e=>e.t+e.duration>=elapsed-20);
+    const key=tail.map(e=>e.t).join(',');
+    if(key!==strip._key){
+      strip._key=key;strip.replaceChildren();
+      for(const e of tail){
+        const chip=document.createElement('span');
+        chip.textContent=dual(e.c);chip.title=e.t.toFixed(2)+' s';strip.append(chip);
+      }
+      strip.scrollLeft=strip.scrollWidth;
+    }
     const c = ui.traceCanvas, ctx = c.getContext("2d"), { w, h } = canvasSize(c);
     ctx.clearRect(0, 0, w, h);
     ctx.strokeStyle = "rgba(173,197,255,.12)"; ctx.lineWidth = 1;
@@ -739,19 +844,21 @@
     if(!pitches.length)return;
     const low=Math.floor(Math.min(...pitches)/100)*100-50;
     const high=Math.max(low+500,Math.ceil(Math.max(...pitches)/100)*100+50);
+    const yFor=c=>h-14-(c-low)/(high-low)*(h-28);
+    const left=traceLabels(ctx,pitches,yFor,w);
     let started = false;
     ctx.strokeStyle = "rgba(112,225,200,.92)"; ctx.lineWidth = 2; ctx.beginPath();
     for (const p of trace) {
       if (p.absCents == null) { started = false; continue; }
-      const x = ((p.t - minT) / Math.max(1000,now-minT)) * w;
-      const relative = p.absCents-low;
-      const y = h - 12 - (relative / (high-low)) * (h - 24);
+      const x = left+((p.t - minT) / Math.max(1000,now-minT)) * (w-left-4);
+      const y = yFor(p.absCents);
       if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
     }
     ctx.stroke();
   }
 
   function drawHistogram() {
+    degreeKey();
     const c = ui.histCanvas, ctx = c.getContext("2d"), { w, h } = canvasSize(c);
     ctx.clearRect(0, 0, w, h);
     const tonic = estimatedTonic ?? 0;
@@ -759,19 +866,20 @@
     const shiftBins = Math.round(tonic / BIN_CENTS);
     for (let i = 0; i < BINS; i++) shifted[i] = histogram[mod(i + shiftBins, BINS)];
     const max = Math.max(...shifted, 1e-9);
-    const barW = w / BINS;
+    const barW = (w-30) / BINS;
     for (let i = 0; i < BINS; i++) {
       const value = shifted[i] / max;
-      const barH = value * (h - 28);
+      const barH = value * (h - 50);
       const gradient = ctx.createLinearGradient(0, h - barH, 0, h);
       gradient.addColorStop(0, "rgba(112,225,200,.9)"); gradient.addColorStop(1, "rgba(138,168,255,.5)");
-      ctx.fillStyle = gradient; ctx.fillRect(i * barW, h - 18 - barH, Math.max(1, barW - .4), barH);
+      ctx.fillStyle = gradient; ctx.fillRect(15+i * barW, h - 18 - barH, Math.max(1, barW - .4), barH);
     }
     ctx.fillStyle = "rgba(238,244,255,.62)"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
-    [0, 200, 400, 500, 700, 900, 1100].forEach(cents => { const x = cents / 1200 * w; ctx.fillText(`${cents}`, x, h - 4); });
+    [0, 200, 400, 600, 800, 1000, 1200].forEach(cents => { const x = 15+cents / 1200 * (w-30); ctx.fillText(`${cents}`, x, h - 4); });
     if (currentRanking[0]) {
       ctx.strokeStyle = "rgba(255,198,109,.8)"; ctx.setLineDash([4, 4]);
-      currentRanking[0].degrees.forEach(degree => { const x = degree / 1200 * w; ctx.beginPath(); ctx.moveTo(x, 3); ctx.lineTo(x, h - 18); ctx.stroke(); });
+      ctx.fillStyle='#ffc66d';ctx.font='bold 12px system-ui';
+      currentRanking[0].degrees.forEach((degree,i) => { const x = 15+degree / 1200 * (w-30); ctx.fillText(String(i+1),x,16);ctx.beginPath(); ctx.moveTo(x, 22); ctx.lineTo(x, h - 18); ctx.stroke(); });
       ctx.setLineDash([]);
     }
   }
@@ -808,7 +916,7 @@
   ui.fileInput.addEventListener("change", e => {const f=e.target.files[0];e.target.value="";openFile(f);});
   ui.resetButton.addEventListener("click", () => {stopAudio();resetAnalysis();setStatus("Hazır");});
   document.getElementById("finishButton").addEventListener("click",()=>{finishAnalysis();stopAudio();setStatus("Cümle tamamlandı");});
-  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:3,selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence})=>({name,score,tonic,fit,rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:3.1,selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence})=>({name,score,tonic,fit,rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   ui.a4Input.addEventListener('change',()=>{stopAudio();resetAnalysis();setStatus('Akort değişti. Yeni bir analiz başlat.');});
   ui.tonicMode.addEventListener("change", () => { ui.manualTonic.disabled = ui.tonicMode.value !== "manual"; classify(); });
   ui.manualTonic.addEventListener("change", classify);
