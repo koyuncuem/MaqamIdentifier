@@ -1,4 +1,6 @@
-# MaqamID 3.0
+# MaqamID 3.1
+
+Son perde, karar adayı, seyir ve perde dağılımında Batı notası ile yaklaşık Türk perde adı birlikte gösterilir. Referans G3 = Rast, A3 = Dügâh, G4 = Gerdâniye. Otomatik karar oktavı icradan tahmin edilir.
 
 index.html dosyasını güncel bir tarayıcıda aç. Mikrofon izni için gerekirse bu dizinde `python3 -m http.server 8000 --bind 127.0.0.1` çalıştır ve http://127.0.0.1:8000 adresine git. Ses tarayıcıda işlenir. İnternet bağlantısı gerekmez.
 
