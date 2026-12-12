@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a1020" />
+  <title>Makam Listener — Real-time Turkish makam estimator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08101f;
+      --panel: rgba(17, 27, 48, 0.86);
+      --panel-2: rgba(12, 21, 39, 0.94);
+      --line: rgba(173, 197, 255, 0.15);
+      --text: #eef4ff;
+      --muted: #9caecc;
+      --accent: #70e1c8;
+      --accent-2: #8aa8ff;
+      --warn: #ffc66d;
+      --danger: #ff7d8b;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(79, 113, 255, 0.18), transparent 31rem),
+        radial-gradient(circle at 88% 14%, rgba(43, 222, 185, 0.14), transparent 28rem),
+        linear-gradient(155deg, #07101e 0%, #0a1020 50%, #07111e 100%);
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell { width: min(1240px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+    header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.7rem); letter-spacing: -0.055em; line-height: 0.95; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.72rem; font-weight: 800; margin-bottom: 12px; }
+    .subtitle { max-width: 660px; margin: 14px 0 0; color: var(--muted); line-height: 1.65; }
+    .privacy { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(8,16,31,.55); white-space: nowrap; font-size: .84rem; }
+    .privacy::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+
+    .toolbar, .panel { border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+    .toolbar { border-radius: 22px; padding: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .btn { border: 1px solid var(--line); border-radius: 13px; padding: 11px 16px; color: var(--text); background: rgba(255,255,255,.04); font-weight: 750; transition: transform .15s ease, border-color .15s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(173,197,255,.36); background: rgba(255,255,255,.07); }
+    .btn.primary { border-color: rgba(112,225,200,.45); color: #07120f; background: linear-gradient(135deg, #93f0dc, #65d5bd); }
+    .btn.primary.active { color: white; background: linear-gradient(135deg, #ff8f9c, #d95a6a); border-color: transparent; }
+    .file-label { position: relative; overflow: hidden; }
+    .file-label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .status { margin-left: auto; color: var(--muted); font-size: .9rem; display: flex; gap: 9px; align-items: center; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #65718a; }
+    .status-dot.live { background: var(--accent); box-shadow: 0 0 18px rgba(112,225,200,.9); animation: pulse 1.2s infinite; }
+    .status-dot.error { background: var(--danger); }
+    @keyframes pulse { 50% { opacity: .35; } }
+
+    .grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(330px, .78fr); gap: 18px; }
+    .panel { border-radius: 22px; padding: 20px; }
+    .panel h2 { margin: 0; font-size: 1rem; letter-spacing: .01em; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .small { color: var(--muted); font-size: .82rem; }
+
+    .hero-result { min-height: 186px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; align-items: center; }
+    .makam-name { font-size: clamp(2.5rem, 7vw, 5.8rem); line-height: .9; letter-spacing: -.06em; margin: 8px 0 12px; }
+    .makam-note { color: var(--muted); line-height: 1.5; max-width: 580px; }
+    .confidence-ring { --p: 0; width: 142px; height: 142px; margin-left: auto; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--p) * 1%), rgba(255,255,255,.08) 0); position: relative; }
+    .confidence-ring::before { content: ""; position: absolute; inset: 10px; border-radius: inherit; background: #0e1930; border: 1px solid var(--line); }
+    .confidence-inner { position: relative; z-index: 1; text-align: center; }
+    .confidence-value { font-size: 2rem; font-weight: 850; }
+    .confidence-label { color: var(--muted); font-size: .75rem; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 18px; }
+    .metric { background: rgba(4,10,20,.35); border: 1px solid var(--line); border-radius: 16px; padding: 14px; min-height: 92px; }
+    .metric-label { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; }
+    .metric-value { margin-top: 8px; font-weight: 800; font-size: 1.35rem; }
+    .metric-sub { color: var(--muted); font-size: .72rem; margin-top: 4px; }
+
+    canvas { width: 100%; display: block; border-radius: 14px; background: rgba(3, 8, 16, .48); border: 1px solid var(--line); }
+    #traceCanvas { height: 152px; }
+    #histCanvas { height: 188px; }
+
+    .candidate-list { display: grid; gap: 12px; }
+    .candidate { display: grid; grid-template-columns: 84px 1fr 48px; gap: 10px; align-items: center; }
+    .candidate-name { font-weight: 750; }
+    .bar { height: 9px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: inherit; transition: width .35s ease; }
+    .candidate-score { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+    details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+    summary { cursor: pointer; font-weight: 750; }
+    .settings { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 16px; }
+    label.control { display: grid; gap: 7px; color: var(--muted); font-size: .78rem; }
+    label.control input, label.control select { width: 100%; border-radius: 11px; border: 1px solid var(--line); color: var(--text); background: #0a1428; padding: 10px 11px; }
+    .range-row { display: grid; grid-template-columns: 1fr 54px; align-items: center; gap: 8px; }
+    input[type="range"] { accent-color: var(--accent); }
+
+    .notice { margin-top: 18px; padding: 14px 16px; border: 1px solid rgba(255,198,109,.23); background: rgba(255,198,109,.065); border-radius: 14px; color: #e8d4b3; line-height: 1.55; font-size: .84rem; }
+    .footer { color: var(--muted); text-align: center; margin-top: 24px; font-size: .78rem; }
+
+    @media (max-width: 860px) {
+      header { flex-direction: column; }
+      .grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .status { width: 100%; margin-left: 0; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 20px, 1240px); padding-top: 18px; }
+      .hero-result { grid-template-columns: 1fr; }
+      .confidence-ring { margin: 0; width: 118px; height: 118px; }
+      .settings { grid-template-columns: 1fr; }
+      .candidate { grid-template-columns: 76px 1fr 42px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">Microtonal melody analysis</div>
+        <h1>Makam Listener <span style="font-size:.42em;color:var(--accent);letter-spacing:0">2.0</span></h1>
+        <p class="subtitle">An improved local, real-time prototype for estimating common Turkish makams from a microphone or audio file. It tracks monophonic pitch, searches for the tonic, then compares a high-resolution pitch-class profile with makam templates.</p>
+      </div>
+      <div class="privacy">Audio stays in this browser</div>
+    </header>
+
+    <section class="toolbar">
+      <button id="micButton" class="btn primary">Start microphone</button>
+      <label class="btn file-label">Open audio file<input id="fileInput" type="file" accept="audio/*" /></label>
+      <button id="finishButton" class="btn" disabled>Finish phrase</button>
+      <button id="exportButton" class="btn">Export analysis</button>
+      <button id="resetButton" class="btn">Reset analysis</button>
+      <audio id="audioPlayer" controls hidden></audio>
+      <div class="status"><span id="statusDot" class="status-dot"></span><span id="statusText">Ready</span></div>
+    </section>
+
+    <div class="grid">
+      <section>
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Current estimate</h2>
+            <span id="reliabilityText" class="small">Waiting for melody…</span>
+          </div>
+          <div class="hero-result">
+            <div>
+              <div class="small">Leading makam candidate</div>
+              <div id="makamName" class="makam-name">—</div>
+              <div id="makamNote" class="makam-note">Start the microphone and perform a clear melody. The estimate becomes more useful after 15–30 seconds of voiced material.</div>
+            </div>
+            <div id="confidenceRing" class="confidence-ring">
+              <div class="confidence-inner">
+                <div id="confidenceValue" class="confidence-value">0%</div>
+                <div class="confidence-label">ranking share</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">Live pitch</div>
+              <div id="pitchValue" class="metric-value">—</div>
+              <div id="pitchSub" class="metric-sub">No stable tone</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Estimated tonic</div>
+              <div id="tonicValue" class="metric-value">—</div>
+              <div id="tonicSub" class="metric-sub">Automatic search</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Voiced material</div>
+              <div id="timeValue" class="metric-value">0.0 s</div>
+              <div class="metric-sub">Accepted pitch samples</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Input quality</div>
+              <div id="qualityValue" class="metric-value">—</div>
+              <div id="qualitySub" class="metric-sub">Signal and pitch stability</div>
+            </div>
+          </div>
+
+          <div class="panel-head"><h2>Pitch trace</h2><span class="small">Last 20 seconds of analysed audio · relative pitch</span></div>
+          <canvas id="traceCanvas"></canvas>
+        </article>
+
+        <article class="panel" style="margin-top:18px">
+          <div class="panel-head"><h2>Microtonal pitch-class profile</h2><span class="small">10-cent bins · tonic normalized</span></div>
+          <canvas id="histCanvas"></canvas>
+          <div class="notice"><strong>Interpretation:</strong> makam is more than a scale. Seyir, characteristic phrases, intonation, modulation and the final cadence matter. This prototype uses pitch distribution, note events, register and cadence evidence, so treat its result as a candidate—not a musicological verdict.</div>
+        </article>
+      </section>
+
+      <aside>
+        <article class="panel">
+          <div class="panel-head"><h2>Candidate ranking</h2><span class="small">Scale + seyir + cadence</span></div>
+          <div id="candidateList" class="candidate-list"></div><div id="evidence" class="notice">Collecting melodic evidence.</div>
+
+          <details>
+            <summary>Analysis settings</summary>
+            <div class="settings">
+              <label class="control">Concert tuning A4
+                <input id="a4Input" type="number" min="415" max="466" step="0.1" value="440" />
+              </label>
+              <label class="control">Tonic mode
+                <select id="tonicMode">
+                  <option value="auto">Automatic</option>
+                  <option value="manual">Manual</option>
+                </select>
+              </label>
+              <label class="control">Manual tonic
+                <select id="manualTonic" disabled></select>
+              </label>
+              <label class="control">Pitch range
+                <select id="pitchRange">
+                  <option value="70,1200">Voice / instruments (70–1200 Hz)</option>
+                  <option value="45,500">Low voice / bass (45–500 Hz)</option>
+                  <option value="120,1800">High voice / flute (120–1800 Hz)</option>
+                </select>
+              </label>
+              <label class="control" style="grid-column:1/-1">Pitch sensitivity
+                <div class="range-row"><input id="sensitivity" type="range" min="0.08" max="0.24" step="0.01" value="0.15" /><span id="sensitivityValue">0.15</span></div>
+              </label>
+            </div>
+          </details>
+        </article>
+
+        <article class="panel" style="margin-top:18px">
+          <div class="panel-head"><h2>Best input</h2></div>
+          <div class="makam-note">
+            Use a solo voice, ney, tanbur, oud, kanun or another clearly audible lead line. Keep accompaniment quiet, avoid percussion-heavy passages, and include the phrase ending. Files are analysed directly, without waiting for playback.
+          </div>
+        </article>
+      </aside>
+    </div>
+    <div class="footer">No server, account or upload is used. The classifier and its makam profiles are contained in this file.</div>
+  </main>
+
+<script>
+(() => {
+  "use strict";
+
+  // Approximate tonic-relative makam profiles in cents. These profiles are
+  // intentionally editable: performance practice varies, and a production
+  // system should learn distributions from a curated, labelled corpus.
+  const MAKAMS = [
+    { name: "Rast", degrees: [0, 204, 386, 498, 702, 906, 1088], weights: [1.35, .88, 1.18, .88, 1.18, .82, .92], description: "Rast-like third and strong tonic–fifth structure." },
+    { name: "Uşşak", degrees: [0, 181, 294, 498, 702, 883, 996], weights: [1.35, 1.18, 1.08, .84, 1.14, .82, .88], description: "Low second-degree colour with an Uşşak-type lower tetrachord." },
+    { name: "Hüseyni", degrees: [0, 181, 294, 498, 702, 906, 996], weights: [1.3, 1.12, 1.02, .84, 1.22, 1.08, .82], description: "Uşşak-family lower structure with emphasis around the fifth and upper region." },
+    { name: "Hicaz", degrees: [0, 113, 385, 498, 702, 815, 1087], weights: [1.35, 1.14, 1.24, .86, 1.12, .82, 1.02], description: "Characteristic narrow second followed by the wide Hicaz interval." },
+    { name: "Nihavent", degrees: [0, 204, 317, 498, 702, 815, 1087], weights: [1.35, .92, 1.18, .84, 1.14, .88, 1.08], description: "Minor-like lower colour with a raised upper leading degree." },
+    { name: "Kürdî", degrees: [0, 113, 317, 498, 702, 815, 1019], weights: [1.35, 1.18, 1.02, .86, 1.13, .88, .94], description: "Kürdî-like low second and natural upper seventh region." },
+    { name: "Sabâ", degrees: [0, 181, 294, 453, 702, 815, 996], weights: [1.35, 1.08, 1.08, 1.22, 1.0, .78, .84], description: "Sabâ candidate with a characteristically compressed fourth region." },
+    { name: "Mâhur", degrees: [0, 204, 408, 498, 702, 906, 1110], weights: [1.35, .88, 1.18, .84, 1.14, .84, 1.0], description: "Major-like profile distinguished from Rast by its higher third and seventh." }
+  ];
+
+  const NOTE_NAMES = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+  const BINS = 120;
+  const BIN_CENTS = 1200 / BINS;
+  const ANALYSIS_INTERVAL_MS = 40;
+
+  const ui = {
+    micButton: document.getElementById("micButton"), fileInput: document.getElementById("fileInput"), resetButton: document.getElementById("resetButton"),
+    audioPlayer: document.getElementById("audioPlayer"), statusDot: document.getElementById("statusDot"), statusText: document.getElementById("statusText"),
+    makamName: document.getElementById("makamName"), makamNote: document.getElementById("makamNote"), confidenceRing: document.getElementById("confidenceRing"),
+    confidenceValue: document.getElementById("confidenceValue"), reliabilityText: document.getElementById("reliabilityText"), pitchValue: document.getElementById("pitchValue"),
+    pitchSub: document.getElementById("pitchSub"), tonicValue: document.getElementById("tonicValue"), tonicSub: document.getElementById("tonicSub"),
+    timeValue: document.getElementById("timeValue"), qualityValue: document.getElementById("qualityValue"), qualitySub: document.getElementById("qualitySub"),
+    candidateList: document.getElementById("candidateList"), a4Input: document.getElementById("a4Input"), tonicMode: document.getElementById("tonicMode"),
+    manualTonic: document.getElementById("manualTonic"), pitchRange: document.getElementById("pitchRange"), sensitivity: document.getElementById("sensitivity"),
+    sensitivityValue: document.getElementById("sensitivityValue"), traceCanvas: document.getElementById("traceCanvas"), histCanvas: document.getElementById("histCanvas")
+  };
+
+  let audioContext = null, analyser = null, sourceNode = null, mediaElementSource = null, mediaStream = null;
+  let analysisTimer = null, usingMicrophone = false, fileObjectUrl = null;
+  let timeData = null;
+  let histogram = new Float64Array(BINS);
+  let trace = [];
+  let pitchWindow = [];
+  let voicedSeconds = 0;
+  let acceptedSamples = 0, rejectedSamples = 0;
+  let lastPitch = null;
+  let estimatedTonic = null;
+  let currentRanking = [];
+  let events = [], pending = [], complete = false, elapsed = 0, generation = 0, fileBusy = false;
+  const FEATURES = {Rast:{strong:702,start:120,dir:1}, Uşşak:{strong:498,start:120,dir:1}, Hüseyni:{strong:702,start:650,dir:0}, Hicaz:{strong:498,start:380,dir:0}, Nihavent:{strong:702,start:450,dir:0}, Kürdî:{strong:498,start:160,dir:1}, Sabâ:{strong:294,start:280,dir:1}, Mâhur:{strong:1200,start:1050,dir:-1}};
+  // Approximate practical variants, not rigid theoretical scales.
+  const variants = {Rast:{6:[1088,1019]}, Uşşak:{1:[155,181]}, Hüseyni:{1:[155,181],5:[815,883,906]}, Hicaz:{1:[91,113,135],2:[365,385,407],5:[815,906],6:[996,1087]}, Nihavent:{6:[996,1087]}, Sabâ:{3:[430,453],4:[702],5:[815],6:[996,1110]}};
+
+  function initUI() {
+    for (let midi = 36; midi <= 83; midi++) {
+      const opt = document.createElement("option");
+      opt.value = String(midi);
+      opt.textContent = midiToName(midi);
+      if (midi === 60) opt.selected = true;
+      ui.manualTonic.appendChild(opt);
+    }
+    MAKAMS.forEach((m, index) => {
+      const row = document.createElement("div");
+      row.className = "candidate";
+      row.innerHTML = `<div class="candidate-name">${escapeHtml(m.name)}</div><div class="bar"><span id="bar-${index}"></span></div><div id="score-${index}" class="candidate-score">0%</div>`;
+      ui.candidateList.appendChild(row);
+    });
+    resizeCanvases();
+    drawTrace(); drawHistogram();
+  }
+
+  function escapeHtml(text) { const d = document.createElement("div"); d.textContent = text; return d.innerHTML; }
+  function mod(n, m) { return ((n % m) + m) % m; }
+  function circularDistance(a, b, period = 1200) { const d = Math.abs(mod(a - b + period / 2, period) - period / 2); return d; }
+  function frequencyToMidi(f) { return 69 + 12 * Math.log2(f / Number(ui.a4Input.value || 440)); }
+  function midiToFrequency(m) { return Number(ui.a4Input.value || 440) * Math.pow(2, (m - 69) / 12); }
+  function midiToName(midi) { return `${NOTE_NAMES[mod(Math.round(midi), 12)]}${Math.floor(Math.round(midi) / 12) - 1}`; }
+  function centsToName(absCents) {
+    const midi = absCents / 100;
+    const nearest = Math.round(midi);
+    const delta = Math.round((midi - nearest) * 100);
+    return { name: midiToName(nearest), delta, midi };
+  }
+  function pitchClassName(cents) {
+    const midiPc = mod(cents / 100, 12);
+    const nearest = Math.round(midiPc);
+    const delta = Math.round((midiPc - nearest) * 100);
+    return `${NOTE_NAMES[mod(nearest, 12)]}${delta ? ` ${delta > 0 ? "+" : ""}${delta}¢` : ""}`;
+  }
+
+  async function ensureContext() {
+    if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") await audioContext.resume();
+    analyser = analyser || audioContext.createAnalyser();
+    analyser.fftSize = 4096;
+    analyser.smoothingTimeConstant = 0;
+    timeData = new Float32Array(analyser.fftSize);
+  }
+
+  async function startMicrophone() {
+    if (usingMicrophone) { flushNote(); classify(); refresh(); stopAudio(); setStatus("Microphone stopped · provisional estimate"); return; }
+    try {
+      stopAudio(); resetAnalysis(); ui.audioPlayer.hidden=true;
+      const token = generation; await ensureContext();
+      const requestedStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }, video: false
+      });
+      if (token !== generation) { requestedStream.getTracks().forEach(t=>t.stop()); return; }
+      mediaStream=requestedStream;
+      sourceNode = audioContext.createMediaStreamSource(mediaStream);
+      sourceNode.connect(analyser);
+      usingMicrophone = true;
+      ui.micButton.textContent = "Stop microphone";
+      ui.micButton.classList.add("active");
+      setStatus("Listening through microphone", "live");
+      document.getElementById("finishButton").disabled=false;
+      startLoop();
+    } catch (error) {
+      console.error(error);
+      setStatus(error.name === "NotAllowedError" ? "Microphone permission was denied" : "Could not open microphone", "error");
+    }
+  }
+
+  async function openFile(file) {
+    if (!file) return;
+    stopAudio(); resetAnalysis(); const token = generation; fileBusy = true;
+    try {
+      setStatus(`Decoding ${file.name}`, "live");
+      // Decode once; analyse every hop independently of playback or browser timers.
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      let decoded;
+      try { decoded = await ctx.decodeAudioData(await file.arrayBuffer()); } finally { await ctx.close(); }
+      if (token !== generation) return;
+      if (fileObjectUrl) URL.revokeObjectURL(fileObjectUrl);
+      fileObjectUrl = URL.createObjectURL(file); ui.audioPlayer.src = fileObjectUrl; ui.audioPlayer.hidden = false;
+      const sr = decoded.sampleRate, size = 4096, hop = Math.round(sr*.04), buf = new Float32Array(size);
+      const channels = Array.from({length:decoded.numberOfChannels},(_,i)=>decoded.getChannelData(i));
+      // Choose the louder channel if stereo cancellation would erase the melody.
+      let energy=channels.map(ch=>{let e=0;for(let i=0;i<ch.length;i+=32)e+=ch[i]*ch[i];return e;});
+      const ch=channels[energy.indexOf(Math.max(...energy))];
+      for(let i=0;i+size<=ch.length;i+=hop){
+        if(token!==generation)return;
+        buf.set(ch.subarray(i,i+size)); processFrame(buf,sr,(i+size/2)/sr,.04,false);
+        if(Math.round(i/hop)%40===0){ setStatus(`Analysing ${file.name} · ${Math.round(i/ch.length*100)}%`,"live"); classify(); refresh(); await new Promise(r=>setTimeout(r,0)); }
+      }
+      if(token!==generation)return;
+      finishAnalysis(); refresh(); setStatus(`Finished · ${file.name}`);
+    } catch(e){ if(token===generation){ console.error(e); setStatus("Could not decode this audio file", "error"); } }
+    finally { if(token===generation)fileBusy=false; }
+  }
+
+  function stopAudio() {
+    generation++; fileBusy=false; document.getElementById("finishButton").disabled=true;
+    if (analysisTimer) { clearInterval(analysisTimer); analysisTimer = null; }
+    if (sourceNode) { try { sourceNode.disconnect(); } catch (_) {} sourceNode = null; }
+    if (mediaStream) { mediaStream.getTracks().forEach(track => track.stop()); mediaStream = null; }
+    if (!ui.audioPlayer.paused) ui.audioPlayer.pause();
+    usingMicrophone = false;
+    ui.micButton.textContent = "Start microphone";
+    ui.micButton.classList.remove("active");
+    if (analyser) { try { analyser.disconnect(); } catch (_) {} analyser = null; }
+  }
+
+  function startLoop() {
+    if (analysisTimer) clearInterval(analysisTimer);
+    analysisTimer = setInterval(analyseFrame, ANALYSIS_INTERVAL_MS);
+  }
+
+  function analyseFrame() {
+    if (!analyser || !audioContext) return;
+    analyser.getFloatTimeDomainData(timeData);
+    processFrame(timeData,audioContext.sampleRate,elapsed+.04,.04,true);
+    if((acceptedSamples+rejectedSamples)%20===0) classify();
+    refresh();
+  }
+  function refresh(){ui.timeValue.textContent=`${voicedSeconds.toFixed(1)} s`; drawTrace();}
+  function processFrame(buffer,sr,t,dt,live){
+    elapsed=t;
+    let mean=0, e=0;for(const x of buffer){mean+=x;e+=x*x;}mean/=buffer.length;
+    const rms=Math.sqrt(Math.max(0,e/buffer.length-mean*mean));
+    const [min,max]=ui.pitchRange.value.split(',').map(Number);
+    const r=rms>.002?detectPitchYin(buffer,sr,min,max,Number(ui.sensitivity.value)):null;
+    if(r && r.clarity>.72){
+      const absCents=frequencyToMidi(r.frequency)*100, pcCents=mod(absCents,1200);
+      // Preserve fast note changes: smooth only within a single note event.
+      lastPitch={frequency:r.frequency,absCents,pcCents,clarity:r.clarity,rms};
+      addToHistogram(pcCents/BIN_CENTS,r.clarity); voicedSeconds+=dt; acceptedSamples++;
+      if(pending.length && Math.abs(absCents-median(pending.slice(-15).map(x=>x.c)))>65) flushNote();
+      pending.push({c:absCents,t,dt,q:r.clarity});
+      trace.push({t:t*1000,absCents}); if(live)updatePitchUI(lastPitch);
+    }else{rejectedSamples++; flushNote(); trace.push({t:t*1000,absCents:null}); if(live)ui.pitchSub.textContent=rms<.002?'Signal too quiet':'No reliable pitch';}
+    while(trace.length && trace[0].t<t*1000-20000)trace.shift();
+    if(live || (acceptedSamples+rejectedSamples)%40===0) updateQuality(rms);
+  }
+  function flushNote(){
+    if(pending.length>=3){const duration=pending.reduce((a,x)=>a+x.dt,0);events.push({c:median(pending.map(x=>x.c)),t:pending[0].t,duration});}
+    pending=[];
+  }
+  function finishAnalysis(){flushNote();complete=true;classify();refresh();}
+
+  function detectPitchYin(buffer,sampleRate,minFreq,maxFreq,threshold){
+    // Downsample by averaging to reduce cost and suppress high harmonics.
+    const stride=Math.max(1,Math.floor(sampleRate/12000)), sr=sampleRate/stride;
+    const size=Math.floor(buffer.length/stride), x=new Float32Array(size);
+    for(let i=0;i<size;i++){let sum=0;for(let j=0;j<stride;j++)sum+=buffer[i*stride+j];x[i]=sum/stride;}
+    const maxTau=Math.min(Math.ceil(sr/minFreq),Math.floor(size/2)-2), minTau=Math.max(2,Math.floor(sr/maxFreq));
+    if(maxTau<=minTau)return null;
+    const cmnd=new Float64Array(maxTau+2);cmnd[0]=1;
+    let running=0;
+    for(let tau=1;tau<=maxTau+1;tau++){let sum=0;for(let i=0;i<size-maxTau-1;i++){let d=x[i]-x[i+tau];sum+=d*d;}running+=sum;cmnd[tau]=running?sum*tau/running:1;}
+    let candidate=-1;
+    for(let tau=minTau;tau<=maxTau;tau++){if(cmnd[tau]<threshold && cmnd[tau]<=cmnd[tau-1] && cmnd[tau]<=cmnd[tau+1]){candidate=tau;break;}}
+    if(candidate<0){for(let tau=minTau;tau<=maxTau;tau++)if(candidate<0||cmnd[tau]<cmnd[candidate])candidate=tau;if(cmnd[candidate]>.28)return null;}
+    const a=cmnd[candidate-1],b=cmnd[candidate],c=cmnd[candidate+1],den=a-2*b+c;
+    const offset=den?Math.max(-.5,Math.min(.5,.5*(a-c)/den)):0;
+    const frequency=sr/(candidate+offset);
+    return frequency>=minFreq*.98 && frequency<=maxFreq*1.02?{frequency,clarity:1-b}:null;
+  }
+
+  function addToHistogram(position, weight) {
+    const centre = Math.floor(position);
+    for (let offset = -2; offset <= 2; offset++) {
+      const distance = position - (centre + offset);
+      const kernel = Math.exp(-0.5 * Math.pow(distance / .7, 2));
+      histogram[mod(centre + offset, BINS)] += weight * kernel;
+    }
+  }
+
+  function classify(){
+    const total=histogram.reduce((a,b)=>a+b,0);
+    const notes=events.concat(pending.length>=3?[{c:median(pending.map(x=>x.c)),t:pending[0].t,duration:pending.length*.04}]:[]);
+    if(voicedSeconds<1.6 || notes.length<4){updateEmptyRanking();return;}
+    const norm=Float64Array.from(histogram,x=>x/total);
+    const candidates=ui.tonicMode.value==='manual'?[mod(Number(ui.manualTonic.value)*100,1200)]:Array.from({length:240},(_,i)=>i*5);
+    const ranking=MAKAMS.map(m=>{
+      let best={score:-Infinity,tonic:0};
+      for(const tonic of candidates){const detail=profileScore(norm,m,tonic,notes,complete);if(detail.score>best.score)best={...detail,tonic};}
+      return {...m,...best};
+    }).sort((a,b)=>b.score-a.score);
+    const temp=.075, weights=ranking.map(x=>Math.exp((x.score-ranking[0].score)/temp)),sum=weights.reduce((a,b)=>a+b,0);
+    ranking.forEach((x,i)=>x.confidence=weights[i]/sum);currentRanking=ranking;estimatedTonic=ranking[0].tonic;
+    updateClassificationUI(ranking);drawHistogram();
+  }
+
+  function generateTonicCandidates(norm) {
+    const peaks = Array.from(norm, (v, i) => ({ v, i }))
+      .sort((a, b) => b.v - a.v).slice(0, 14);
+    const candidates = new Set();
+    for (const peak of peaks) {
+      const peakCents = peak.i * BIN_CENTS;
+      for (const makam of MAKAMS) {
+        for (const degree of makam.degrees) candidates.add(Math.round(mod(peakCents - degree, 1200) / 5) * 5);
+      }
+    }
+    if (lastPitch) candidates.add(Math.round(lastPitch.pcCents / 5) * 5);
+    return [...candidates].map(x => mod(x, 1200));
+  }
+
+  function profileScore(norm,m,tonic,notes,finished){
+    const f=FEATURES[m.name], v=variants[m.name]||{}, targets=m.degrees.flatMap((d,i)=>(v[i]||[d]));
+    let fit=0,coverage=0;
+    // Unweighted intonation fit separates actual notes from structural priors.
+    for(let i=0;i<BINS;i++){if(norm[i]<1e-5)continue;let d=1200;for(const x of targets)d=Math.min(d,circularDistance(i*10,tonic+x));fit+=norm[i]*Math.exp(-.5*(d/26)**2);}
+    for(let j=0;j<m.degrees.length;j++){let mass=0;for(const x of v[j]||[m.degrees[j]])mass=Math.max(mass,localMass(norm,tonic+x,32));coverage+=Math.min(.045,mass);}
+    const n=Math.max(2,Math.ceil(notes.length*.22));
+    const stats=notes._stats||(notes._stats={first:notes.slice(0,n).reduce((a,x)=>a+x.c,0)/n,last:notes.slice(-n).reduce((a,x)=>a+x.c,0)/n,med:median(notes.map(x=>x.c))});
+    const last=notes[notes.length-1];
+    // Locate the tonic register at the final note for a completed phrase, or below the median register in live mode.
+    const anchor=finished?last.c:stats.med-350;
+    const base=tonic+1200*Math.round((anchor-tonic)/1200);
+    const firstMean=stats.first-base;
+    const opening=Math.exp(-.5*((firstMean-f.start)/360)**2);
+    const strong=localMass(norm,tonic+f.strong,42), tonicMass=localMass(norm,tonic,32);
+    const endFit=Math.exp(-.5*(circularDistance(last.c,tonic)/35)**2);
+    const previous=notes[notes.length-2], cadence=previous?Math.exp(-.5*(Math.abs(last.c-previous.c)/280)**2)*endFit:0;
+    const lastMean=stats.last-base;
+    const direction=f.dir===0?0.5:Math.max(0,Math.min(1,.5+f.dir*(firstMean-lastMean)*(-1)/1200));
+    const score=fit+.28*coverage+.24*tonicMass+.20*strong+.10*opening+.035*direction+(finished?.28*endFit+.035*cadence:0);
+    return {score,fit,opening,strong,endFit,coverage};
+  }
+
+  function localMass(norm, centre, radius) {
+    let sum = 0;
+    for(let i=Math.ceil((centre-radius)/BIN_CENTS);i<=Math.floor((centre+radius)/BIN_CENTS);i++)sum+=norm[mod(i,BINS)];
+    return sum;
+  }
+
+  function updateClassificationUI(ranking) {
+    const best = ranking[0];
+    const second = ranking[1];
+    const durationReliability = Math.min(1, voicedSeconds / 25);
+    const qualityRatio = acceptedSamples / Math.max(1, acceptedSamples + rejectedSamples);
+    const separation = Math.max(0, Math.min(1, (best.score - second.score) / .11));
+    const reliability = durationReliability * (.45 + .55 * qualityRatio) * (.35 + .65 * separation);
+    const shownConfidence = Math.round(100 * best.confidence);
+    const ambiguous=best.score-second.score<.045 || best.fit<.67 || voicedSeconds<4;
+
+    ui.makamName.textContent = ambiguous ? `${best.name}?` : best.name;
+    document.getElementById("evidence").textContent=`Scale fit ${Math.round(best.fit*100)}% · ${events.length} settled notes · ${complete ? "Ending used as cadence evidence" : "Live: cadence not assumed"} · ${ambiguous ? "Insufficient separation / evidence" : "Leading among eight candidates"}. Ranking share is not a calibrated probability.`;
+    ui.makamNote.textContent = `${best.description} Tonic candidate: ${pitchClassName(best.tonic)}. ${complete ? "Final note is treated as a possible karar, not a confirmed tonic." : "Use Finish phrase at a genuine cadence."}`;
+    ui.confidenceValue.textContent = `${shownConfidence}%`;
+    ui.confidenceRing.style.setProperty("--p", shownConfidence);
+    ui.reliabilityText.textContent = ambiguous ? "Uncertain result" : (complete ? "Completed estimate" : "Provisional estimate");
+    ui.tonicValue.textContent = pitchClassName(best.tonic);
+    ui.tonicSub.textContent = ui.tonicMode.value === "manual" ? "Manual tonic" : "Best profile alignment";
+
+    ranking.forEach(item => {
+      const originalIndex = MAKAMS.findIndex(m => m.name === item.name);
+      const value = Math.round(item.confidence * 100);
+      const bar = document.getElementById(`bar-${originalIndex}`);
+      const score = document.getElementById(`score-${originalIndex}`);
+      bar.style.width = `${Math.min(100, value)}%`;
+      score.textContent = `${value}%`;
+      ui.candidateList.appendChild(bar.closest(".candidate"));
+    });
+  }
+
+  function updateEmptyRanking() {
+    ui.reliabilityText.textContent = "Waiting for more melody…";
+    ui.makamName.textContent="—";ui.confidenceValue.textContent="0%";ui.confidenceRing.style.setProperty("--p",0);
+    MAKAMS.forEach((_, i) => { document.getElementById(`bar-${i}`).style.width = "0%"; document.getElementById(`score-${i}`).textContent = "0%"; });
+  }
+
+  function updatePitchUI(pitch) {
+    const note = centsToName(pitch.absCents);
+    ui.pitchValue.textContent = note.name;
+    ui.pitchSub.textContent = `${pitch.frequency.toFixed(1)} Hz · ${note.delta >= 0 ? "+" : ""}${note.delta} cents`;
+  }
+
+  function updateQuality(rms) {
+    const ratio = acceptedSamples / Math.max(1, acceptedSamples + rejectedSamples);
+    let label = "Low";
+    if (acceptedSamples < 5) label = "—";
+    else if (ratio > .68) label = "Good";
+    else if (ratio > .38) label = "Fair";
+    ui.qualityValue.textContent = label;
+    ui.qualitySub.textContent = rms < .008 ? "Increase source level" : `${Math.round(ratio * 100)}% usable frames`;
+  }
+
+  function setStatus(text, state = "") {
+    ui.statusText.textContent = text;
+    ui.statusDot.className = `status-dot ${state}`.trim();
+  }
+
+  function resetAnalysis() {
+    histogram = new Float64Array(BINS); trace = []; pitchWindow = []; events=[]; pending=[]; complete=false; elapsed=0;
+    document.getElementById("evidence").textContent="Collecting melodic evidence.";
+    voicedSeconds = 0; acceptedSamples = 0; rejectedSamples = 0; lastPitch = null; estimatedTonic = null; currentRanking = [];
+    ui.makamName.textContent = "—"; ui.makamNote.textContent = "Start the microphone and perform a clear melody. The estimate becomes more useful after 15–30 seconds of voiced material.";
+    ui.confidenceValue.textContent = "0%"; ui.confidenceRing.style.setProperty("--p", 0); ui.reliabilityText.textContent = "Waiting for melody…";
+    ui.pitchValue.textContent = "—"; ui.pitchSub.textContent = "No stable tone"; ui.tonicValue.textContent = "—"; ui.tonicSub.textContent = "Automatic search";
+    ui.timeValue.textContent = "0.0 s"; ui.qualityValue.textContent = "—"; ui.qualitySub.textContent = "Signal and pitch stability";
+    updateEmptyRanking(); drawTrace(); drawHistogram();
+  }
+
+  function resizeCanvases() {
+    for (const canvas of [ui.traceCanvas, ui.histCanvas]) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      canvas.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function canvasSize(canvas) { const dpr = window.devicePixelRatio || 1; return { w: canvas.width / dpr, h: canvas.height / dpr }; }
+
+  function drawTrace() {
+    const c = ui.traceCanvas, ctx = c.getContext("2d"), { w, h } = canvasSize(c);
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(173,197,255,.12)"; ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) { const y = 12 + i * (h - 24) / 4; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    if (!trace.length) return;
+    const now = elapsed*1000, minT = Math.max(0,now - 20000);
+    const tonicAbs = estimatedTonic ?? (lastPitch ? lastPitch.pcCents : 0);
+    let started = false;
+    ctx.strokeStyle = "rgba(112,225,200,.92)"; ctx.lineWidth = 2; ctx.beginPath();
+    for (const p of trace) {
+      if (p.absCents == null) { started = false; continue; }
+      const x = ((p.t - minT) / 20000) * w;
+      const relative = mod(mod(p.absCents, 1200) - tonicAbs, 1200);
+      const y = h - 12 - (relative / 1200) * (h - 24);
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  function drawHistogram() {
+    const c = ui.histCanvas, ctx = c.getContext("2d"), { w, h } = canvasSize(c);
+    ctx.clearRect(0, 0, w, h);
+    const tonic = estimatedTonic ?? 0;
+    const shifted = new Float64Array(BINS);
+    const shiftBins = Math.round(tonic / BIN_CENTS);
+    for (let i = 0; i < BINS; i++) shifted[i] = histogram[mod(i + shiftBins, BINS)];
+    const max = Math.max(...shifted, 1e-9);
+    const barW = w / BINS;
+    for (let i = 0; i < BINS; i++) {
+      const value = shifted[i] / max;
+      const barH = value * (h - 28);
+      const gradient = ctx.createLinearGradient(0, h - barH, 0, h);
+      gradient.addColorStop(0, "rgba(112,225,200,.9)"); gradient.addColorStop(1, "rgba(138,168,255,.5)");
+      ctx.fillStyle = gradient; ctx.fillRect(i * barW, h - 18 - barH, Math.max(1, barW - .4), barH);
+    }
+    ctx.fillStyle = "rgba(238,244,255,.62)"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
+    [0, 200, 400, 500, 700, 900, 1100].forEach(cents => { const x = cents / 1200 * w; ctx.fillText(`${cents}`, x, h - 4); });
+    if (currentRanking[0]) {
+      ctx.strokeStyle = "rgba(255,198,109,.8)"; ctx.setLineDash([4, 4]);
+      currentRanking[0].degrees.forEach(degree => { const x = degree / 1200 * w; ctx.beginPath(); ctx.moveTo(x, 3); ctx.lineTo(x, h - 18); ctx.stroke(); });
+      ctx.setLineDash([]);
+    }
+  }
+
+  function median(values) { const s = [...values].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; }
+  function stdDev(values) { const mean = values.reduce((a,b) => a+b,0) / values.length; return Math.sqrt(values.reduce((s,x) => s + (x-mean) ** 2, 0) / values.length); }
+
+  ui.micButton.addEventListener("click", startMicrophone);
+  ui.fileInput.addEventListener("change", e => {const f=e.target.files[0];e.target.value="";openFile(f);});
+  ui.resetButton.addEventListener("click", () => {stopAudio();resetAnalysis();setStatus("Ready");});
+  document.getElementById("finishButton").addEventListener("click",()=>{finishAnalysis();stopAudio();setStatus("Phrase finished");});
+  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:2,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence})=>({name,score,tonic,fit,rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  ui.a4Input.addEventListener('change',()=>{stopAudio();resetAnalysis();setStatus('Tuning changed; start a new analysis');});
+  ui.tonicMode.addEventListener("change", () => { ui.manualTonic.disabled = ui.tonicMode.value !== "manual"; classify(); });
+  ui.manualTonic.addEventListener("change", classify);
+  ui.sensitivity.addEventListener("input", () => ui.sensitivityValue.textContent = Number(ui.sensitivity.value).toFixed(2));
+  
+  window.addEventListener("resize", () => { resizeCanvases(); drawTrace(); drawHistogram(); });
+  window.addEventListener("beforeunload",()=>{stopAudio();if(fileObjectUrl)URL.revokeObjectURL(fileObjectUrl);});
+
+  // Expose pure numerical functions only for reproducible local tests.
+  if(window.__MAKAM_TEST__)window.__core={detectPitchYin,profileScore,MAKAMS,FEATURES,variants};
+  initUI();
+})();
+</script>
+</body>
+</html>
