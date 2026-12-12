@@ -81,7 +81,7 @@
 
     canvas { width: 100%; display: block; border-radius: 14px; background: rgba(3, 8, 16, .48); border: 1px solid var(--line); }
     #traceCanvas { height: 152px; }
-    #histCanvas { height: 188px; }
+    #histCanvas { height: 244px; }
 
     .candidate-list { display: grid; gap: 12px; }
     .candidate { display: grid; grid-template-columns: 84px 1fr 48px; gap: 10px; align-items: center; }
@@ -150,7 +150,7 @@
     <header>
       <div>
         <div class="eyebrow">Mikrotonal ezgi analizi</div>
-        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">3.1</span></h1>
+        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">3.2</span></h1>
         <p class="subtitle">Tek sesli bir ezgi dinlet veya kayıt aç. Sekiz makamı karşılaştır, karar perdesini ve melodinin seyrini incele.</p>
       </div>
       <div class="privacy">Sesin cihazında kalır</div>
@@ -230,7 +230,7 @@
           <canvas id="histCanvas"></canvas>
           <div id="degreeKey" aria-label="Makamın temel perdeleri"></div>
           <div class="small">Türk perde adları yaklaşık eşleştirilir. Referans G3 = Rast, A3 = Dügâh. Başka ahenklerde adlar değişebilir.</div>
-          <div class="notice">Numaralar ve kesikli çizgiler önde gelen makamın temel perdelerini, sütunlar duyulan seslerin dağılımını gösterir. Yatay eksende 100 sent bir yarım sestir.</div>
+          <div class="notice">Perde adları ve kesikli çizgiler önde gelen makamın temel perdelerini, sütunlar duyulan seslerin dağılımını gösterir. Yatay eksende 100 sent bir yarım sestir.</div>
         </article>
       </section>
 
@@ -477,7 +477,7 @@
     const root=tonicHeight(best.tonic);
     best.degrees.forEach((d,i)=>{
       const item=document.createElement('div'), header=document.createElement('small'), name=document.createElement('b');
-      header.textContent=(i+1)+' · '+midiToName((root+d)/100)+' · '+d+'¢';
+      header.textContent=midiToName((root+d)/100)+' · '+d+'¢';
       name.textContent=perde(root+d);
       item.append(header,name);box.append(item);
     });
@@ -857,10 +857,62 @@
     ctx.stroke();
   }
 
+  function labelDistribution(ctx,w,h,best){
+    if(!best)return 10;
+    const root=tonicHeight(best.tonic);
+    ctx.save();
+    ctx.font='600 12px system-ui';
+    ctx.fillStyle='#ffc66d';
+    ctx.textBaseline='middle';
+    const labels=best.degrees.map(d=>{
+      const name=perde(root+d), x=15+d*(w-30)/1200;
+      const width=ctx.measureText?.(name)?.width ?? name.length*8;
+      return {name,x,width};
+    });
+    // Pack names in pitch order and connect each displaced label to its own guide.
+    let edge=8;
+    for(const l of labels){
+      l.left=Math.max(edge,l.x-l.width/2);
+      edge=l.left+l.width+10;
+    }
+    edge=w-8;
+    for(let i=labels.length-1;i>=0;i--){
+      const l=labels[i];
+      l.left=Math.min(l.left,edge-l.width);
+      edge=l.left-10;
+    }
+    const vertical=labels[0].left<7.99;
+    const top=vertical?Math.min(128,Math.ceil(Math.max(...labels.map(l=>l.width)))+22):42;
+    ctx.strokeStyle='rgba(255,198,109,.75)';
+    ctx.lineWidth=1;
+    for(const l of labels){
+      if(vertical){
+        ctx.save();
+        ctx.translate(l.x,top-10);
+        ctx.rotate(-Math.PI/2);
+        ctx.textAlign='left';
+        ctx.fillText(l.name,0,0,top-20);
+        ctx.restore();
+      }else{
+        const center=l.left+l.width/2;
+        ctx.textAlign='center';
+        ctx.fillText(l.name,center,15);
+        ctx.beginPath();ctx.moveTo(center,25);ctx.lineTo(l.x,top);ctx.stroke();
+      }
+    }
+    ctx.setLineDash([4,4]);
+    for(const {x} of labels){
+      ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,h-18);ctx.stroke();
+    }
+    ctx.restore();
+    return top;
+  }
+
   function drawHistogram() {
     degreeKey();
     const c = ui.histCanvas, ctx = c.getContext("2d"), { w, h } = canvasSize(c);
     ctx.clearRect(0, 0, w, h);
+    const top=labelDistribution(ctx,w,h,currentRanking[0]);
     const tonic = estimatedTonic ?? 0;
     const shifted = new Float64Array(BINS);
     const shiftBins = Math.round(tonic / BIN_CENTS);
@@ -869,19 +921,13 @@
     const barW = (w-30) / BINS;
     for (let i = 0; i < BINS; i++) {
       const value = shifted[i] / max;
-      const barH = value * (h - 50);
+      const barH = value * (h - top - 21);
       const gradient = ctx.createLinearGradient(0, h - barH, 0, h);
       gradient.addColorStop(0, "rgba(112,225,200,.9)"); gradient.addColorStop(1, "rgba(138,168,255,.5)");
       ctx.fillStyle = gradient; ctx.fillRect(15+i * barW, h - 18 - barH, Math.max(1, barW - .4), barH);
     }
     ctx.fillStyle = "rgba(238,244,255,.62)"; ctx.font = "11px system-ui"; ctx.textAlign = "center";
     [0, 200, 400, 600, 800, 1000, 1200].forEach(cents => { const x = 15+cents / 1200 * (w-30); ctx.fillText(`${cents}`, x, h - 4); });
-    if (currentRanking[0]) {
-      ctx.strokeStyle = "rgba(255,198,109,.8)"; ctx.setLineDash([4, 4]);
-      ctx.fillStyle='#ffc66d';ctx.font='bold 12px system-ui';
-      currentRanking[0].degrees.forEach((degree,i) => { const x = 15+degree / 1200 * (w-30); ctx.fillText(String(i+1),x,16);ctx.beginPath(); ctx.moveTo(x, 22); ctx.lineTo(x, h - 18); ctx.stroke(); });
-      ctx.setLineDash([]);
-    }
   }
 
   function median(values) { const s = [...values].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; }
@@ -916,7 +962,7 @@
   ui.fileInput.addEventListener("change", e => {const f=e.target.files[0];e.target.value="";openFile(f);});
   ui.resetButton.addEventListener("click", () => {stopAudio();resetAnalysis();setStatus("Hazır");});
   document.getElementById("finishButton").addEventListener("click",()=>{finishAnalysis();stopAudio();setStatus("Cümle tamamlandı");});
-  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:3.1,selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence})=>({name,score,tonic,fit,rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:3.2,selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence})=>({name,score,tonic,fit,rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   ui.a4Input.addEventListener('change',()=>{stopAudio();resetAnalysis();setStatus('Akort değişti. Yeni bir analiz başlat.');});
   ui.tonicMode.addEventListener("change", () => { ui.manualTonic.disabled = ui.tonicMode.value !== "manual"; classify(); });
   ui.manualTonic.addEventListener("change", classify);
