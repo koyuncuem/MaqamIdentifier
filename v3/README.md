@@ -1,4 +1,6 @@
-# MaqamID 3.1
+# MaqamID 3.2
+
+Perde dağılımında Türk perde adları doğrudan kılavuz çizgilerinin üzerinde görünür. Yatay alan daraldığında adlar dikey yerleşir.
 
 Son perde, karar adayı, seyir ve perde dağılımında Batı notası ile yaklaşık Türk perde adı birlikte gösterilir. Referans G3 = Rast, A3 = Dügâh, G4 = Gerdâniye. Otomatik karar oktavı icradan tahmin edilir.
 
