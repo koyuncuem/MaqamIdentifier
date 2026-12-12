@@ -1,0 +1,354 @@
+{
+  "pitch": {
+    "old": {
+      "detected": 126,
+      "total": 126,
+      "medianCents": 86.22,
+      "within25": 3,
+      "meanCents": 81.08
+    },
+    "new": {
+      "detected": 126,
+      "total": 126,
+      "medianCents": 0.77,
+      "within25": 126,
+      "meanCents": 1.29
+    }
+  },
+  "toyMelodies": {
+    "old": {
+      "top1": 31,
+      "top3": 32,
+      "tonicWithin35": 0,
+      "total": 32
+    },
+    "new": {
+      "top1": 32,
+      "top3": 32,
+      "tonicWithin35": 32,
+      "total": 32
+    },
+    "cases": [
+      {
+        "label": "Rast",
+        "rep": 0,
+        "old": "Rast",
+        "new": "Rast",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 97.97390361001726,
+        "newTonicError": 2.02609638998274
+      },
+      {
+        "label": "Rast",
+        "rep": 1,
+        "old": "Rast",
+        "new": "Rast",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 94.97390361001726,
+        "newTonicError": 0.02609638998274022
+      },
+      {
+        "label": "Rast",
+        "rep": 2,
+        "old": "Rast",
+        "new": "Rast",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 96.97390361001726,
+        "newTonicError": 3.02609638998274
+      },
+      {
+        "label": "Rast",
+        "rep": 3,
+        "old": "Rast",
+        "new": "Rast",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 93.97390361001726,
+        "newTonicError": 3.97390361001726
+      },
+      {
+        "label": "Uşşak",
+        "rep": 0,
+        "old": "Uşşak",
+        "new": "Uşşak",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 107.97390361001726,
+        "newTonicError": 2.97390361001726
+      },
+      {
+        "label": "Uşşak",
+        "rep": 1,
+        "old": "Uşşak",
+        "new": "Uşşak",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 99.97390361001726,
+        "newTonicError": 4.97390361001726
+      },
+      {
+        "label": "Uşşak",
+        "rep": 2,
+        "old": "Uşşak",
+        "new": "Uşşak",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 96.97390361001726,
+        "newTonicError": 3.02609638998274
+      },
+      {
+        "label": "Uşşak",
+        "rep": 3,
+        "old": "Sabâ",
+        "new": "Uşşak",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 103.97390361001726,
+        "newTonicError": 3.97390361001726
+      },
+      {
+        "label": "Hüseyni",
+        "rep": 0,
+        "old": "Hüseyni",
+        "new": "Hüseyni",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 102.97390361001726,
+        "newTonicError": 2.97390361001726
+      },
+      {
+        "label": "Hüseyni",
+        "rep": 1,
+        "old": "Hüseyni",
+        "new": "Hüseyni",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 94.97390361001726,
+        "newTonicError": 4.97390361001726
+      },
+      {
+        "label": "Hüseyni",
+        "rep": 2,
+        "old": "Hüseyni",
+        "new": "Hüseyni",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 91.97390361001726,
+        "newTonicError": 1.9739036100172598
+      },
+      {
+        "label": "Hüseyni",
+        "rep": 3,
+        "old": "Hüseyni",
+        "new": "Hüseyni",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 88.97390361001726,
+        "newTonicError": 3.97390361001726
+      },
+      {
+        "label": "Hicaz",
+        "rep": 0,
+        "old": "Hicaz",
+        "new": "Hicaz",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 107.97390361001726,
+        "newTonicError": 7.97390361001726
+      },
+      {
+        "label": "Hicaz",
+        "rep": 1,
+        "old": "Hicaz",
+        "new": "Hicaz",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 99.97390361001726,
+        "newTonicError": 0.02609638998274022
+      },
+      {
+        "label": "Hicaz",
+        "rep": 2,
+        "old": "Hicaz",
+        "new": "Hicaz",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 101.97390361001726,
+        "newTonicError": 6.97390361001726
+      },
+      {
+        "label": "Hicaz",
+        "rep": 3,
+        "old": "Hicaz",
+        "new": "Hicaz",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 88.97390361001726,
+        "newTonicError": 1.0260963899827402
+      },
+      {
+        "label": "Nihavent",
+        "rep": 0,
+        "old": "Nihavent",
+        "new": "Nihavent",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 97.97390361001726,
+        "newTonicError": 2.02609638998274
+      },
+      {
+        "label": "Nihavent",
+        "rep": 1,
+        "old": "Nihavent",
+        "new": "Nihavent",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 89.97390361001726,
+        "newTonicError": 5.02609638998274
+      },
+      {
+        "label": "Nihavent",
+        "rep": 2,
+        "old": "Nihavent",
+        "new": "Nihavent",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 101.97390361001726,
+        "newTonicError": 6.97390361001726
+      },
+      {
+        "label": "Nihavent",
+        "rep": 3,
+        "old": "Nihavent",
+        "new": "Nihavent",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 83.97390361001726,
+        "newTonicError": 1.0260963899827402
+      },
+      {
+        "label": "Kürdî",
+        "rep": 0,
+        "old": "Kürdî",
+        "new": "Kürdî",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 102.97390361001726,
+        "newTonicError": 2.02609638998274
+      },
+      {
+        "label": "Kürdî",
+        "rep": 1,
+        "old": "Kürdî",
+        "new": "Kürdî",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 89.97390361001726,
+        "newTonicError": 5.02609638998274
+      },
+      {
+        "label": "Kürdî",
+        "rep": 2,
+        "old": "Kürdî",
+        "new": "Kürdî",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 101.97390361001726,
+        "newTonicError": 1.9739036100172598
+      },
+      {
+        "label": "Kürdî",
+        "rep": 3,
+        "old": "Kürdî",
+        "new": "Kürdî",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 88.97390361001726,
+        "newTonicError": 1.0260963899827402
+      },
+      {
+        "label": "Sabâ",
+        "rep": 0,
+        "old": "Sabâ",
+        "new": "Sabâ",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 107.97390361001726,
+        "newTonicError": 7.97390361001726
+      },
+      {
+        "label": "Sabâ",
+        "rep": 1,
+        "old": "Sabâ",
+        "new": "Sabâ",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 94.97390361001726,
+        "newTonicError": 0.02609638998274022
+      },
+      {
+        "label": "Sabâ",
+        "rep": 2,
+        "old": "Sabâ",
+        "new": "Sabâ",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 101.97390361001726,
+        "newTonicError": 1.9739036100172598
+      },
+      {
+        "label": "Sabâ",
+        "rep": 3,
+        "old": "Sabâ",
+        "new": "Sabâ",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 88.97390361001726,
+        "newTonicError": 1.0260963899827402
+      },
+      {
+        "label": "Mâhur",
+        "rep": 0,
+        "old": "Mâhur",
+        "new": "Mâhur",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 92.97390361001726,
+        "newTonicError": 7.02609638998274
+      },
+      {
+        "label": "Mâhur",
+        "rep": 1,
+        "old": "Mâhur",
+        "new": "Mâhur",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 94.97390361001726,
+        "newTonicError": 4.97390361001726
+      },
+      {
+        "label": "Mâhur",
+        "rep": 2,
+        "old": "Mâhur",
+        "new": "Mâhur",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 91.97390361001726,
+        "newTonicError": 3.02609638998274
+      },
+      {
+        "label": "Mâhur",
+        "rep": 3,
+        "old": "Mâhur",
+        "new": "Mâhur",
+        "oldTop3": true,
+        "newTop3": true,
+        "oldTonicError": 93.97390361001726,
+        "newTonicError": 8.97390361001726
+      }
+    ]
+  }
+}
