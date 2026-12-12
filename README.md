@@ -14,9 +14,9 @@ no audio is recorded or uploaded.
 Source: GitHub Actions**. The included workflow deploys the app on every push to
 `main`. You can also run it locally by simply opening `index.html` in a browser.)
 
-## MaqamID 3.0 · Kayıt analizi
+## MaqamID 3.1 · Kayıt analizi
 
-**[Open MaqamID 3.0](https://koyuncuem.github.io/MaqamIdentifier/v3/)** · [Source and tests](v3/)
+**[Open MaqamID 3.1](https://koyuncuem.github.io/MaqamIdentifier/v3/)** · [Source and tests](v3/)
 
 This separate eight-makam edition adds audio file analysis, selectable time ranges, synthetic examples, adjustable cadence weighting and JSON export. The original 13-family app remains at the main URL.
 
