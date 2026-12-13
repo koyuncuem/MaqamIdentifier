@@ -1,6 +1,6 @@
-# MaqamID 3.2
+# MaqamID 3.5
 
-Perde dağılımında Türk perde adları doğrudan kılavuz çizgilerinin üzerinde görünür. Yatay alan daraldığında adlar dikey yerleşir.
+Sabit perdeler görünümünde soldaki sapta icra, sağdaki sapta seçilen makam gösterilir. Her kırmızı nokta yaklaşık 40 ms ses ölçümüdür. Dikey konum perde sapmasını gösterir. Yatay konum noktaları ayırmak için rastgele dağıtılır. Makamı tanı bölümünden bir makam seçip sağdaki işaretlere dokunarak sesleri dinleyebilirsin.
 
 Son perde, karar adayı, seyir ve perde dağılımında Batı notası ile yaklaşık Türk perde adı birlikte gösterilir. Referans G3 = Rast, A3 = Dügâh, G4 = Gerdâniye. Otomatik karar oktavı icradan tahmin edilir.
 
