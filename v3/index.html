@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0a1020" />
-  <title>MaqamID 3.7 · Makam analizi</title>
+  <title>MaqamID 3.8 · Makam analizi</title>
   <style>
     :root {
       color-scheme: dark;
@@ -335,15 +335,83 @@
     }
     @media(max-width:360px){.search37{display:grid;grid-template-columns:1fr}.degree37 span{white-space:normal}}
 
-    </style>
+    #analysis38{margin-top:18px}
+#study38{border:1px solid #70e1c83b;border-radius:16px;background:linear-gradient(115deg,#102b39,#101c32 80%);padding:15px;margin:14px 0 16px}
+.head38{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.head38 .row{gap:6px}
+.copy38{font-size:14px;line-height:1.55;color:#c1cee4;margin:12px 0}
+#study38 .btn,#analysis38 .btn{font-size:13px;padding:9px 12px;border-radius:10px}
+#play38,#go38,#quick38 .btn{color:var(--accent);border-color:#70e1c845;background:#70e1c809}
+#stop38{color:#ff9d9f}
+#source38,.note38,#count38{font-size:12px;line-height:1.55;color:var(--muted)}
+#source38{margin-top:9px}
+#read38,.note38{flex:1 1 180px}
+#read38{font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
+#parts38{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px;margin:12px 0}
+.part38{display:flex;flex-direction:column;align-items:stretch;background:#071528c9;border:1px solid #91acdc35;border-radius:11px;padding:10px;color:#a7bfff;font-size:12px;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+.part38 span{font-weight:700;font-size:11px}
+.part38:first-child{color:var(--accent)}
+.part38:last-child{color:var(--warn)}
+.part38 b{color:#e0eafa;font-weight:600}
+.part38 svg{width:100%;height:48px;margin:4px 0}
+.part38 circle{fill:currentColor}
+.part38.on38,.part38:hover,.part38:focus-visible{border-color:currentColor;background:#1b364b}
+.part38 circle.on38{fill:white;stroke:currentColor;stroke-width:3;r:5px}
+.check38{display:flex;align-items:center;gap:6px;color:#bbcee7;font-size:13px;cursor:pointer}
+.check38 input{accent-color:var(--accent);width:16px;height:16px}
+#quick38,#options38{gap:7px;flex-wrap:wrap}
+#options38{margin-top:14px}
+#options38 button{font-size:13px;border:1px solid #839fc235;padding:8px 12px;color:#c1cee4;background:#081425;border-radius:9px;font-weight:680}
+#options38 button[aria-pressed=true]{background:#70e1c81c;color:#84ead6;border-color:#70e1c880}
+#result38{color:var(--muted);font-size:13px;margin:12px 0}
+#cue38{color:#daebff;font-size:14px;line-height:1.6;margin:12px 0}
+#cue38 div{display:flex;gap:14px;align-items:baseline;margin-top:4px}
+#cue38 span,.stamp38{font-size:12px;color:#94b2ed;font-variant-numeric:tabular-nums}
+#markHeader38{margin:18px 0 8px;font-size:14px}
+#time38{max-height:325px;overflow-y:auto;scrollbar-width:thin;margin-bottom:10px}
+.event38{width:100%;background:#091528;color:#b3c7e7;border:0;border-left:3px solid #506487;border-radius:7px;padding:9px;display:grid;grid-template-columns:76px minmax(115px,1fr) minmax(120px,1.3fr);align-items:baseline;text-align:left;gap:4px;font-size:13px;margin:4px 0;overflow-wrap:anywhere}
+.event38 b{color:var(--text)}
+button.event38:hover{background:#1a3048}
+.event38.hit38{border-left-color:var(--accent)}
+.event38 small{grid-column:2/-1;color:var(--accent);font-size:12px}
+#family38{font-size:13px;line-height:1.5;color:var(--warn);margin:10px 0}
+#about38{font-size:13px;line-height:1.6}
+#demo{max-width:100%}
+@media(max-width:680px){
+ #parts38{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
+ .part38:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .part38:last-child:nth-child(odd) svg{grid-column:2;grid-row:1/3}
+ #study38{padding:11px}
+ .event38{grid-template-columns:68px minmax(0,1fr)}
+ .event38 span:nth-child(3){grid-column:2}
+ #analysis38 .btn,#options38 button{padding:9px;font-size:12px}
+}
+#link38{display:inline-block;line-height:1.4;margin:12px 10px 0 0;color:#b2caff;font-size:13px;text-underline-offset:4px}
+#analysis38,#study38{scroll-margin-top:16px}
+.event38{scroll-margin:6px}
+.event38.now38{background:#26364a;outline:1px solid var(--warn);outline-offset:-1px}
+.event38.now38 .stamp38,#traceHint38{color:var(--warn)}
+#traceHint38{margin:8px 0 0;font-size:12px;line-height:1.5}
+#traceCanvas.markers38{cursor:pointer}
+#study38:focus-visible,#analysis38:focus-visible{outline:2px solid var(--accent)}
+    #direction38 summary{font-size:14px}
+    #direction38 .note37 b,#direction38 th[scope="col"]:nth-child(2){color:var(--accent)}
+    #direction38 th[scope="col"]:last-child{color:#a8baff}
+    #direction38 small{font-size:.92em;color:#aabdd7;font-weight:500}
+    #direction38 .few38{color:#ffc66d}
+    #direction38 th[scope="row"]{font-weight:600;white-space:normal;overflow-wrap:anywhere}
+    #direction38 table td{padding-right:0;white-space:normal}
+    #direction38 table{font-variant-numeric:tabular-nums;line-height:1.55}
+
+</style>
 </head>
 <body>
   <main class="shell">
     <header>
       <div>
         <div class="eyebrow">Mikrotonal ezgi analizi</div>
-        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">3.7</span></h1>
-        <p class="subtitle">Bir kayıt aç veya mikrofonla dinlet. 45 makam arasından adayları incele, farklı nazariyat profillerini aynı karardan dinle.</p>
+        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">3.8</span></h1>
+        <p class="subtitle">Bir kayıt aç veya mikrofonla dinlet. 45 makamın seyirlerini karşılaştır, kalışları incele ve cümleleri tanbur sapında dinle.</p>
       </div>
       <div class="privacy">Sesin cihazında kalır</div>
     </header>
@@ -378,7 +446,7 @@
               <div class="small">İlk aday</div>
               <div id="makamName" class="makam-name">—</div>
               <div id="makamNote" class="makam-note">Mikrofonu açıp 15–30 saniye çal veya söyle. Uygulamayı keşfetmek için örnek bir ezgi de seçebilirsin.</div>
-              <a id="tuneLink36" href="#guideHead" hidden></a>
+              <a id="link38" href="#analysis38">Seyir alıştırmalarını keşfet ↘</a><a id="tuneLink36" href="#guideHead" hidden></a>
             </div>
             <div id="confidenceRing" class="confidence-ring">
               <div class="confidence-inner">
@@ -415,10 +483,32 @@
           </div>
 
           <div class="panel-head"><h2>Seyir</h2><span class="small">Son 20 saniye · Batı notası ve Türk perdesi</span></div>
-          <canvas id="traceCanvas"></canvas>
+          <canvas id="traceCanvas" aria-label="Son 20 saniyenin seyri"></canvas><div hidden id="traceHint38"></div>
           <div id="phraseNotes" aria-label="Son belirgin perdeler"></div>
         </article>
 
+        <article class="panel" id="analysis38">
+          <div class="row head38"><h2>Seyir analizi</h2><label class="check38"><input id="weight38" type="checkbox" checked> Sıralamaya kat</label></div>
+          <div id="empty38">
+            <p class="copy38">Bir örnekle başla. Uygulama cümlelerin hangi perdelerde durduğunu ve hangi sırayla ilerlediğini inceler.</p>
+            <div class="row" id="quick38"><button type="button" class="btn" data-m="Bayatî">Bayatî</button><button type="button" class="btn" data-m="İsfahan">İsfahan</button><button type="button" class="btn" data-m="Muhayyer">Muhayyer</button><button type="button" class="btn" data-m="Hicaz">Hicaz</button></div>
+          </div>
+          <div id="out38" hidden>
+            <div class="row" id="options38" role="group" aria-label="İlk üç adayın seyrini karşılaştır"></div>
+            <div id="result38"></div>
+            <div id="cue38"></div>
+            <div class="row head38" id="markHeader38"><strong>Kalışlar ve olası çeşniler</strong><span class="small" id="count38"></span></div>
+            <div id="time38"></div>
+            <div id="family38" hidden></div>
+            <div class="row head38"><span class="note38" id="hint38"></span><button class="btn" id="go38" type="button">Seyri çalış ↓</button></div>
+          </div>
+          <details id="about38"><summary>Seyir puanı nasıl hesaplanıyor?</summary>
+            <p>Kayıttaki uzun sesler ve aralardaki sessizlikler, olası cümle sonlarını işaretler. Uygulama yaklaşan sesleri, kalış perdesini ve kalışların sırasını her makam için bir örnek seyirle karşılaştırır. Bazı makamlarda karakteristik sıçramalar ve perde değişimleri de hesaba katılır.</p>
+            <p>Bir cümle atlanabilir veya farklı biçimde çalınabilir. Çeşni etiketleri, kalışa yakın aralıkların benzerliğinden çıkarılan ipuçlarıdır. Tek başına geçkiyi kanıtlamaz. Son kararın değerlendirilmesi için cümleyi bitir ve son perde ayarını açık tut.</p>
+            <p>“Sıralamaya kat” seçeneğini kapatarak aynı kaydı 3.7 puanlamasıyla karşılaştırabilirsin. Yüzdeler adayların göreli payıdır. Seyir eşleşmeleri doğruluk yüzdesi vermez.</p>
+            <p>43 makamın seyir bilgisi için Murat Aydemir’in <i>Turkish Music Makam Guide</i> kitabından yararlanıldı. Irak ve Dügâh çalışmaları MaqamID ders dizilerine dayanır. Ses örnekleri tarayıcıda üretilir.</p>
+          </details>
+        </article>
         <article class="panel" style="margin-top:18px">
           <div class="panel-head neckHead"><h2>Perde dağılımı</h2>
             <select class="btn" aria-label="Dağılım görünümü" id="viewMode">
@@ -470,7 +560,14 @@
       <div id="root36"><span id="base36"></span><span id="decision36"></span></div>
     </div>
 
-    </div><div id="fixedView">
+    </div>      <section id="study38" hidden aria-labelledby="title38">
+        <div class="row head38"><h2 id="title38"></h2><div class="row"><button class="btn" type="button" id="play38">▶ Tüm seyir</button><button class="btn" type="button" id="stop38" hidden>■ Durdur</button></div></div>
+        <p class="copy38" id="tip38"></p>
+        <div id="parts38"></div>
+        <div class="row head38"><span id="read38"></span><button id="studyDemo38" title="Yeni bir örnek açar ve mevcut analizi değiştirir" class="btn" type="button">Örneği analiz et</button></div>
+        <div id="source38"></div>
+      </section>
+<div id="fixedView">
             <div class="row neckHead">
               <select class="btn" id="reg" aria-label="Oktav aralığı">
                 <option value="-1">Tüm oktavlar birleşik</option>
@@ -519,6 +616,7 @@
                   </table>
                 </div>
               </details>
+              <div id="direction38" hidden></div>
             </section>
 
             <div class="small neckHelp"><span id="dotsHint36">Her kırmızı nokta yaklaşık 40 ms’lik bir ölçümdür.</span> Çizginin üstü daha tiz, altı daha pesttir. Yatay konum yalnızca noktaları ayırır. Sağdaki işaretlere dokunarak makamın perdelerini dinleyebilirsin.</div>
@@ -1057,6 +1155,10 @@
       targetHz:r.targetIndex<0?null:midiToFrequency((5500+(ref-3)*1200+frets[k]+r.medianCents-r.targetDelta)/100)
     }));
     return {
+      seyirAnalysis:{enabled:useSeyir38,clock:'sourceSeconds',top:currentRanking.slice(0,3).map(r=>({
+        name:r.name,sourcePages:books38[r.name].p,profileScore:r.rawScore,seyirBonus:useSeyir38?r.seyir.points:0,
+        evidence:r.seyir.cues,phrases:r.seyir.marks,matchedStages:r.seyir.links}))},
+      intonationByArrival:directionData38(Number(el('reg').value)||-1),
       recognition:{candidateCount:coreOnly37?8:45,profile:names37[model37],
         appliedToStudy:data?names37[data.projection.applied]:null,
         toleranceMode:el('tolerance36').value==='auto'?'auto':'fixed',toleranceCents:tolerance36(),variation:adaptive37},
@@ -1355,13 +1457,13 @@
       lower,upper:alt?'Hicaz dörtlüsü':upper,rests,hint};
   }
   function stopLesson(){
-    lessonRun++;
+    lessonRun++;markStudy38(null);
     if(lessonGain){lessonGain.disconnect();lessonGain=null;}
     if(lit)lit.classList.remove('playing');
     const clearLit=!!lit;lit=null;if(clearLit)paintNeck();el('haltLesson').hidden=true;
     el('listenHint').textContent='Bir perdeye dokunarak sesini dinle.';
   }
-  async function hear(indices,customPitches=null){
+  async function hear(indices,customPitches=null,sequence=null){
     stopLesson();
     if(usingMicrophone){el('listenHint').textContent='Örnekleri dinlemek için önce mikrofonu kapat.';return;}
     const run=lessonRun, data=lessonData(lessonId);
@@ -1376,7 +1478,8 @@
       el('haltLesson').hidden=false;
       const onset=ac.currentTime+.045;
       indices.forEach((k,j)=>{
-        const t=onset+j*.48, end=t+(j===indices.length-1?.75:.46);
+        const step=sequence?.[j];
+        const t=onset+(step?.start??j*.48), end=t+(step?.duration??(j===indices.length-1?.75:.46));
         const o=ac.createOscillator(),g=ac.createGain();
         const heard=customPitches?.[j]??data.pitches[k];
         o.frequency.value=midiToFrequency(heard/100);
@@ -1386,12 +1489,15 @@
         setTimeout(()=>{
           if(run!==lessonRun)return;
           if(lit)lit.classList.remove('playing');
-          lit=el('tone'+k);lit.classList.add('playing');paintNeck();
+          lit=k<0?null:el('tone'+k);lit?.classList.add('playing');
+          if(step)markStudy38(step);
+          paintNeck();
+          if(step){el('listenHint').textContent=el('read38').textContent;return}
           el('listenHint').textContent=(customPitches?(j===0?'53 koma · ':'Profil · '):'')+data.names[k]+' · '+midiToName(heard/100)+' · '+o.frequency.value.toFixed(1)+' Hz';
         },Math.max(0,(t-ac.currentTime)*1000));
         if(j===indices.length-1)o.onended=()=>{if(run===lessonRun)stopLesson()};
       });
-    }catch{stopLesson();el('listenHint').textContent='Ses açılamadı. Tarayıcı ses ayarlarını kontrol et.';}
+    }catch{stopLesson();el('listenHint').textContent='Ses açılamadı. Tarayıcı ses ayarlarını kontrol et.';if(sequence)el('read38').textContent=el('listenHint').textContent;}
   }
   function showLesson(i,force=false){
     const a=tuneFor36(i);
@@ -1401,7 +1507,7 @@
     lastStudy36=key;
     stopLesson();
     if(i!==lessonId)upperAlt=false;
-    lessonId=i;alignment36=a;
+    lessonId=i;alignment36=a;study38(i);
     const box=el('lessonBody');
     if(i<0){box.hidden=true;el('lessonIntro').hidden=false;paintNeck();return;}
     box.hidden=false;el('lessonIntro').hidden=true;
@@ -1715,6 +1821,2890 @@
     }
   }
 
+  // Relative intervals are kept in register. No octave folding of phrase endings.
+  const koma38=1200/53;
+  const written38=k=>perde(5500+(k-31)*koma38);
+  const books38={
+ "Rast": {
+  "p": "33–34",
+  "tip": "Nevâ’nın üstüne çıkarken Eviç’i, Nevâ’ya dönerken onun yerini alan Acem’i dinle. Karardan önce Yegâh’a kadar inebilirsin.",
+  "stages": [
+   [
+    "Rast çevresinde giriş",
+    [
+     31,
+     40,
+     48,
+     40,
+     26,
+     31
+    ]
+   ],
+   [
+    "Nevâ’da Rast",
+    [
+     48,
+     53,
+     62,
+     71,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     71,
+     79,
+     84,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Yegâh’a genişleme",
+    [
+     53,
+     48,
+     40,
+     31,
+     26,
+     18,
+     9
+    ]
+   ],
+   [
+    "Rast’ta karar",
+    [
+     18,
+     26,
+     31,
+     48,
+     40,
+     26,
+     31
+    ]
+   ]
+  ]
+ },
+ "Pençgâh": {
+  "p": "38–40",
+  "tip": "Bu örnekte Pençgâh-ı Zâid’i dinliyorsun. Nevâ’dan Rast’a inerken Nîm Hicaz’ı vurgula ve Bûselik üzerinden Dügâh’a geç.",
+  "stages": [
+   [
+    "Nevâ çevresinde giriş",
+    [
+     62,
+     57,
+     49,
+     40,
+     49,
+     57,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Rast",
+    [
+     71,
+     79,
+     84,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     84,
+     75,
+     71,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Rast",
+    [
+     57,
+     62,
+     57,
+     49,
+     40
+    ]
+   ],
+   [
+    "Rast’ta Pençgâh",
+    [
+     49,
+     57,
+     62,
+     57,
+     49,
+     40,
+     31
+    ]
+   ]
+  ]
+ },
+ "Pesendîde": {
+  "p": "42–43",
+  "tip": "Nevâ’da Rast’tan Bûselik’e geçişi dinle. Nişabur’dan sonra Rast çeşnisini önce Dügâh’ta, sonra Rast’ta duyur.",
+  "stages": [
+   [
+    "Nevâ’da Rast",
+    [
+     62,
+     71,
+     79,
+     84,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     71,
+     75,
+     93,
+     84,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Bûselik’te Nişabur",
+    [
+     57,
+     62,
+     71,
+     62,
+     57,
+     49
+    ]
+   ],
+   [
+    "Dügâh’ta Rast",
+    [
+     40,
+     49,
+     57,
+     62,
+     57,
+     49,
+     40
+    ]
+   ],
+   [
+    "Rast’ta karar",
+    [
+     48,
+     62,
+     53,
+     48,
+     40,
+     26,
+     31
+    ]
+   ]
+  ]
+ },
+ "Mâhur": {
+  "p": "49–50",
+  "tip": "İlk yarım kararı Gerdâniye’de duy. İnişte Hüseynî ve Çargâh’taki kalışlar, Nevâ’da beklenen ikinci yarım kararın yerini alabilir.",
+  "stages": [
+   [
+    "Gerdâniye’de yarım karar",
+    [
+     84,
+     93,
+     102,
+     93,
+     84,
+     80,
+     84
+    ]
+   ],
+   [
+    "Muhayyer’de Bûselik",
+    [
+     93,
+     102,
+     106,
+     102,
+     93,
+     89,
+     93
+    ]
+   ],
+   [
+    "Hüseynî’de kalış",
+    [
+     84,
+     79,
+     71,
+     79,
+     84,
+     79,
+     71
+    ]
+   ],
+   [
+    "Çargâh’ta Çargâh",
+    [
+     75,
+     71,
+     62,
+     53,
+     62,
+     53
+    ]
+   ],
+   [
+    "Rast’ta karar",
+    [
+     49,
+     40,
+     31,
+     18,
+     49,
+     40,
+     31
+    ]
+   ]
+  ]
+ },
+ "Nikriz": {
+  "p": "55–56",
+  "tip": "Dik Kürdî ile Nîm Hicaz arasındaki geniş aralığı dinle. Segâh’ta kısa bir kalıştan sonra Nikriz’e ani dönüşü fark et.",
+  "stages": [
+   [
+    "Rast’ta Nikriz",
+    [
+     31,
+     40,
+     45,
+     57,
+     45,
+     40,
+     31
+    ]
+   ],
+   [
+    "Nevâ’da yarım karar",
+    [
+     40,
+     45,
+     57,
+     62,
+     71,
+     79,
+     62
+    ]
+   ],
+   [
+    "Segâh’ta asma karar",
+    [
+     75,
+     70,
+     62,
+     53,
+     48,
+     53,
+     48
+    ]
+   ],
+   [
+    "Rast’ta Nikriz kararı",
+    [
+     45,
+     57,
+     62,
+     57,
+     45,
+     40,
+     31
+    ]
+   ]
+  ]
+ },
+ "Segâh": {
+  "p": "58–60",
+  "tip": "Acem’li Segâh beşlisinin içinde Nevâ’da Uşşak çeşnisini ara. Dügâh’ta kısa bir kalışın ardından Kürdî yedeniyle Segâh’a dön.",
+  "stages": [
+   [
+    "Segâh çevresinde giriş",
+    [
+     48,
+     53,
+     62,
+     53,
+     44,
+     48
+    ]
+   ],
+   [
+    "Nevâ’da Uşşak",
+    [
+     53,
+     62,
+     70,
+     84,
+     75,
+     70,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     53,
+     48,
+     53,
+     62,
+     53,
+     48,
+     40
+    ]
+   ],
+   [
+    "Segâh’ta karar",
+    [
+     48,
+     62,
+     70,
+     62,
+     53,
+     44,
+     48
+    ]
+   ]
+  ]
+ },
+ "Müstear": {
+  "p": "61–62",
+  "tip": "Segâh’tan Nevâ’ya çıkarken Nîm Hicaz’ı dinle. İnişte bir kez Çargâh, bir kez Nîm Hicaz kullanarak Segâh ve Müstear çeşnilerini karşılaştır.",
+  "stages": [
+   [
+    "Segâh’ta Müstear",
+    [
+     48,
+     57,
+     62,
+     57,
+     44,
+     48
+    ]
+   ],
+   [
+    "Nevâ’da yarım karar",
+    [
+     57,
+     62,
+     71,
+     79,
+     84,
+     71,
+     62
+    ]
+   ],
+   [
+    "Gerdâniye vurgusu",
+    [
+     71,
+     79,
+     84,
+     93,
+     84
+    ]
+   ],
+   [
+    "Segâh çeşnisi",
+    [
+     75,
+     70,
+     62,
+     53,
+     48
+    ]
+   ],
+   [
+    "Segâh’ta Müstear kararı",
+    [
+     57,
+     62,
+     70,
+     62,
+     57,
+     44,
+     48
+    ]
+   ]
+  ]
+ },
+ "Hüzzam": {
+  "p": "69–71",
+  "tip": "Nevâ çevresinde Hisar’ı yazılandan biraz tiz duyabilirsin. Karara yaklaşırken bu perdenin Dik Hisar’a doğru yükselişini dinle.",
+  "stages": [
+   [
+    "Nevâ’da yarım karar",
+    [
+     62,
+     68,
+     79,
+     68,
+     62,
+     53,
+     62
+    ]
+   ],
+   [
+    "Eviç’te kalış",
+    [
+     68,
+     79,
+     84,
+     93,
+     84,
+     79
+    ]
+   ],
+   [
+    "Hisar’da kalış",
+    [
+     84,
+     79,
+     68,
+     62,
+     68
+    ]
+   ],
+   [
+    "Segâh’ta karar",
+    [
+     62,
+     70,
+     62,
+     53,
+     48,
+     44,
+     48
+    ]
+   ]
+  ]
+ },
+ "Sûzinak": {
+  "p": "72–75",
+  "tip": "Bu örnekte Basit Sûzinak’ı dinliyorsun. Nevâ’da Hicaz’ı duyduktan sonra Segâh’taki Hüzzam ve Dügâh’taki Karcığar kalışlarını izle.",
+  "stages": [
+   [
+    "Nevâ çevresinde giriş",
+    [
+     62,
+     53,
+     48,
+     40,
+     48,
+     53,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Hicaz",
+    [
+     67,
+     79,
+     84,
+     79,
+     67,
+     62
+    ]
+   ],
+   [
+    "Segâh’ta Hüzzam",
+    [
+     62,
+     68,
+     79,
+     68,
+     62,
+     53,
+     48
+    ]
+   ],
+   [
+    "Dügâh’ta Karcığar",
+    [
+     53,
+     62,
+     67,
+     62,
+     53,
+     48,
+     40
+    ]
+   ],
+   [
+    "Rast’ta karar",
+    [
+     48,
+     53,
+     62,
+     53,
+     48,
+     40,
+     31
+    ]
+   ]
+  ]
+ },
+ "Hicazkâr": {
+  "p": "77–79",
+  "tip": "Gerdâniye’deki Bûselik kalışını Nevâ’daki Hicaz kalışı izler. Çargâh’ta Nikriz’i duyduktan sonra Zirgüle üzerinden Rast’a in.",
+  "stages": [
+   [
+    "Gerdâniye’de Bûselik",
+    [
+     84,
+     93,
+     97,
+     106,
+     97,
+     93,
+     84
+    ]
+   ],
+   [
+    "Nevâ’da Hicaz",
+    [
+     79,
+     67,
+     62,
+     67,
+     79,
+     67,
+     62
+    ]
+   ],
+   [
+    "Çargâh’ta Nikriz",
+    [
+     67,
+     79,
+     84,
+     79,
+     67,
+     62,
+     53
+    ]
+   ],
+   [
+    "Rast’ta Zirgüleli Hicaz",
+    [
+     48,
+     53,
+     62,
+     53,
+     48,
+     36,
+     31
+    ]
+   ]
+  ]
+ },
+ "Kürdilihicazkâr": {
+  "p": "80–83",
+  "tip": "Arazbar’la başlayan bu örnekte Gerdâniye’de Bûselik’ten Nevâ’da Uşşak’a geç. Rast’a inerken Nîm Zirgüle, karara doğru biraz tizleşip Zirgüle’ye yaklaşabilir.",
+  "stages": [
+   [
+    "Gerdâniye’de Bûselik",
+    [
+     84,
+     97,
+     106,
+     97,
+     93,
+     84
+    ]
+   ],
+   [
+    "Nevâ’da Uşşak",
+    [
+     75,
+     70,
+     62,
+     70,
+     75,
+     70,
+     62
+    ]
+   ],
+   [
+    "Çargâh’ta Bûselik",
+    [
+     53,
+     62,
+     66,
+     75,
+     66,
+     62,
+     53
+    ]
+   ],
+   [
+    "Rast’ta Kürdî",
+    [
+     44,
+     35,
+     31,
+     53,
+     44,
+     36,
+     31
+    ]
+   ]
+  ]
+ },
+ "Bûselik": {
+  "p": "84–85",
+  "tip": "Çargâh’taki kısa kalıştan sonra Hüseynî’ye yüksel. Karara yaklaşırken Rast’ın yerini alan Nîm Zirgüle’nin Dügâh’a çekilişini dinle.",
+  "stages": [
+   [
+    "Dügâh çevresinde giriş",
+    [
+     40,
+     49,
+     53,
+     49,
+     31,
+     40
+    ]
+   ],
+   [
+    "Çargâh’ta asma karar",
+    [
+     31,
+     40,
+     49,
+     53,
+     62,
+     53
+    ]
+   ],
+   [
+    "Hüseynî’de yarım karar",
+    [
+     62,
+     71,
+     79,
+     93,
+     84,
+     79,
+     71
+    ]
+   ],
+   [
+    "Dügâh’ta Bûselik",
+    [
+     62,
+     53,
+     49,
+     40,
+     35,
+     40
+    ]
+   ]
+  ]
+ },
+ "Nihavent": {
+  "p": "87–88",
+  "tip": "Nevâ’da Kürdî çeşnisini dinle. Burada kısa bir Hicaz duyulabilir, ama bu çeşni uzadığında ezgi Neveser’e veya Şedaraban’a yaklaşır.",
+  "stages": [
+   [
+    "Nevâ çevresinde giriş",
+    [
+     62,
+     53,
+     44,
+     53,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Kürdî",
+    [
+     66,
+     75,
+     84,
+     75,
+     66,
+     62
+    ]
+   ],
+   [
+    "Kürdî’de Çargâh",
+    [
+     75,
+     66,
+     62,
+     53,
+     44
+    ]
+   ],
+   [
+    "Rast’ta Bûselik",
+    [
+     53,
+     44,
+     40,
+     31,
+     26,
+     31
+    ]
+   ]
+  ]
+ },
+ "Neveser": {
+  "p": "89–90",
+  "tip": "Rast üzerindeki Nikriz beşlisi Nevâ’da Hicaz’la birleşir. Nevâ’nın üstündeki Hisar–Eviç aralığı Neveser’i Nikriz’den ayırmaya yardım eder.",
+  "stages": [
+   [
+    "Nevâ çevresinde giriş",
+    [
+     62,
+     57,
+     45,
+     40,
+     57,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Hicaz",
+    [
+     67,
+     79,
+     84,
+     79,
+     67,
+     62
+    ]
+   ],
+   [
+    "Rast’ta Neveser",
+    [
+     57,
+     62,
+     57,
+     45,
+     40,
+     26,
+     31
+    ]
+   ]
+  ]
+ },
+ "Şedaraban": {
+  "p": "91–93",
+  "tip": "Nevâ’daki Hicaz’dan sonra Rast’ta Neveser’i duy. Karara yaklaşırken Nîm Hicaz’ın yerini Çargâh’ın alması Yegâh’taki Hicaz Hümâyun’u hazırlar.",
+  "stages": [
+   [
+    "Nevâ’da Hicaz",
+    [
+     62,
+     67,
+     84,
+     79,
+     67,
+     57,
+     62
+    ]
+   ],
+   [
+    "Rast’ta Neveser",
+    [
+     67,
+     62,
+     57,
+     45,
+     40,
+     31
+    ]
+   ],
+   [
+    "Rast’ta Bûselik",
+    [
+     40,
+     44,
+     53,
+     62,
+     53,
+     44,
+     31
+    ]
+   ],
+   [
+    "Yegâh’ta Hicaz",
+    [
+     40,
+     31,
+     26,
+     14,
+     9,
+     4,
+     9
+    ]
+   ]
+  ]
+ },
+ "Acem": {
+  "p": "96–97",
+  "tip": "Acem’de Çargâh çeşnisiyle yükselirken Sünbüle’yi dinle. Nevâ’da Bûselik’le kalıp Dügâh’a inerken Bayatî’nin tanıdık seyrini duyabilirsin.",
+  "stages": [
+   [
+    "Acem çevresinde giriş",
+    [
+     75,
+     71,
+     62,
+     71,
+     84,
+     75
+    ]
+   ],
+   [
+    "Acem’de Çargâh",
+    [
+     84,
+     93,
+     106,
+     97,
+     93,
+     84,
+     75
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     71,
+     84,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     53,
+     48,
+     53,
+     62,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "Acemaşiran": {
+  "p": "101–103",
+  "tip": "Acem ve Çargâh’taki kalışlardan sonra Dügâh’ta kısa bir Uşşak duyabilirsin. İniş sürerken Segâh’tan Kürdî’ye geçişe kulak ver.",
+  "stages": [
+   [
+    "Acem’de Çargâh",
+    [
+     75,
+     84,
+     97,
+     93,
+     84,
+     75
+    ]
+   ],
+   [
+    "Çargâh’ta yarım karar",
+    [
+     71,
+     62,
+     53,
+     62,
+     71,
+     53
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     62,
+     53,
+     48,
+     40
+    ]
+   ],
+   [
+    "Acemaşiran’da Çargâh",
+    [
+     53,
+     44,
+     40,
+     31,
+     22,
+     18,
+     22
+    ]
+   ]
+  ]
+ },
+ "Ferahfezâ": {
+  "p": "104–105",
+  "tip": "Acem’den başlayan inişte Acemaşiran’daki kalışı dinle. Ezginin oradan Yegâh’a uzanıp Bûselik’le sonuçlanması Ferahfezâ’yı belirginleştirir.",
+  "stages": [
+   [
+    "Acem’de Çargâh",
+    [
+     75,
+     93,
+     97,
+     93,
+     84,
+     75
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     84,
+     75,
+     71,
+     62,
+     71,
+     62
+    ]
+   ],
+   [
+    "Acemaşiran’da Çargâh",
+    [
+     53,
+     44,
+     40,
+     53,
+     40,
+     31,
+     22
+    ]
+   ],
+   [
+    "Dügâh’ta Kürdî",
+    [
+     31,
+     40,
+     53,
+     62,
+     53,
+     44,
+     40
+    ]
+   ],
+   [
+    "Yegâh’ta Bûselik",
+    [
+     31,
+     40,
+     31,
+     22,
+     18,
+     4,
+     9
+    ]
+   ]
+  ]
+ },
+ "Bayatî Araban": {
+  "p": "114–116",
+  "tip": "Muhayyer’de Kürdî’den Gerdâniye’de Bûselik’e inişi izle. Nevâ’da Hicaz’la kalıştan sonra Acem ve Hüseynî duyulduğunda Bayatî’ye dönüşü dinle.",
+  "stages": [
+   [
+    "Muhayyer’de Kürdî",
+    [
+     93,
+     97,
+     106,
+     115,
+     106,
+     97,
+     93
+    ]
+   ],
+   [
+    "Gerdâniye’de Bûselik",
+    [
+     84,
+     93,
+     106,
+     97,
+     93,
+     84
+    ]
+   ],
+   [
+    "Nevâ’da Hicaz",
+    [
+     79,
+     84,
+     79,
+     67,
+     62,
+     57,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     71,
+     75,
+     84,
+     71,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     53,
+     48,
+     53,
+     48,
+     31,
+     40
+    ]
+   ]
+  ]
+ },
+ "Karcığar": {
+  "p": "117–119",
+  "tip": "Nevâ’daki Hicaz’dan Çargâh’taki Nikriz’e inişi dinle. Tiz bölgede uzun süre gezinmek ezgiyi Bayatî Araban’a yaklaştırır.",
+  "stages": [
+   [
+    "Nevâ çevresinde giriş",
+    [
+     62,
+     53,
+     48,
+     53,
+     62
+    ]
+   ],
+   [
+    "Çargâh’ta Nikriz",
+    [
+     67,
+     79,
+     84,
+     79,
+     67,
+     62,
+     53
+    ]
+   ],
+   [
+    "Nevâ’da Hicaz",
+    [
+     62,
+     79,
+     84,
+     93,
+     79,
+     67,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Karcığar",
+    [
+     79,
+     67,
+     62,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "Kürdî": {
+  "p": "138–139",
+  "tip": "Giriş Dügâh veya Nevâ çevresinden yapılabilir. Nevâ’da Bûselik’le kalıştan sonra Kürdî perdesinin Dügâh’a yakınlığına kulak ver.",
+  "stages": [
+   [
+    "Dügâh’ta Kürdî",
+    [
+     40,
+     44,
+     53,
+     62,
+     53,
+     44,
+     40
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     53,
+     62,
+     71,
+     84,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Çargâh’ta Çargâh",
+    [
+     71,
+     75,
+     71,
+     62,
+     53
+    ]
+   ],
+   [
+    "Rast’ta Bûselik",
+    [
+     62,
+     53,
+     44,
+     40,
+     31
+    ]
+   ],
+   [
+    "Dügâh’ta karar",
+    [
+     40,
+     53,
+     44,
+     40
+    ]
+   ]
+  ]
+ },
+ "Nişâburek": {
+  "p": "152–153",
+  "tip": "Hüseynî’den Muhayyer’e çıkarken Nîm Şehnaz’a kulak ver. İnişte Gerdâniye ile Hüseynî’de Bûselik, ardından Dügâh’ta Rast duyulur.",
+  "stages": [
+   [
+    "Hüseynî çevresinde giriş",
+    [
+     71,
+     62,
+     57,
+     62,
+     71
+    ]
+   ],
+   [
+    "Hüseynî’de Bûselik",
+    [
+     80,
+     88,
+     93,
+     84,
+     80,
+     71
+    ]
+   ],
+   [
+    "Dügâh’ta Rast",
+    [
+     62,
+     57,
+     49,
+     57,
+     49,
+     35,
+     40
+    ]
+   ]
+  ]
+ },
+ "Yegâh": {
+  "p": "154–156",
+  "tip": "Nevâ’daki Rast’tan sonra Dügâh’ta önce Uşşak, sonra Rast duyabilirsin. Bu değişimi Segâh ve Çargâh’ın yerini Bûselik ve Nîm Hicaz’ın alışından izle.",
+  "stages": [
+   [
+    "Nevâ’da Rast",
+    [
+     62,
+     71,
+     79,
+     84,
+     71,
+     57,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     53,
+     62,
+     53,
+     48,
+     40
+    ]
+   ],
+   [
+    "Dügâh’ta Rast",
+    [
+     49,
+     57,
+     62,
+     57,
+     49,
+     40
+    ]
+   ],
+   [
+    "Yegâh’ta Rast",
+    [
+     31,
+     26,
+     18,
+     26,
+     18,
+     4,
+     9
+    ]
+   ]
+  ]
+ },
+ "Nühüft": {
+  "p": "154–157",
+  "tip": "Nevâ’dan Yegâh’a kadar inen cümle bitmiş gibi duyulabilir. Ardından Hüseynîaşiran’da Uşşak’la gelen karar Nühüft’ü Yegâh’tan ayırır.",
+  "stages": [
+   [
+    "Nevâ’da Rast",
+    [
+     62,
+     79,
+     84,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Rast",
+    [
+     57,
+     49,
+     62,
+     57,
+     49,
+     40
+    ]
+   ],
+   [
+    "Yegâh’ta Rast",
+    [
+     31,
+     40,
+     31,
+     26,
+     18,
+     9
+    ]
+   ],
+   [
+    "Hüseynîaşiran’da Uşşak",
+    [
+     18,
+     31,
+     40,
+     31,
+     26,
+     18
+    ]
+   ]
+  ]
+ },
+ "Tâhir-Bûselik": {
+  "p": "120–125",
+  "tip": "Muhayyer’deki Uşşak ve Nevâ’daki Rast kalışları Tâhir’i duyurur. Son cümlede Çargâh’tan Dügâh’a inerken aradaki Bûselik perdesini dinle.",
+  "stages": [
+   [
+    "Muhayyer’de Uşşak",
+    [
+     93,
+     101,
+     115,
+     106,
+     101,
+     93
+    ]
+   ],
+   [
+    "Eviç’te Segâh",
+    [
+     101,
+     93,
+     84,
+     93,
+     84,
+     79
+    ]
+   ],
+   [
+    "Nevâ’da Rast",
+    [
+     71,
+     84,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Çargâh’ta kalış",
+    [
+     71,
+     75,
+     71,
+     62,
+     53
+    ]
+   ],
+   [
+    "Dügâh’ta Bûselik kararı",
+    [
+     62,
+     71,
+     62,
+     53,
+     49,
+     40
+    ]
+   ]
+  ]
+ },
+ "Gülizar": {
+  "p": "146–148",
+  "tip": "Hüseynî’den inerken Nevâ’da önce Bûselik, sonra Hicaz çeşnisini dinle. Çargâh’taki Nikriz, Karcığar’la karara geçişi hazırlar.",
+  "stages": [
+   [
+    "Hüseynî çevresinde giriş",
+    [
+     71,
+     79,
+     93,
+     84,
+     79,
+     71
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     75,
+     84,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Hicaz",
+    [
+     67,
+     79,
+     84,
+     79,
+     67,
+     62
+    ]
+   ],
+   [
+    "Çargâh’ta Nikriz",
+    [
+     79,
+     67,
+     62,
+     67,
+     62,
+     53
+    ]
+   ],
+   [
+    "Dügâh’ta Karcığar kararı",
+    [
+     62,
+     67,
+     62,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "Sultânîyegâh": {
+  "p": "163–165",
+  "tip": "Nevâ’dan Dügâh’a iki kez inerken Hicaz’ın yerini Kürdî’nin alışına kulak ver. Pestteki Bûselik cümlesi Yegâh’ta tamamlanır.",
+  "stages": [
+   [
+    "Nevâ’da Bûselik",
+    [
+     62,
+     75,
+     84,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Hicaz",
+    [
+     57,
+     62,
+     57,
+     45,
+     40
+    ]
+   ],
+   [
+    "Dügâh’ta Kürdî",
+    [
+     53,
+     62,
+     53,
+     44,
+     40
+    ]
+   ],
+   [
+    "Yegâh’ta Bûselik kararı",
+    [
+     31,
+     22,
+     31,
+     22,
+     18,
+     4,
+     9
+    ]
+   ]
+  ]
+ },
+ "Şehnaz": {
+  "p": "166–168",
+  "tip": "İlk kalışta Nîm Şehnaz’ın Muhayyer’e nasıl çözüldüğünü dinle. Hüseynî’deki Hicaz’ın ardından Nevâ’da Rast duyulabilir.",
+  "stages": [
+   [
+    "Muhayyer’de Bûselik",
+    [
+     93,
+     102,
+     106,
+     102,
+     93,
+     88,
+     93
+    ]
+   ],
+   [
+    "Hüseynî’de Hicaz",
+    [
+     88,
+     93,
+     88,
+     76,
+     71
+    ]
+   ],
+   [
+    "Nevâ’da Rast",
+    [
+     79,
+     84,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Hicaz kararı",
+    [
+     57,
+     71,
+     62,
+     57,
+     45,
+     40
+    ]
+   ]
+  ]
+ },
+ "Sûzidil": {
+  "p": "177–179",
+  "tip": "Dügâh’ta Bûselik duyulurken Nevâ öne çıkar. Ardından Bûselik perdesindeki kalışın Hüseynîaşiran’da Zirgüleli Hicaz’a geçişi nasıl hazırladığını dinle.",
+  "stages": [
+   [
+    "Hüseynî’de Hicaz",
+    [
+     71,
+     76,
+     88,
+     93,
+     88,
+     76,
+     71
+    ]
+   ],
+   [
+    "Dügâh’ta Bûselik",
+    [
+     62,
+     53,
+     62,
+     53,
+     49,
+     40
+    ]
+   ],
+   [
+    "Bûselik’te asma karar",
+    [
+     49,
+     53,
+     66,
+     71,
+     66,
+     53,
+     49
+    ]
+   ],
+   [
+    "Hüseynîaşiran’da Hicaz kararı",
+    [
+     40,
+     35,
+     40,
+     35,
+     23,
+     18
+    ]
+   ]
+  ]
+ },
+ "Eviç": {
+  "p": "185–187",
+  "tip": "Eviç’te Segâh’ı duyduktan sonra Nevâ üzerinden Dügâh’a inişi izle. Dügâh’taki Uşşak kalışı Eviç’i Ferahnâk’tan ayırır.",
+  "stages": [
+   [
+    "Eviç’te Segâh",
+    [
+     79,
+     84,
+     93,
+     84,
+     79,
+     75,
+     79
+    ]
+   ],
+   [
+    "Nevâ’da Rast",
+    [
+     84,
+     79,
+     71,
+     62,
+     57,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     71,
+     62,
+     53,
+     48,
+     53,
+     48,
+     40
+    ]
+   ],
+   [
+    "Irak’ta Segâh kararı",
+    [
+     48,
+     40,
+     31,
+     40,
+     31,
+     26
+    ]
+   ]
+  ]
+ },
+ "Ferahnâk": {
+  "p": "188–190",
+  "tip": "Rast çeşnisini önce Nevâ’da, sonra Dügâh’ta dinle. Yegâh’a kadar inip Irak’a dönmek Ferahnâk’ın belirgin hareketlerinden biridir.",
+  "stages": [
+   [
+    "Nevâ’da Rast",
+    [
+     62,
+     71,
+     84,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Rast",
+    [
+     57,
+     71,
+     62,
+     57,
+     49,
+     40
+    ]
+   ],
+   [
+    "Yegâh’ta Rast",
+    [
+     31,
+     40,
+     31,
+     26,
+     18,
+     9
+    ]
+   ],
+   [
+    "Irak’ta Ferahnâk kararı",
+    [
+     18,
+     26,
+     40,
+     49,
+     40,
+     31,
+     26
+    ]
+   ]
+  ]
+ },
+ "Evcârâ": {
+  "p": "191–193",
+  "tip": "Eviç’te Müstear’ı duyduktan sonra Nîm Hicaz’daki yarım kararı dinle. Segâh’tan Irak’a inişte Kürdî ile Rast arasındaki geniş aralığa dikkat et.",
+  "stages": [
+   [
+    "Eviç’te Müstear",
+    [
+     79,
+     88,
+     101,
+     93,
+     88,
+     79
+    ]
+   ],
+   [
+    "Nîm Hicaz’da Hicaz",
+    [
+     75,
+     79,
+     75,
+     62,
+     57
+    ]
+   ],
+   [
+    "Segâh’ta Nikriz",
+    [
+     62,
+     75,
+     62,
+     57,
+     48
+    ]
+   ],
+   [
+    "Irak’ta Hicaz kararı",
+    [
+     57,
+     48,
+     44,
+     31,
+     26
+    ]
+   ]
+  ]
+ },
+ "Sabâ": {
+  "p": "196–198",
+  "tip": "Çargâh çevresindeki Hicaz perdesi icrada biraz tizleşebilir. Acem’e çıktıktan sonra Çargâh’a dönüşü ve Dügâh’taki Sabâ kararını dinle.",
+  "stages": [
+   [
+    "Çargâh çevresinde giriş",
+    [
+     53,
+     48,
+     40,
+     48,
+     53,
+     58,
+     53
+    ]
+   ],
+   [
+    "Acem’de kalış",
+    [
+     58,
+     70,
+     75,
+     84,
+     75
+    ]
+   ],
+   [
+    "Çargâh’ta Hicaz",
+    [
+     70,
+     75,
+     70,
+     58,
+     53
+    ]
+   ],
+   [
+    "Dügâh’ta Sabâ kararı",
+    [
+     48,
+     53,
+     58,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "Bestenigâr": {
+  "p": "199–201",
+  "tip": "Sabâ seyrinde Çargâh ve Dügâh’taki iki kalışı dinle. Ezgi Dügâh’tan sonra Rast’a uğrayıp Irak’ta Segâh çeşnisiyle tamamlanır.",
+  "stages": [
+   [
+    "Çargâh’ta Hicaz",
+    [
+     53,
+     58,
+     75,
+     70,
+     58,
+     53
+    ]
+   ],
+   [
+    "Dügâh’ta Sabâ",
+    [
+     48,
+     53,
+     58,
+     53,
+     48,
+     40
+    ]
+   ],
+   [
+    "Irak’ta Segâh kararı",
+    [
+     48,
+     40,
+     31,
+     40,
+     31,
+     22,
+     26
+    ]
+   ]
+  ]
+ },
+ "Şevkefzâ": {
+  "p": "202–205",
+  "tip": "Gerdâniye ve Çargâh üzerindeki Hicaz kalışlarını karşılaştır. Bu örnekte Kürdî’de duyulan Nikriz, karar sırasında Acemaşiran’a taşınır.",
+  "stages": [
+   [
+    "Gerdâniye’de Hicaz",
+    [
+     84,
+     89,
+     101,
+     106,
+     101,
+     89,
+     84
+    ]
+   ],
+   [
+    "Çargâh’ta Hicaz",
+    [
+     75,
+     70,
+     75,
+     70,
+     58,
+     53
+    ]
+   ],
+   [
+    "Kürdî’de Nikriz",
+    [
+     58,
+     70,
+     58,
+     53,
+     44
+    ]
+   ],
+   [
+    "Acemaşiran’da Nikriz kararı",
+    [
+     53,
+     48,
+     36,
+     31,
+     36,
+     31,
+     22
+    ]
+   ]
+  ]
+ },
+ "Uşşak": {
+  "p": "108–109",
+  "tip": "Dügâh çevresindeki Uşşak seslerini dinle. Nevâ’dan girilirse bu dörtlü erkenden belirir. Kararın altına inen cümlede Yegâh üzerindeki Rast rengini ara.",
+  "stages": [
+   [
+    "Dügâh’ta Uşşak",
+    [
+     40,
+     47,
+     53,
+     47,
+     40
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     53,
+     62,
+     71,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Yegâh’ta Rast",
+    [
+     48,
+     40,
+     31,
+     26,
+     18,
+     9
+    ]
+   ],
+   [
+    "Dügâh’ta karar",
+    [
+     18,
+     26,
+     31,
+     40,
+     47,
+     40
+    ]
+   ]
+  ]
+ },
+ "Bayatî": {
+  "p": "111–113",
+  "tip": "Nevâ çevresindeki girişten sonra Acem’de kalışları ve Dügâh ile Acem arasındaki sıçramaları dinle. Çargâh’ta Nikriz duyulup yeniden Acem’e dönülebilir.",
+  "stages": [
+   [
+    "Nevâ’da Bûselik",
+    [
+     62,
+     71,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Acem’e sıçrayış",
+    [
+     53,
+     48,
+     40,
+     75,
+     84,
+     75
+    ]
+   ],
+   [
+    "Çargâh’ta Nikriz",
+    [
+     79,
+     67,
+     62,
+     53
+    ]
+   ],
+   [
+    "Acem vurgusu",
+    [
+     62,
+     71,
+     75,
+     84,
+     75
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     71,
+     62,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "İsfahan": {
+  "p": "149–151",
+  "tip": "Nevâ çevresinde Bûselik perdesindeki Nişabur çeşnisine kulak ver. Dügâh’ta Rast ve Uşşak arasında dolaşırken Bûselik ile Segâh’ın yer değiştirmesini dinle.",
+  "stages": [
+   [
+    "Nevâ çevresinde giriş",
+    [
+     62,
+     57,
+     49,
+     57,
+     62
+    ]
+   ],
+   [
+    "Bûselik’te Nişabur",
+    [
+     71,
+     62,
+     57,
+     49
+    ]
+   ],
+   [
+    "Dügâh’ta Rast",
+    [
+     62,
+     57,
+     49,
+     40
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     49,
+     57,
+     62,
+     71,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     53,
+     48,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "Hüseyni": {
+  "p": "126–127",
+  "tip": "Hüseynî çevresindeki ilk kalışı dinle. İnişte Eviç yerine Acem duyulması ve Çargâh’ta belirgin bir duruş Hüseynî’yi destekler.",
+  "stages": [
+   [
+    "Hüseynî’de yarım karar",
+    [
+     71,
+     79,
+     84,
+     93,
+     84,
+     79,
+     71
+    ]
+   ],
+   [
+    "İnişte Acem",
+    [
+     79,
+     84,
+     93,
+     84,
+     75
+    ]
+   ],
+   [
+    "Çargâh’ta kalış",
+    [
+     71,
+     62,
+     53,
+     62,
+     53
+    ]
+   ],
+   [
+    "Dügâh’ta karar",
+    [
+     48,
+     40,
+     31,
+     40,
+     47,
+     40
+    ]
+   ]
+  ]
+ },
+ "Muhayyer": {
+  "p": "126–127",
+  "tip": "Tiz bölgedeki ilk kalış Muhayyer’dedir. Hüseynî’deki ikinci kalıştan sonra ancak sonlara doğru pest bölgeye inilir.",
+  "stages": [
+   [
+    "Muhayyer’de yarım karar",
+    [
+     93,
+     101,
+     106,
+     101,
+     93
+    ]
+   ],
+   [
+    "Tiz bölgede gezinme",
+    [
+     84,
+     93,
+     101,
+     106,
+     115,
+     101,
+     93
+    ]
+   ],
+   [
+    "Hüseynî’de ikinci kalış",
+    [
+     101,
+     93,
+     84,
+     79,
+     71
+    ]
+   ],
+   [
+    "Dügâh’ta karar",
+    [
+     75,
+     71,
+     62,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "Nevâ": {
+  "p": "120–121",
+  "tip": "Nevâ çevresinde Rast çeşnisini ara. Çargâh’tan Nevâ’ya geliş ile Nîm Hicaz üzerinden aynı perdeye yönelişi karşılaştır.",
+  "stages": [
+   [
+    "Nevâ’da Rast",
+    [
+     62,
+     71,
+     79,
+     84,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Çargâh’tan Nevâ’ya",
+    [
+     71,
+     62,
+     53,
+     62
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     84,
+     75,
+     71,
+     62,
+     57,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     71,
+     62,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "Tâhir": {
+  "p": "120–121",
+  "tip": "Muhayyer çevresindeki Uşşak seslerini dinle. Ardından Nevâ’ya inildiğinde Rast çeşnili ikinci yarım karar Tâhir’i ayırt etmeye yardım eder.",
+  "stages": [
+   [
+    "Muhayyer’de Uşşak",
+    [
+     93,
+     101,
+     106,
+     115,
+     106,
+     101,
+     93
+    ]
+   ],
+   [
+    "Tiz bölgede kalış",
+    [
+     84,
+     93,
+     101,
+     106,
+     93
+    ]
+   ],
+   [
+    "Nevâ’da Rast",
+    [
+     84,
+     79,
+     71,
+     62,
+     53,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Uşşak",
+    [
+     71,
+     62,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ },
+ "Hicaz": {
+  "p": "158–161",
+  "tip": "Nevâ’da Rast ve Hüseynî’de Uşşak kalışlarını karşılaştır. Hicaz ailesinde çıkışta Eviç, inişte Acem duyulabilir. Son cümlede baskınlaşan çeşniye kulak ver.",
+  "stages": [
+   [
+    "Nevâ’da Rast",
+    [
+     62,
+     71,
+     79,
+     84,
+     79,
+     71,
+     62
+    ]
+   ],
+   [
+    "Hüseynî’de Uşşak",
+    [
+     71,
+     79,
+     84,
+     93,
+     84,
+     79,
+     71
+    ]
+   ],
+   [
+    "Nevâ’da Bûselik",
+    [
+     84,
+     75,
+     71,
+     62
+    ]
+   ],
+   [
+    "Dügâh’ta Hicaz",
+    [
+     57,
+     45,
+     40,
+     31,
+     40,
+     45,
+     40
+    ]
+   ]
+  ]
+ },
+ "Irak": {
+  "p": null,
+  "tip": "Dügâh’ta soluklanıp Irak perdesine yönelen bu kısa çalışmada son iki perdenin aralığını dinle.",
+  "stages": [
+   [
+    "Dügâh çevresinde giriş",
+    [
+     26,
+     31,
+     40,
+     48,
+     40
+    ]
+   ],
+   [
+    "Nevâ’dan dönüş",
+    [
+     53,
+     62,
+     53,
+     48,
+     40
+    ]
+   ],
+   [
+    "Irak’ta karar",
+    [
+     31,
+     40,
+     31,
+     26
+    ]
+   ]
+  ]
+ },
+ "Dügâh": {
+  "p": null,
+  "tip": "Dügâh ders dizisi üzerinde Çargâh’taki kalışa ve karar sesine dönüşe kulak ver.",
+  "stages": [
+   [
+    "Çargâh çevresinde giriş",
+    [
+     53,
+     58,
+     53,
+     48,
+     53
+    ]
+   ],
+   [
+    "Çargâh’ta kalış",
+    [
+     70,
+     75,
+     70,
+     58,
+     53
+    ]
+   ],
+   [
+    "Dügâh’ta karar",
+    [
+     48,
+     53,
+     48,
+     40
+    ]
+   ]
+  ]
+ }
+};
+  let useSeyir38=true, focus38='', audioEnd38=null, sounding38=null;
+  const catalog38=MAKAMS.map((m,i)=>{
+    const b=books38[m.name];
+    return {...b,i,root:lessons[i][1][0],parts:b.stages.map(([title,path])=>({
+      title,path,end:path.at(-1),tones:[...new Set(path)]
+    }))};
+  });
+
+  // Capture prominent notes and changes of phrase independently of candidate.
+  // Time is always in the source file's coordinates, including cropped analyses.
+  function phraseBreaks38(notes,finished){
+    const pace=median(notes.map(x=>x.duration));
+    const minHold=Math.max(.38,Math.min(.78,1.48*pace));
+    const marks=[];
+    let start=0;
+    notes.forEach((x,j)=>{
+      const next=notes[j+1],gap=next?next.t-x.t-x.duration:0;
+      const end=!next && finished;
+      const hold=x.duration>=minHold && (x.duration>=.72||x.duration>=(notes[j-1]?.duration||.28)*1.25);
+      if(!end && gap<.16 && !hold)return;
+      // A long silence always separates phrases, even after a stray note.
+      if(j>start || end || hold){
+        marks.push({j,a:Math.max(start,j-8),start:notes[start].t,at:x.t,to:x.t+x.duration,
+          type:end?'Son kalış':gap>=.16?'Cümle sonu':'Uzun ses'});
+      }
+      start=j+1;
+    });
+    return marks;
+  }
+  function register38(row,notes,finished){
+    if(ui.tonicMode.value==='manual')return +ui.manualTonic.value*100;
+    const anchor=finished&&circularDistance(notes.at(-1).c,row.tonic)<90?notes.at(-1).c:
+      (notes._stats?.med??median(notes.map(x=>x.c)))-Math.min(980,Math.max(330,FEATURES[row.name].start*.75));
+    return row.tonic+1200*Math.round((anchor-row.tonic)/1200);
+  }
+  // Compare the arrival, the nearby pitches and their order. Allow ornaments,
+  // skipped stages and extra phrases, but never reuse a single pause twice.
+  function similarity38(part,p,mark,tol){
+    const {a,j}=mark;
+    if(Math.abs(p[j]-part.end)>tol || j-a<1)return 0;
+    const heard=p.slice(a,j+1);
+    let hit=0,used=0,similar=0;
+    for(const k of part.tones)if(heard.some(x=>Math.abs(x-k)<=tol))hit++;
+    if(hit<Math.min(3,part.tones.length))return 0;
+    for(const k of heard)if(part.tones.some(x=>Math.abs(x-k)<=tol))used++;
+    // Longest ordered subsequence gives partial credit to variant phrases.
+    const dp=new Uint8Array(part.path.length+1);
+    for(const k of heard){
+      let prev=0;
+      for(let l=1;l<=part.path.length;l++){
+        const keep=dp[l];
+        dp[l]=Math.abs(k-part.path[l-1])<=tol?prev+1:Math.max(dp[l-1],keep);
+        prev=keep;
+      }
+    }
+    similar=dp.at(-1)/part.path.length;
+    const fit=.34*hit/part.tones.length+.22*used/heard.length+.44*similar;
+    if(fit<.68||similar<.42)return 0;
+    return fit;
+  }
+  function path38(b,p,marks,finished,tol){
+    const n=b.parts.length;
+    let paths=Array.from({length:n+1},()=>({score:0,list:[]}));
+    for(let h=0;h<marks.length;h++){
+      const mark=marks[h], prev=paths.slice();
+      for(let l=1;l<=n;l++){
+        let best=prev[l].score>=paths[l-1].score?prev[l]:paths[l-1];
+        // A cut excerpt or an active mic has no known final cadence.
+        const ending=mark.type==='Son kalış';
+        if((l===n)!==ending || (l===1 && (h>1||mark.a>7))) {paths[l]=best;continue;}
+        const part=b.parts[l-1],fit=similarity38(part,p,mark,tol);
+        if(fit>0){
+          const weight=l===n?.54:l===1?.86:1;
+          const value=prev[l-1].score+weight*fit;
+          if(value>best.score)best={score:value,list:prev[l-1].list.concat({stage:l-1,h,fit:+fit.toFixed(3)})};
+        }
+        paths[l]=best;
+      }
+    }
+    const result=paths[n],portion=result.score/(n-.60);
+    // Evidence from a single short hold is weak. Reward coverage across
+    // the ordered route more strongly than isolated fragments.
+    return {links:result.list,bonus:.015*portion+.195*Math.pow(Math.max(0,(portion-.46)/.54),1.95)};
+  }
+
+  // Colour hypotheses require multiple distinct pitches in the SAME phrase.
+  // Family labels can coexist in a performance. They are never four votes.
+  const colors38=[
+    ['Rast',[9,17,22]],['Çargâh',[9,18,22]],['Bûselik',[9,13,22]],['Uşşak',[8,13,22]],
+    ['Hicaz',[5,17,22]],['Kürdî',[4,13,22]],['Nikriz',[9,14,26,31]]
+  ];
+  function flavor38(p,m,b){
+    const root=p[m.j];
+    const a=p.slice(m.a,m.j).map(k=>k-root);
+    const list=[];
+    for(const [name,pattern] of colors38){
+      const ds=pattern.map(v=>Math.min(...a.map(k=>name==='Uşşak'&&v===8&&k>=6.1&&k<=8?0:Math.abs(k-v))));
+      if(ds[0]>1.25||ds[1]>1.25)continue;
+      if(name==='Nikriz' && ds[2]>1.5)continue;
+      const score=ds.slice(0,2).reduce((s,d)=>s+Math.max(0,1-d/1.55),0)/2+
+        (ds[2]<1.35?.22:0)+(name==='Nikriz'?.14:0);
+      if(score>=.66)list.push({name,score});
+    }
+    list.sort((a,b)=>b.score-a.score);
+    const best=list[0];
+    if(!best || list[1]&&best.score-list[1].score<.105)return null;
+    if(best.name==='Uşşak' && Math.abs(root-49)<.55 && ['İsfahan','Pesendîde','Nişâburek'].includes(MAKAMS[b.i].name)
+      && a.some(x=>Math.abs(x-8)<.7)&&a.some(x=>Math.abs(x-13)<.9))best.name='Nişabur';
+    const family=b.i===3?(Math.abs(root-62)<=1.2?({'Rast':'Hicaz','Bûselik':'Hümâyun'})[best.name]:
+      Math.abs(root-71)<=1.2?({'Hicaz':'Zirgüleli Hicaz','Uşşak':'Uzzâl'})[best.name]:null):null;
+    return {name:best.name,family:family||null};
+  }
+
+  function interpret38(row,i,notes,marks,finished){
+    const b=catalog38[i],base=register38(row,notes,finished);
+    const p=notes.map(x=>(x.c-base)/koma38+b.root);
+    const tol=Math.min(1.84,1.10+tolerance36()/50);
+    const near=(a,k,d=tol)=>Math.abs(a-k)<=d;
+    const cues=[];
+    const cue=(text,j,amount)=>{if(j>=0)cues.push({text,t:notes[j].t,amount})};
+    const held=k=>marks.find(x=>x.type!=='Son kalış'&&near(p[x.j],k))?.j??-1;
+    const step=(a,k)=>p.findIndex((x,j)=>j>0&&near(x,k)&&near(p[j-1],a)&&
+      notes[j].t-notes[j-1].t-notes[j-1].duration<.32);
+    const result=path38(b,p,marks,finished,tol);
+    const up=p.findIndex((x,j)=>j>0&&near(x,79)&&p[j-1]<x-3);
+    const down=p.findIndex((x,j)=>j>up&&j>0&&near(x,75)&&p[j-1]>x+3);
+    const start=p.slice(0,Math.min(6,Math.ceil(p.length*.25)));
+    const avg=start.reduce((a,x)=>a+x,0)/start.length;
+    const name=row.name;
+    if(name==='Bayatî'){
+      const leap=[step(40,75),step(75,40)].filter(j=>j>=0).sort((a,b)=>a-b);
+      if(leap.length)cue('Dügâh ile Acem arasında sıçrama',leap[0],.105);
+      cue('Acem’de belirgin kalış',held(75),.044);
+    }
+    // Require a continuous approach. A single Segâh one comma below
+    // Bûselik is not a substitute for the Nişabur arrival.
+    if(['İsfahan','Pesendîde'].includes(name)){
+      const nis=p.findIndex((x,j)=>j>=2&&near(x,49,.49)&&near(p[j-1],57,1.18)&&near(p[j-2],62)
+        &&[j-1,j].every(z=>notes[z].t-notes[z-1].t-notes[z-1].duration<.22));
+      cue('Nevâ ve Nîm Hicaz’dan Bûselik’e geliş',nis,.079);
+      if(nis>=0&&name==='İsfahan'){
+        const alt=p.findIndex((x,j)=>j>nis&&notes[j].t-notes[nis].t<25&&near(x,48,.65)&&p[nis]-x>.74);
+        cue('Bûselik’ten sonra Segâh’a dönüş',alt,.055);
+      }
+    }
+    if(name==='Gülizar'&&avg>65){
+      let neva=false;
+      for(const m of marks){
+        if(!near(p[m.j],62))continue;
+        const color=flavor38(p,m,b)?.name;
+        if(color==='Bûselik')neva=true;
+        if(neva&&color==='Hicaz'){cue('Nevâ’da Bûselik’ten Hicaz’a geçiş',m.j,.079);break}
+      }
+    }
+    if(name==='Uşşak'){
+      if(avg<51&&avg>33&&p.slice(0,7).some(k=>near(k,53)))cue('Dügâh çevresinde alt dörtlüyle giriş',0,.035);
+      const low=p.findIndex((x,j)=>near(x,9)&&p.slice(Math.max(0,j-6),j).some(k=>near(k,18)));
+      cue('Yegâh’a doğru pest genişleme',low,.074);
+    }
+    if(['Hüseyni','Hicaz','Rast','Nevâ'].includes(name)&&up>=0 && down>up){
+      cue('Çıkışta Eviç, daha sonra inişte Acem',down,.037);
+    }
+    if(name==='Hüseyni'){
+      if(avg>62&&avg<81)cue('Hüseynî çevresinde giriş',0,.032);
+      cue('Çargâh’ta belirgin kalış',held(53),.037);
+    }
+    if(['Muhayyer','Tâhir','Tâhir-Bûselik'].includes(name)){
+      const high=held(93),to=name==='Muhayyer'?71:62;
+      const next=marks.find(x=>x.j>high&&!near(p[x.j],93)&&x.type!=='Son kalış');
+      if(high>=0&&avg>=82&&next&&near(p[next.j],to)){
+        cue('Önce Muhayyer, sonra '+written38(to)+' üzerinde kalış',next.j,.098);
+      }
+    }
+    if(name==='Nevâ'){
+      const arr=step(53,62);
+      if(avg>55&&avg<76 && arr>=0 && held(62)>=0)cue('Çargâh’tan Nevâ’ya yöneliş ve Nevâ vurgusu',arr,.05);
+    }
+    if(name==='Hicaz'){
+      const wide=[step(45,57),step(57,45)].find(j=>j>=0);
+      if(wide!=null)cue('Dik Kürdî ile Nîm Hicaz arasında geniş aralık',wide,.038);
+    }
+    const extra=cues.reduce((s,x)=>s+x.amount,0);
+    const gain=Math.min(.24,result.bonus+extra)*Math.min(1,Math.max(0,(notes.length-4)/6));
+    return {key:i,base,points:gain,links:result.links,cues};
+  }
+  function enrich38(ranking,notes,finished){
+    const marks=phraseBreaks38(notes,finished);
+    for(const row of ranking){
+      const i=MAKAMS.findIndex(x=>x.name===row.name);
+      const ev=interpret38(row,i,notes,marks,finished);
+      row.seyir=ev;row.rawScore=row.score;
+      if(useSeyir38)row.score+=ev.points;
+    }
+    ranking.sort((a,b)=>b.score-a.score);
+    for(const row of ranking.slice(0,3)){
+      const v=row.seyir,b=catalog38[v.key];
+      const p=notes.map(x=>(x.c-v.base)/koma38+b.root);
+      v.marks=marks.map((mark,h)=>{
+        const link=v.links.find(l=>l.h===h);
+        return {...mark,note:written38(p[mark.j]),western:midiToName(notes[mark.j].c/100),
+          color:flavor38(p,mark,b),stage:link!=null?b.parts[link.stage].title:null};
+      });
+    }
+    return ranking;
+  }
+
+  // Synthesize original phrases. Octave and tuning are inherited from the study.
+  // An exercise submitted for analysis travels through the same PCM/YIN path
+  // as an uploaded file. The detector sees no label or timing hints.
+  function scoreSheet38(i,only=-1,base=null){
+    const b=catalog38[i],data=lessonData(i),notes=[],steps=i===4&&upperAlt?altSteps37:lessons[i][1];
+    const root=base??data.pitches[0];
+    let time=0;
+    b.parts.forEach((part,h)=>{
+      if(only>=0&&only!==h)return;
+      part.path.forEach((k,j)=>{
+        const slot=steps.indexOf(k);
+        let delta=slot<0?(k-b.root)*koma38:data.projection.values[slot];
+        if(slot<0&&model37.startsWith('tet')){
+          const n=+model37.slice(3);
+          delta=1200*Math.round(delta*n/1200)/n;
+        }
+        const hold=j===part.path.length-1;
+        const duration=hold?(h===b.parts.length-1?.96:.76):j%3===1?.28:.34;
+        notes.push({h,j,k,slot,start:time,c:root+delta,duration});
+        time+=duration+(hold?.26:.035);
+      });
+    });
+    return notes;
+  }
+  function exercise38(i,studyRoot=null){
+    const base=studyRoot??(mode36==='auto'?(ui.tonicMode.value==='manual'?+ui.manualTonic.value*100:5700):tuneFor36(i).root);
+    const seq=scoreSheet38(i,-1,base);
+    const sr=44100,n=Math.ceil((seq.at(-1).start+seq.at(-1).duration+.20)*sr);
+    const buffer=new ArrayBuffer(44+n*2),v=new DataView(buffer);
+    for(const [pos,word] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])
+      for(let j=0;j<word.length;j++)v.setUint8(pos+j,word.charCodeAt(j));
+    for(const [j,value] of [[4,36+2*n],[16,16],[24,sr],[28,sr*2],[40,n*2]])v.setUint32(j,value,true);
+    for(const [j,value] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(j,value,true);
+    for(const note of seq){
+      const offset=Math.round(note.start*sr),len=Math.round(note.duration*sr),hz=midiToFrequency(note.c/100);
+      let phase=0;
+      for(let j=0;j<len;j++){
+        const t=j/sr;
+        phase+=2*Math.PI*hz/sr*(1+.002*Math.sin(29*t));
+        const envelope=Math.min(1,j/520,(len-j)/1300)*Math.exp(-1.15*t);
+        v.setInt16(44+2*(offset+j),13000*envelope*(Math.sin(phase)+.32*Math.sin(phase*2)+.13*Math.sin(phase*3)),true);
+      }
+    }
+    return new File([buffer],MAKAMS[i].name+' · seyir alıştırması.wav',{type:'audio/wav'});
+  }
+  function launch38(i,studyRoot=null){
+    if(coreOnly37&&i>=8){el('scope37').value='all';coreOnly37=false;expanded37=false;}
+    focus38='';el('search37').value='';
+    chooseLesson(i);
+    return openFile(exercise38(i,studyRoot));
+  }
+  function playStudy38(only=-1){
+    if(usingMicrophone){el('read38').textContent='Dinlemek için önce mikrofonu kapat.';return;}
+    const seq=scoreSheet38(lessonId,only);
+    hear(seq.map(x=>x.slot),seq.map(x=>x.c),seq);
+  }
+  function markStudy38(note){
+    const last=sounding38;
+    if(last){
+      el('part38-'+last.h)?.classList.remove('on38');
+      el('pt38-'+last.h+'-'+last.j)?.classList.remove('on38');
+    }
+    sounding38=note;
+    el('stop38').hidden=!note;
+    if(!note){
+      el('read38').textContent='Cümleleri tek tek dinlemek için çizgilere dokun.';
+      if(last)paintNeck();
+      return;
+    }
+    el('part38-'+note.h)?.classList.add('on38');
+    el('pt38-'+note.h+'-'+note.j)?.classList.add('on38');
+    el('read38').textContent=(note.h+1)+'. cümle · '+written38(note.k)+' · '+pitch36(note.c);
+  }
+  function study38(i){
+    el('study38').hidden=i<0;
+    if(i<0)return;
+    const b=catalog38[i];
+    el('title38').textContent=MAKAMS[i].name+' seyrini dinle';
+    el('tip38').textContent=b.tip;
+    el('source38').textContent=b.p?'Murat Aydemir · Turkish Music Makam Guide · s. '+b.p+' · Özgün alıştırma':'MaqamID ders dizisinden özgün alıştırma';
+    const all=b.parts.flatMap(part=>part.path),min=Math.min(...all),max=Math.max(...all);
+    const row=el('parts38');row.replaceChildren();
+    b.parts.forEach(({title,path},h)=>{
+      const xy=path.map((k,j)=>[7+106*j/(path.length-1),41-34*(k-min)/Math.max(1,max-min)]);
+      const btn=document.createElement('button');
+      btn.className='part38';btn.type='button';btn.id='part38-'+h;
+      btn.title=path.map(written38).join(' → ');
+      btn.setAttribute?.('aria-label',(h+1)+'. '+title+' bölümünü dinle. '+btn.title);
+      btn.innerHTML='<span>▶ &nbsp;0'+(h+1)+'</span><svg viewBox="0 0 120 48" aria-hidden="true"><path d="M4 10H116M4 24H116M4 38H116" stroke="currentColor" opacity=".16"/><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="'+xy.map(v=>v.join(',')).join(' ')+'"/>'+xy.map(([x,y],j)=>'<circle id="pt38-'+h+'-'+j+'" cx="'+x+'" cy="'+y+'" r="'+(j===xy.length-1?3.6:2.5)+'"/>').join('')+'</svg><b>'+title+'</b>';
+      btn.onclick=()=>playStudy38(h);row.appendChild(btn);
+    });
+    el('studyDemo38').onclick=()=>{launch38(i,lessonData(i).pitches[0]);el('analysis38').scrollIntoView?.({block:'center'})};
+  }
+
+  let lines38=[];
+  function timeLabel38(t){
+    const ds=Math.round(t*10);
+    return Math.floor(ds/600)+':'+String(Math.floor(ds/10)%60).padStart(2,'0')+','+ds%10;
+  }
+  async function jump38(mark){
+    if(!frames.length)return;
+    const {start,end}=range();
+    const player=ui.audioPlayer;
+    preview=false;audioEnd38=Math.min(mark.to+.005,end);
+    player.currentTime=Math.max(start,mark.start-.05);
+    try{await player.play()}catch{audioEnd38=null;setStatus('Cümle oynatılamadı','error')}
+  }
+  function showMatches38(){
+    const first=currentRanking[0];
+    el('empty38').hidden=!!first;
+    el('out38').hidden=!first;
+    el('link38').textContent=first?'Seyir analizine git ↘':'Seyir alıştırmalarını keşfet ↘';
+    lines38=[];
+    if(!first){focus38='';el('time38').replaceChildren();return}
+    const top=currentRanking.slice(0,3),pick=top.find(x=>x.name===focus38)||first;
+    if(pick===first&&focus38!==pick.name)focus38='';
+    const v=pick.seyir,b=catalog38[v.key];
+    const options=el('options38');options.replaceChildren();
+    for(const [id,cand] of top.entries()){
+      const btn=document.createElement('button');
+      btn.type='button';btn.textContent=(id+1)+' · '+cand.name;
+      btn.setAttribute?.('aria-pressed',cand.name===pick.name?'true':'false');
+      btn.onclick=()=>{focus38=id?cand.name:'';showMatches38();drawTrace()};
+      options.appendChild(btn);
+    }
+    const sorted=currentRanking.slice().sort((a,b)=>b.rawScore-a.rawScore);
+    const before=sorted.indexOf(pick)+1,after=top.indexOf(pick)+1;
+    const impact=!useSeyir38?'Seyir puanı kapalı':before===after?'Sırası değişmedi':before+'. sıradan '+after+'. sıraya geldi';
+    el('result38').textContent=v.links.length+' / '+b.parts.length+' cümle benziyor · '+impact;
+    const cues=el('cue38');cues.replaceChildren();
+    const strings=v.cues.map(x=>({text:x.text,t:x.t}));
+    if(!strings.length){
+      for(const link of v.links.slice(0,3)){
+        const mark=v.marks[link.h];
+        strings.push({text:b.parts[link.stage].title+' örneğine yakın',t:mark.at});
+      }
+    }
+    if(!strings.length)cues.textContent='Henüz belirgin bir seyir eşleşmesi yok. Daha uzun bir cümle dinlet.';
+    for(const x of strings.sort((a,b)=>a.t-b.t)){
+      const line=document.createElement('div');line.innerHTML='<span>'+timeLabel38(x.t)+'</span>'+x.text;cues.appendChild(line);
+    }
+    const player=ui.audioPlayer, available=!!frames.length;
+    const timeline=el('time38'),scroll=timeline.scrollTop;
+    timeline.replaceChildren();
+    el('markHeader38').hidden=!v.marks.length;
+    el('count38').textContent=v.marks.length+' kalış';
+    lines38=v.marks;
+    const flavors=[];
+    for(const [j,m] of v.marks.entries()){
+      const item=document.createElement(available?'button':'div');
+      const info=m.color,detail=info?.name?info.name+' çeşnisi'+(info.family?' · '+info.family:''):m.type;
+      if(info?.family)flavors.push(info.family);
+      item.className='event38'+(m.stage?' hit38':'');
+      item.innerHTML='<span class="stamp38">'+(available?'▶ ':'')+timeLabel38(m.at)+'</span><span><b>'+(j+1)+'. '+m.note+'</b> · '+m.western+'</span><span>'+detail+'</span>';
+      if(m.stage){
+        const tag=document.createElement('small');tag.textContent='✓ '+m.stage;item.appendChild(tag);
+      }
+      if(available){item.type='button';item.title='Bu kalışa gelen cümleyi dinle';item.onclick=()=>jump38(m)}
+      timeline.appendChild(item);
+    }
+    timeline.scrollTop=usingMicrophone?timeline.scrollHeight:scroll;
+    el('family38').hidden=!flavors.length;
+    el('family38').textContent='Hicaz ailesindeki olası renkler · '+flavors.filter((x,j,a)=>x!==a[j-1]).join(' → ');
+    el('hint38').textContent=(available&&v.marks.length?'Satıra dokunarak cümleyi dinle. ':'')+'Perde adları seçili adayın kararına göre yazılır.';
+    el('go38').onclick=()=>{chooseLesson(v.key);el('study38').scrollIntoView?.({block:'center'})};
+  }
+  function init38(){
+    ui.traceCanvas.onclick=selectMark38;
+    ui.audioPlayer.addEventListener('pause',playhead38);
+    el('weight38').onchange=e=>{useSeyir38=e.target.checked;focus38='';classify()};
+    el('play38').onclick=()=>playStudy38();
+    el('stop38').onclick=stopLesson;
+    el('quick38').onclick=e=>{
+      const i=MAKAMS.findIndex(x=>x.name===e.target.dataset.m);
+      if(i>=0)launch38(i);
+    };
+  }
+  // Time labels and the chart use the original recording's clock.
+  function chartMarks38(ctx,w,h,left,minT,now,yFor){
+    const row=currentRanking.find(x=>x.name===focus38)||currentRanking[0];
+    const dots=[];
+    let last=-100;
+    for(const [j,m] of (row?.seyir?.marks||[]).entries()){
+      if(m.at*1000<minT||m.at*1000>now)continue;
+      const event=events[m.j];
+      if(!event)continue;
+      const x=left+((m.at*1000-minT)/Math.max(1000,now-minT))*(w-left-4);
+      const y=yFor(event.c);
+      if(x-last<22||y<1||y>h-1)continue;
+      last=x;dots.push({x,y,m});
+      ctx.beginPath();ctx.arc(x,y,9,0,2*Math.PI);ctx.fillStyle='#ffca78';ctx.fill();
+      ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillStyle='#192533';ctx.fillText(String(j+1),x,y+.5,15);
+    }
+    ui.traceCanvas.hits38=dots;
+    const canPlay=!!(dots.length&&frames.length);
+    ui.traceCanvas.classList.toggle('markers38',canPlay);
+    const hint=el('traceHint38');
+    hint.hidden=!dots.length;
+    hint.textContent=canPlay?'● Kalışlar · Numaraya dokunarak ilgili cümleyi dinle.':'● Kalışlar · Numaralar aşağıdaki cümle sırasını gösterir.';
+  }
+  function selectMark38(event){
+    if(!frames.length)return;
+    const rect=ui.traceCanvas.getBoundingClientRect();
+    const match=ui.traceCanvas.hits38?.find(k=>Math.hypot(event.clientX-rect.left-k.x,event.clientY-rect.top-k.y)<16);
+    if(match)jump38(match.m);
+  }
+  let currentLine38=null;
+  function playhead38(){
+    const player=ui.audioPlayer;
+    const i=player.paused?-1:lines38.findIndex(x=>player.currentTime>=x.start-.05&&player.currentTime<=x.to+.025);
+    const next=i<0?null:el('time38').children?.[i];
+    if(currentLine38!==next){
+      currentLine38?.classList.remove('now38');
+      currentLine38=next;
+      next?.classList.add('now38');
+    }
+  }
+
+  // Measure each finished note once, after the attack and before the release.
+  // Each event is immutable once flushNote() commits it.
+  const directionNotes38=new WeakMap();
+  function directionCenter38(event){
+    if(event.duration<.2-1e-7)return null;
+    if(directionNotes38.has(event))return directionNotes38.get(event);
+    const frames=[];
+    for(const list of dots.times){
+      const stop=upperTime(list,event.t+event.duration-.02);
+      for(let j=upperTime(list,event.t-1e-7);j<stop;j++)frames.push(list[j]);
+    }
+    frames.sort((a,b)=>a.t-b.t);
+    let center=null;
+    if(frames.length>=5){
+      const core=frames.slice(1,-1).map(p=>p.c);
+      const drift=Math.abs(core.at(-1)-core[0]);
+      let travel=0;
+      for(let i=1;i<core.length;i++)travel+=Math.abs(core[i]-core[i-1]);
+      const c=directionMedian38(core);
+      // Reject sustained glides and unstable centres, retaining moderate vibrato.
+      if(!(drift>32 && drift>=.7*travel) && directionMedian38(core.map(x=>Math.abs(x-c)))<=22)center=c;
+    }
+    directionNotes38.set(event,center);
+    return center;
+  }
+  function directionMedian38(values){
+    if(!values.length)return null;
+    values.sort((a,b)=>a-b);
+    return (values[(values.length-1)>>1]+values[values.length>>1])/2;
+  }
+  function directionData38(oct=-1,time=null){
+    const top=currentRanking[0];
+    if(!top)return null;
+    const index=MAKAMS.findIndex(m=>m.name===top.name);
+    const root=detected36??tonicHeight(top.tonic);
+    const shape=profileCache37[index], written=lessons[index][1];
+    // Use the winning theory profile relative to the detected (or entered)
+    // tonic. A user may independently audition a different makam or ahenk.
+    const map=new Map();
+    const until=time??Infinity;
+    for(let i=1;i<events.length;i++){
+      const e=events[i],a=events[i-1];
+      if(e.t+e.duration>until+1e-7)break;
+      if(e.t-a.t-a.duration>.20+1e-7)continue;
+      const to=directionCenter38(e), from=directionCenter38(a);
+      if(to===null||from===null||oct>=0&&locateFret(to).oct!==oct)continue;
+      const interval=to-from;
+      if(Math.abs(interval)<65||Math.abs(interval)>1150)continue;
+      let nearest=null, next=Infinity;
+      for(let k=0;k<shape.values.length;k++){
+        const target=root+shape.values[k], shift=Math.round((to-target)/1200);
+        const cents=target+1200*shift, step=written[k]+53*shift;
+        const distance=Math.abs(cents-to);
+        if(distance>70)continue;
+        if(nearest?.step===step){
+          if(Math.abs(shift)<Math.abs(nearest.shift))nearest={step,cents,distance,shift};
+        }else if(!nearest || distance<nearest.distance){
+          if(nearest)next=nearest.distance;
+          nearest={step,cents,distance,shift};
+        }else next=Math.min(next,distance);
+      }
+      if(!nearest||nearest.distance>55||next-nearest.distance<8)continue;
+      const {step,cents}=nearest;
+      if(!map.has(step))map.set(step,{step,cents,up:[],down:[]});
+      map.get(step)[interval>0?'up':'down'].push(to-cents);
+    }
+    const summarize=a=>({count:a.length,medianCents:directionMedian38(a)});
+    const rows=Array.from(map.values()).sort((a,b)=>b.cents-a.cents).map(row=>({
+      name:perde(5500+(row.step-31)*1200/53),sounding:midiToName(row.cents/100),
+      targetHz:midiToFrequency(row.cents/100),up:summarize(row.up),down:summarize(row.down)
+    }));
+    return {makam:top.name,profile:names37[shape.applied],tonicHz:midiToFrequency(root/100),octave:oct<0?'all':oct,rows};
+  }
+  const directionCache38={};
+  function direction38(oct=Number(el('reg').value)||-1,time=null){
+    const host=el('direction38'),top=currentRanking[0],cache=directionCache38;
+    host.hidden=!top||fileBusy;
+    if(host.hidden){cache.key=null;return}
+    if(!cache.panel){
+      const panel=document.createElement('details'), title=document.createElement('summary'), body=document.createElement('div');
+      title.textContent='Çıkış ve inişte perde farkları';
+      panel.append(title,body);host.appendChild(panel);
+      panel.addEventListener('toggle',()=>{if(panel.open)direction38(cache.oct,cache.time)});
+      Object.assign(cache,{panel,body});
+    }
+    cache.oct=oct;cache.time=time;
+    if(!cache.panel.open)return;
+    const key=[events.length,oct,top.name,detected36,model37,ui.a4Input.value,time===null?'all':Math.floor(time*5)].join('/');
+    if(cache.key===key&&cache.source===events)return;
+    cache.key=key;cache.source=events;
+    const d=directionData38(oct,time);
+    const cell=a=>a.count?'<td>'+signed36(a.medianCents,1)+'¢ <small class="'+(a.count<3?'few38':'')+'">('+a.count+')</small></td>':'<td>—</td>';
+    const rows=d.rows.map(r=>'<tr><th scope="row">'+r.name+' <small>'+r.sounding+'</small></th>'+cell(r.up)+cell(r.down)+'</tr>').join('');
+    const desc='<div class="note37">İlk aday <b>'+d.makam+'</b> · Karar '+number36(d.tonicHz)+' Hz · '+d.profile+'</div>';
+    const content=desc+(rows?'<div class="statWrap36"><table><thead><tr><th scope="col">Dizi perdesi</th><th scope="col">↑ Çıkış</th><th scope="col">↓ İniş</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<div class="note37">Önceki sesten yukarı veya aşağı gelindiğinde hedeften ortanca sapma. + tiz, − pest. Parantezdeki sayı kaç kez gelindiğini gösterir. <span class="few38">Üçten az</span> örnekle yorum sınırlıdır.</div>':
+      '<div class="note37">Farklı perdelere çıkıp inerek her sesi en az 0,2 saniye tut.</div>')+
+      '<div class="note37">Yalnızca tamamlanmış, en az 0,2 saniyelik kararlı notalar karşılaştırılır. Uzun suslar, kaymalar ve hedefi belirsiz sesler dışarıda kalır. Makam ve karar tahmini değişirse farklar da değişir.</div>';
+    if(cache.content!==content){cache.body.innerHTML=content;cache.content=content}
+  }
+
   function classify(){
     adapt37();
     const total=histogram.reduce((a,b)=>a+b,0);
@@ -1727,9 +4717,10 @@
       for(const tonic of candidates){const detail=profileScore(norm,m,tonic,notes,complete && el("cadence").checked);if(detail.score>best.score)best={...detail,tonic};}
       return {...m,...best};
     }).sort((a,b)=>b.score-a.score);
+    enrich38(ranking,notes,complete && el("cadence").checked);
     const temp=.075, weights=ranking.map(x=>Math.exp((x.score-ranking[0].score)/temp)),sum=weights.reduce((a,b)=>a+b,0);
     ranking.forEach((x,i)=>x.confidence=weights[i]/sum);currentRanking=ranking;estimatedTonic=ranking[0].tonic;
-    compare(ranking);updateClassificationUI(ranking);drawHistogram();
+    compare(ranking);updateClassificationUI(ranking);showMatches38();if(!usingMicrophone)drawTrace();drawHistogram();
   }
 
   function generateTonicCandidates(norm) {
@@ -1862,7 +4853,7 @@
 
   function updateEmptyRanking() {
     el('tonicTR').textContent=el('written36').textContent='';ui.tonicSub.textContent='Karar bekleniyor';
-    currentRanking=[];estimatedTonic=null;detected36=null;
+    currentRanking=[];estimatedTonic=null;detected36=null;showMatches38();
     showLesson(el('lessonPick').value==='-1'?-1:lessonId);
     el("compare").replaceChildren();ui.tonicValue.textContent="—";el("evidence").textContent="En az dört farklı perde ve 1,6 saniye belirgin ses gerekiyor.";drawHistogram();
     ui.reliabilityText.textContent = "Daha fazla ezgi gerekiyor";
@@ -1894,7 +4885,7 @@
   }
 
   function resetAnalysis(keep=false) {
-    if(!keep)clearFile();
+    audioEnd38=null;if(!keep)clearFile();
     statCache36={};
     el("compare").replaceChildren();
     dots=emptyDots();noteDots36=emptyDots();inspected=-1;
@@ -1939,7 +4930,11 @@
     ctx.clearRect(0, 0, w, h);
     ctx.strokeStyle = "rgba(173,197,255,.12)"; ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) { const y = 12 + i * (h - 24) / 4; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    if (!trace.length) return;
+    if(!trace.length||!trace.some(x=>x.absCents!=null)){
+      ui.traceCanvas.hits38=[];el('traceHint38').hidden=true;ui.traceCanvas.classList.remove('markers38');
+      ctx.textAlign='center';ctx.fillStyle='#93a7c5';ctx.font='13px system-ui';
+      ctx.fillText('Ses geldiğinde seyir burada çizilir.',w/2,h/2-17,w-16);return;
+    }
     const now = elapsed*1000, minT = Math.max(trace[0].t,now - 20000);
     const pitches=trace.map(p=>p.absCents).filter(x=>x!=null);
     if(!pitches.length)return;
@@ -1956,6 +4951,7 @@
       if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
     }
     ctx.stroke();
+    chartMarks38(ctx,w,h,left,minT,now,yFor);
   }
 
   // Fixed reference, independent of classification. Keep octave identity before folding.
@@ -2094,7 +5090,7 @@
     const geom=twinLayout(w,h),{compact,left,right,bar,dy,y}=geom;
     const data=lessonId<0?null:lessonData(lessonId);
     const targets=targetRows(data), total=counts.reduce((s,n)=>s+n,0);
-    updateStats36(oct,time,total,selected,data);
+    updateStats36(oct,time,total,selected,data);direction38(oct,time);
     const noteMode=noteMode36(), liveDot=noteMode&&time===null?pendingDot36(oct):null;
     const amount=noteMode?countsAt(oct,time,noteDots36).counts.reduce((s,n)=>s+n,0)+(liveDot?1:0):total;
     const scaleText=amount+(noteMode?' nota':' ölçüm')+' · '+number36(total*.04,2)+' sn';
@@ -2156,19 +5152,26 @@
     }
     drawScatter(ctx,w,h,geom,oct,time,noteMode?noteDots36:dots);
     if(liveDot)paintPending36(ctx,geom,liveDot);
+    if(sounding38){
+      const c=sounding38.c,k=locateFret(c).k,cy=y(fretPosition(c,k)),x=right+bar/2;
+      line(right,cy,right+bar,cy,'#ffe1a4',2);
+      circle(x,cy,13,'#ffc66d58');circle(x,cy,8,'#fff');circle(x,cy,5,'#ffc66d');
+    }
     const name=el('neckReadout'),at=selected>=0?fretInfo[ref][selected]:null;
     const delta=active>=0?Math.round(mod(last.c-5500-frets[active]+600,1200)-600):0;
     const msg=at?(inspected<0?'Son ses · '+dual(last.c)+' · Çizgiye göre '+(delta>0?'+':'')+delta+'¢':'Sabit çizgi · '+at.name+' · '+at.western+' · '+Math.round(at.offset)+'¢'):
       (oct>0&&!total?'Bu aralıkta ses yok.':'Solda bir perde seç veya sağdaki sesi dinle.');
-    if(name.textContent!==msg)name.textContent=msg;
+    const read=sounding38?el('read38').textContent:msg;
+    if(name.textContent!==read)name.textContent=read;
   }
   function animateNeck(){
     cancelAnimationFrame(playFrame);
     let prev=-1;
     function tick(){
       if(ui.audioPlayer.paused||!frames.length){paintNeck();return;}
+      if(audioEnd38!=null && ui.audioPlayer.currentTime>=audioEnd38){audioEnd38=null;ui.audioPlayer.pause();return;}
       const step=Math.floor(ui.audioPlayer.currentTime*25);
-      if(step!==prev){paintNeck();prev=step;}
+      if(step!==prev){paintNeck();playhead38();prev=step;}
       playFrame=requestAnimationFrame(tick);
     }
     tick();
@@ -2312,9 +5315,16 @@
 
   configure37();
   ui.micButton.addEventListener("click", startMicrophone);
-  sort37.forEach(i=>el('demo').add(new Option(MAKAMS[i].name,i)));
+  for(const [title,code] of [['Seyir alıştırmaları','s'],['Kısa örnekler','']]){
+    const group=document.createElement('optgroup');group.label=title;
+    sort37.forEach(i=>group.appendChild(new Option(MAKAMS[i].name,code+i)));
+    el('demo').appendChild(group);
+  }
   el('demo').onchange=e=>{
     if(!e.target.value)return;
+    if(e.target.value.startsWith('s')){
+      const i=+e.target.value.slice(1);e.target.value='';launch38(i);return;
+    }
     chooseLesson(+e.target.value);
     const file=example(MAKAMS[+e.target.value]);
     e.target.value='';openFile(file);
@@ -2330,18 +5340,19 @@
   }
   el('all').onclick=()=>{el('from').value=0;el('to').value=el('to').max;selectClip();};
   el('play').onclick=async()=>{
-    preview=true;ui.audioPlayer.currentTime=range().start;
+    audioEnd38=null;preview=true;ui.audioPlayer.currentTime=range().start;
     try{await ui.audioPlayer.play();}catch{preview=false;setStatus('Oynatılamadı','error');}
   };
   ui.audioPlayer.ontimeupdate=()=>{
+    if(audioEnd38!=null&&ui.audioPlayer.currentTime>=audioEnd38){audioEnd38=null;ui.audioPlayer.pause()}
     if(preview && ui.audioPlayer.currentTime>=range().end){ui.audioPlayer.pause();preview=false;}
   };
-  ui.audioPlayer.onpause=()=>{preview=false;};
+  ui.audioPlayer.onpause=()=>{audioEnd38=null;preview=false;};
 
   ui.fileInput.addEventListener("change", e => {const f=e.target.files[0];if(f)chooseLesson(-1);e.target.value="";openFile(f);});
   ui.resetButton.addEventListener("click", () => {stopAudio();chooseLesson(-1);resetAnalysis();setStatus("Hazır");});
   document.getElementById("finishButton").addEventListener("click",()=>{stopAudio();finishAnalysis();setStatus("Cümle tamamlandı");});
-  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:3.7,...export36(),selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence,applied})=>({name,score,tonic,fit,profile:names37[applied],rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:3.8,...export36(),selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence,applied})=>({name,score,tonic,fit,profile:names37[applied],rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   ui.a4Input.addEventListener('change',()=>{
     ui.a4Input.value=String(Math.max(415,Math.min(466,Number(ui.a4Input.value)||440)));
     stopAudio();populatePresets36();resetAnalysis();setStatus('Akort değişti. Yeni bir analiz başlat.');});
@@ -2353,12 +5364,13 @@
   window.addEventListener("beforeunload",()=>{stopAudio();if(fileObjectUrl)URL.revokeObjectURL(fileObjectUrl);});
 
   // Expose pure numerical functions only for reproducible local tests.
-  if(window.__MAKAM_TEST__)window.__core={detectPitchYin,profileScore,MAKAMS,FEATURES,variants};
+  if(window.__MAKAM_TEST__)window.__core={detectPitchYin,profileScore,MAKAMS,FEATURES,variants,enrich38,catalog38,interpret38,exercise38,phraseBreaks38};
   initNeck();
   initLesson();
   initUI();
   initTune36();
   initProfiles37();
+  init38();
 })();
 </script>
 </body>
