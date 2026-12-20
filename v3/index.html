@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0a1020" />
-  <title>MaqamID 3.8 · Makam analizi</title>
+  <title>MaqamID 3.9 · Makam analizi</title>
   <style>
     :root {
       color-scheme: dark;
@@ -403,6 +403,12 @@ button.event38:hover{background:#1a3048}
     #direction38 table td{padding-right:0;white-space:normal}
     #direction38 table{font-variant-numeric:tabular-nums;line-height:1.55}
 
+#long39{margin:14px 0;padding:13px 14px;background:#0b1b30;border:1px solid #70e1c840;border-radius:12px}
+#long39 label{font-weight:700;color:#8ce8d7}
+#status39,#long39 details{color:#b6c8e2;font-size:13px;line-height:1.5;margin-top:8px}
+#contrast39{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;line-height:1.5;font-size:13px;border-top:1px solid #ffffff16;margin-top:9px;padding-top:9px}
+#contrast39 b:nth-of-type(2),#now39{color:#84ead6;font-weight:700}
+#old39,#now39{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -410,7 +416,7 @@ button.event38:hover{background:#1a3048}
     <header>
       <div>
         <div class="eyebrow">Mikrotonal ezgi analizi</div>
-        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">3.8</span></h1>
+        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">3.9</span></h1>
         <p class="subtitle">Bir kayıt aç veya mikrofonla dinlet. 45 makamın seyirlerini karşılaştır, kalışları incele ve cümleleri tanbur sapında dinle.</p>
       </div>
       <div class="privacy">Sesin cihazında kalır</div>
@@ -489,6 +495,16 @@ button.event38:hover{background:#1a3048}
 
         <article class="panel" id="analysis38">
           <div class="row head38"><h2>Seyir analizi</h2><label class="check38"><input id="weight38" type="checkbox" checked> Sıralamaya kat</label></div>
+          <div id="long39">
+            <label class="check38"><input type="checkbox" id="enable39" checked> Uzun icra kalibrasyonu</label>
+            <div id="status39">Kayıt tamamlandığında devreye girer.</div>
+            <div id="contrast39" hidden><b>3.8</b><span id="old39"></span><b>3.9</b><span id="now39"></span></div>
+            <details><summary>Hangi kayıtlarda kullanılır?</summary>
+              <p>Murat Aydemir’in makam kılavuzundaki 43 taksimden öğrenilen ortak ağırlıklar, her makamın olası karar seslerini 10 sentlik adımlarla tarar. Giriş ve kapanış bölgelerini, güçlü ve karar çevresini, kullanılan ses alanını ve ders cümlelerindeki perdeleri birlikte değerlendirir. Sondaki uzun ve pest seslerin etkisini sınırlar.</p>
+              <p>Kalibrasyon için en az 24 saniyeye yayılan 40 belirgin nota, otomatik karar, MaqamID · İcra profili, seyir puanı ve son perde ayarı gerekir. Canlı dinlemede “Cümleyi bitir” ile çalışır. Kısa kayıtlarda önceki yöntem korunur. Bu seçeneği kapatarak aynı kayıt üzerinde 3.8 sonucunu görebilirsin.</p>
+              <p>Yalnızca sıralama ve yorum değişir. Ham ölçümler aynı kalır. Uzman işaretleri ve ses dosyaları uygulamaya eklenmedi. Çeşni ve kalış eşleşmeleri yaklaşık yorumlardır.</p>
+            </details>
+          </div>
           <div id="empty38">
             <p class="copy38">Bir örnekle başla. Uygulama cümlelerin hangi perdelerde durduğunu ve hangi sırayla ilerlediğini inceler.</p>
             <div class="row" id="quick38"><button type="button" class="btn" data-m="Bayatî">Bayatî</button><button type="button" class="btn" data-m="İsfahan">İsfahan</button><button type="button" class="btn" data-m="Muhayyer">Muhayyer</button><button type="button" class="btn" data-m="Hicaz">Hicaz</button></div>
@@ -502,10 +518,10 @@ button.event38:hover{background:#1a3048}
             <div id="family38" hidden></div>
             <div class="row head38"><span class="note38" id="hint38"></span><button class="btn" id="go38" type="button">Seyri çalış ↓</button></div>
           </div>
-          <details id="about38"><summary>Seyir puanı nasıl hesaplanıyor?</summary>
+          <details id="about38"><summary>Seyir ipuçları nasıl okunur?</summary>
             <p>Kayıttaki uzun sesler ve aralardaki sessizlikler, olası cümle sonlarını işaretler. Uygulama yaklaşan sesleri, kalış perdesini ve kalışların sırasını her makam için bir örnek seyirle karşılaştırır. Bazı makamlarda karakteristik sıçramalar ve perde değişimleri de hesaba katılır.</p>
             <p>Bir cümle atlanabilir veya farklı biçimde çalınabilir. Çeşni etiketleri, kalışa yakın aralıkların benzerliğinden çıkarılan ipuçlarıdır. Tek başına geçkiyi kanıtlamaz. Son kararın değerlendirilmesi için cümleyi bitir ve son perde ayarını açık tut.</p>
-            <p>“Sıralamaya kat” seçeneğini kapatarak aynı kaydı 3.7 puanlamasıyla karşılaştırabilirsin. Yüzdeler adayların göreli payıdır. Seyir eşleşmeleri doğruluk yüzdesi vermez.</p>
+            <p>Kalibrasyon etkinse cümle eşleşmeleri açıklama amaçlıdır. “Sıralamaya kat” seçeneğini kapatarak aynı kaydı 3.7 puanlamasıyla karşılaştırabilirsin. Yüzdeler adayların göreli payıdır. Seyir eşleşmeleri doğruluk yüzdesi vermez.</p>
             <p>43 makamın seyir bilgisi için Murat Aydemir’in <i>Turkish Music Makam Guide</i> kitabından yararlanıldı. Irak ve Dügâh çalışmaları MaqamID ders dizilerine dayanır. Ses örnekleri tarayıcıda üretilir.</p>
           </details>
         </article>
@@ -1155,8 +1171,10 @@ button.event38:hover{background:#1a3048}
       targetHz:r.targetIndex<0?null:midiToFrequency((5500+(ref-3)*1200+frets[k]+r.medianCents-r.targetDelta)/100)
     }));
     return {
+      calibration39:{requested:el('enable39').checked,applied:!!compare39,comparison:compare39,
+        top:currentRanking.slice(0,3).map(r=>({name:r.name,...r.cal39})),featureGroups:['scale','openingClosing','tonicDominant','register']},
       seyirAnalysis:{enabled:useSeyir38,clock:'sourceSeconds',top:currentRanking.slice(0,3).map(r=>({
-        name:r.name,sourcePages:books38[r.name].p,profileScore:r.rawScore,seyirBonus:useSeyir38?r.seyir.points:0,
+        name:r.name,sourcePages:books38[r.name].p,profileScore:r.rawScore,seyirBonus:useSeyir38&&!r.cal39?r.seyir.points:0,
         evidence:r.seyir.cues,phrases:r.seyir.marks,matchedStages:r.seyir.links}))},
       intonationByArrival:directionData38(Number(el('reg').value)||-1),
       recognition:{candidateCount:coreOnly37?8:45,profile:names37[model37],
@@ -4209,6 +4227,7 @@ button.event38:hover{background:#1a3048}
     return marks;
   }
   function register38(row,notes,finished){
+    if(row.cal39)return row.cal39.base;
     if(ui.tonicMode.value==='manual')return +ui.manualTonic.value*100;
     const anchor=finished&&circularDistance(notes.at(-1).c,row.tonic)<90?notes.at(-1).c:
       (notes._stats?.med??median(notes.map(x=>x.c)))-Math.min(980,Math.max(330,FEATURES[row.name].start*.75));
@@ -4498,7 +4517,7 @@ button.event38:hover{background:#1a3048}
     el('out38').hidden=!first;
     el('link38').textContent=first?'Seyir analizine git ↘':'Seyir alıştırmalarını keşfet ↘';
     lines38=[];
-    if(!first){focus38='';el('time38').replaceChildren();return}
+    if(!first){compare39=null;status39('Bir kayıt aç veya mikrofonla bir cümle tamamla.');focus38='';el('time38').replaceChildren();return}
     const top=currentRanking.slice(0,3),pick=top.find(x=>x.name===focus38)||first;
     if(pick===first&&focus38!==pick.name)focus38='';
     const v=pick.seyir,b=catalog38[v.key];
@@ -4511,7 +4530,7 @@ button.event38:hover{background:#1a3048}
       options.appendChild(btn);
     }
     const sorted=currentRanking.slice().sort((a,b)=>b.rawScore-a.rawScore);
-    const before=sorted.indexOf(pick)+1,after=top.indexOf(pick)+1;
+    const before=pick.cal39?.priorRank??(sorted.indexOf(pick)+1),after=top.indexOf(pick)+1;
     const impact=!useSeyir38?'Seyir puanı kapalı':before===after?'Sırası değişmedi':before+'. sıradan '+after+'. sıraya geldi';
     el('result38').textContent=v.links.length+' / '+b.parts.length+' cümle benziyor · '+impact;
     const cues=el('cue38');cues.replaceChildren();
@@ -4554,6 +4573,7 @@ button.event38:hover{background:#1a3048}
   function init38(){
     ui.traceCanvas.onclick=selectMark38;
     ui.audioPlayer.addEventListener('pause',playhead38);
+    el('enable39').onchange=()=>{focus38='';classify()};
     el('weight38').onchange=e=>{useSeyir38=e.target.checked;focus38='';classify()};
     el('play38').onclick=()=>playStudy38();
     el('stop38').onclick=stopLesson;
@@ -4705,6 +4725,147 @@ button.event38:hover{background:#1a3048}
     if(cache.content!==content){cache.body.innerHTML=content;cache.content=content}
   }
 
+  // MaqamID 3.9. Candidate scoring is relative to a free tonic, in 10-cent steps.
+  // No absolute key, track ID, file name, or per-recording template is used.
+  const bins39=120, wrap39=x=>(x%120+120)%120;
+  function context39(notes){
+    const order=notes.map(e=>e.c).sort((a,b)=>a-b), mid=order[Math.floor(order.length*.5)];
+    const begin=notes[0].t, span=Math.max(1,notes.at(-1).t+notes.at(-1).duration-begin);
+    const seq=notes.map((e,j)=>{
+      const r=(e.t-begin)/span,w=Math.min(.55,e.duration)**.58;
+      const k=Math.round(e.c/10),jump=Math.min(Math.abs(e.c-(notes[j-1]?.c??e.c)),Math.abs(e.c-(notes[j+1]?.c??e.c)));
+      const atten=(e.c<mid-1120?.12:e.c>mid+1450?.27:1)*(jump>930?.48:1);
+      const gap=(notes[j+1]?.t??e.t+e.duration+.4)-e.t-e.duration;
+      return {v:e.c,k,w:w*atten,r,d:e.duration,t:e.t,gap,atten};
+    });
+    const hist=Array.from({length:7},()=>new Float64Array(120));
+    let start=0,ma=0,lo=0;
+    for(const [j,x] of seq.entries()){
+      const {w,d,r,k,v,gap}=x;
+      const s=Math.exp(-r*10),f=Math.exp(-(1-r)*10);
+      const ws=[w,w*s,w*f,w*(Math.min(.9,d)+Math.min(.55,Math.max(0,gap)))**2,
+         w*Math.exp(-r*35),w*Math.exp(-(1-r)*31),Math.min(1,d)];
+      for(let b=0;b<hist.length;b++)hist[b][wrap39(k)]+=ws[b];
+      start+=w*v*s;ma+=w*s;
+    }
+    const smooth=(h,sd)=>{
+      const max=Math.ceil(sd*3),w=h.reduce((a,b)=>a+b,0)||1,a=new Float64Array(120);
+      for(let j=-max;j<=max;j++){
+        const f=Math.exp(-.5*(j/sd)**2)/w;
+        for(let k=0;k<120;k++)a[wrap39(k+j)]+=h[k]*f;
+      }
+      return a;
+    };
+    const a=hist.map(h=>smooth(h,2.85));
+    a.push(smooth(hist[0],1.65),smooth(hist[0],4.6));
+    const all=seq.filter(x=>x.atten>.45).map(x=>x.v).sort((a,b)=>a-b);
+    const q=z=>all[Math.floor(all.length*z)]??mid;
+    const reg=new Float64Array(650);
+    for(const x of seq)for(let k=-10;k<=10;k++){
+      const j=x.k+k-220;
+      if(j>=0&&j<reg.length)reg[j]+=x.w*Math.exp(-.5*(k/3)**2);
+    }
+    const sum=seq.reduce((a,x)=>a+x.w,0)||1;
+    return {a,med:q(.5),min:q(.05),max:q(.95),avg:start/ma,reg:cent=>(reg[Math.round(cent/10)-220]||0)/sum};
+  }
+  function template39(i){
+    const b=catalog38[i],d=lessons[i],base=b.root,cv=k=>Math.round((k-base)*12e1/53),arr=ks=>ks.map(cv);
+    const scale=arr(d[1]).filter(x=>x<120);
+    const uniq=a=>[...new Set(a)];
+    const whole=b.parts.flatMap(x=>x.path),p=arr(whole);
+    const theory=arr(d[1]);
+    const degree=k=>theory[k]||0;
+    const segments=[b.parts[0],b.parts.at(-1)].map(x=>uniq(arr(x.path)));
+    const all=uniq(p),targets=arr(b.parts.slice(0,-1).map(part=>part.end));
+    const main=degree(d[2]),start=arr(b.parts[0].path);
+    const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+    return {scale,all,segments,targets,main,mean:mean(p)*10,top:Math.max(...p)*10,bottom:Math.min(...p)*10,start:mean(start)*10,first:FEATURES[MAKAMS[i].name].start,core:uniq(scale.concat(all)),swing:uniq([0,main,...targets])};
+  }
+  const targets39=MAKAMS.map((_,i)=>template39(i));
+  function features39(q,t,ton){
+    const {a,reg}=q,{scale,all,segments,targets,main,core,swing}=t;
+    const base=ton*10+1200*Math.round((q.med-t.mean-ton*10)/1200);
+    const h=(j,x)=>a[j][wrap39(ton+x)];
+    const sum=(j,ks)=>{let s=0;for(const k of ks)s+=h(j,k);return s/Math.pow(ks.length,.63)};
+    const regFit=ks=>{let s=0;for(const k of ks)s+=reg(base+k*10);return s/Math.pow(ks.length,.63)};
+    const close=(v,sd)=>Math.exp(-.5*(v/sd)**2);
+    const tune=(ks)=>ks.reduce((s,k)=>s+Math.min(.065,h(0,k)),0)/Math.sqrt(ks.length);
+    return [
+      sum(0,scale),sum(7,scale),sum(8,scale),sum(0,all),tune(scale),tune(all),
+      sum(1,segments[0]),sum(2,segments[1]),sum(4,segments[0]),sum(5,segments[1]),
+      h(0,0),h(2,0),h(5,0),h(6,0),h(0,main),h(3,main),sum(3,targets),
+      regFit(all),regFit(swing),reg(base+main*10),reg(base),
+      close(q.avg-base-t.start,310)*.22,close(q.avg-base-t.first,320)*.22,
+      close(q.max-base-t.top,300)*.22,close(q.min-base-t.bottom,250)*.22,
+      close(q.med-base-t.mean,250)*.22,sum(6,core)
+    ];
+  }
+  // One shared vector calibrated on whole taksims. No recordings in this file.
+  const coef39=[0.0, 0.0, 16.610674, 0.0, 29.788155, 29.464083, 10.813903, 0.508718, 0.0, 0.0, 0.0, 3.530956, 0.0, 0.0, 0.731463, 0.0, 0.0, 12.096479, 25.807963, 5.839176, 0.255846, 4.884083, 3.794951, 3.547786, 5.299479, 5.887618, 0.0];
+  let compare39=null;
+  function localColor39(p,m,b,notes){
+    // Include the approach just before a break in the plucked sound. Only
+    // change the local colour estimate, never the observed event or frequency.
+    let a=m.j;
+    while(a>0 && a>m.j-9 && m.at-notes[a-1].t<3.25 &&
+      notes[a].t-notes[a-1].t-notes[a-1].duration<.62)a--;
+    return flavor38(p,m,b)||flavor38(p,{...m,a},b);
+  }
+  function apply39(ranking,notes,norm){
+    compare39=null;
+    let reason='';
+    if(!el('enable39').checked)reason='Uzun icra ayarı kapalı.';
+    else if(!useSeyir38)reason='Seyir puanı kapalı.';
+    else if(model37!=='practical')reason='MaqamID · İcra profilini seç.';
+    else if(ui.tonicMode.value==='manual')reason='Otomatik karar seçimini aç.';
+    else if(!el('cadence').checked)reason='Son perde ağırlığını aç.';
+    else if(!complete)reason='Analiz sürüyor. Sonuç için cümleyi bitir.';
+    else if(notes.length<40 || notes.at(-1).t+notes.at(-1).duration-notes[0].t<24)reason='En az 24 saniye ve 40 belirgin nota gerekiyor.';
+    if(reason){status39(reason);return}
+    const q=context39(notes),marks=phraseBreaks38(notes,true);
+    const prev=ranking.map(x=>x.name);
+    for(const [ix,row] of ranking.entries()){
+      const i=row.seyir.key,t=targets39[i];
+      let high=-Infinity,best=0,values=null;
+      for(let k=0;k<120;k++){
+        const v=features39(q,t,k);
+        let s=0;
+        for(let l=0;l<coef39.length;l++)s+=coef39[l]*v[l];
+        if(s>high){high=s;best=k*10;values=v}
+      }
+      const origin=best+1200*Math.round((q.med-t.mean-best)/1200);
+      const f=profileScore(norm,MAKAMS[i],best,notes,true);
+      const terms=values.map((x,k)=>x*coef39[k]);
+      const group=(u,z)=>terms.slice(u,z).reduce((a,b)=>a+b,0);
+      row.cal39={base:origin,priorRank:ix+1,score38:row.score,tonic38:row.tonic,
+          support:[group(0,6)+terms[26],group(6,10)+group(21,23),group(10,17),group(17,21)+group(23,26)]};
+      Object.assign(row,f,{tonic:best,score:high*.0375});
+    }
+    ranking.sort((a,b)=>b.score-a.score);
+    for(const row of ranking.slice(0,3)){
+      const i=row.seyir.key,b=catalog38[i];
+      const ev=row.seyir=interpret38(row,i,notes,marks,true);
+      const p=notes.map(x=>(x.c-ev.base)/koma38+b.root);
+      ev.marks=marks.map((m,h)=>{
+        const link=ev.links.find(l=>l.h===h);
+        return {...m,note:written38(p[m.j]),western:midiToName(notes[m.j].c/100),
+          color:localColor39(p,m,b,notes),stage:link?b.parts[link.stage].title:null};
+      });
+    }
+    compare39={old:prev.slice(0,3),now:ranking.slice(0,3).map(x=>x.name)};
+    status39('');
+  }
+  function status39(reason){
+    const applied=!!compare39;
+    const box=el('status39');
+    box.textContent=applied?'3.9 · Kalibre edilmiş ağırlıklar etkin':reason;
+    el('contrast39').hidden=!applied;
+    if(applied){
+      el('old39').textContent=compare39.old.join(' · ');
+      el('now39').textContent=compare39.now.join(' · ');
+    }
+  }
+
   function classify(){
     adapt37();
     const total=histogram.reduce((a,b)=>a+b,0);
@@ -4718,6 +4879,7 @@ button.event38:hover{background:#1a3048}
       return {...m,...best};
     }).sort((a,b)=>b.score-a.score);
     enrich38(ranking,notes,complete && el("cadence").checked);
+    apply39(ranking,notes,norm);
     const temp=.075, weights=ranking.map(x=>Math.exp((x.score-ranking[0].score)/temp)),sum=weights.reduce((a,b)=>a+b,0);
     ranking.forEach((x,i)=>x.confidence=weights[i]/sum);currentRanking=ranking;estimatedTonic=ranking[0].tonic;
     compare(ranking);updateClassificationUI(ranking);showMatches38();if(!usingMicrophone)drawTrace();drawHistogram();
@@ -4813,7 +4975,7 @@ button.event38:hover{background:#1a3048}
 
   function updateClassificationUI(ranking) {
     const best = ranking[0];
-    detected36=tonicHeight(best.tonic);
+    detected36=best.cal39?.base??tonicHeight(best.tonic);
     showLesson(el('lessonPick').value==='-1'?MAKAMS.findIndex(m=>m.name===best.name):lessonId);
     const second = ranking[1];
     const durationReliability = Math.min(1, voicedSeconds / 25);
@@ -5352,7 +5514,7 @@ button.event38:hover{background:#1a3048}
   ui.fileInput.addEventListener("change", e => {const f=e.target.files[0];if(f)chooseLesson(-1);e.target.value="";openFile(f);});
   ui.resetButton.addEventListener("click", () => {stopAudio();chooseLesson(-1);resetAnalysis();setStatus("Hazır");});
   document.getElementById("finishButton").addEventListener("click",()=>{stopAudio();finishAnalysis();setStatus("Cümle tamamlandı");});
-  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:3.8,...export36(),selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence,applied})=>({name,score,tonic,fit,profile:names37[applied],rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:3.9,...export36(),selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence,applied})=>({name,score,tonic,fit,profile:names37[applied],rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   ui.a4Input.addEventListener('change',()=>{
     ui.a4Input.value=String(Math.max(415,Math.min(466,Number(ui.a4Input.value)||440)));
     stopAudio();populatePresets36();resetAnalysis();setStatus('Akort değişti. Yeni bir analiz başlat.');});
@@ -5371,6 +5533,7 @@ button.event38:hover{background:#1a3048}
   initTune36();
   initProfiles37();
   init38();
+  status39("Tamamlanmış kayıtlar için en az 24 saniye ve 40 belirgin nota.");
 })();
 </script>
 </body>
