@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0a1020" />
-  <title>MaqamID 4.5 · Makam analizi</title>
+  <title>MaqamID 4.6 · Makam analizi</title>
   <style>
     :root {
       color-scheme: dark;
@@ -451,6 +451,18 @@ button.event38:hover{background:#1a3048}
     .scales43 span{font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
     .scales43 span:after{display:block;content:"";height:4px;background:linear-gradient(90deg,var(--accent) var(--e43),#8ca8a530 var(--e43));border-radius:5px;margin:5px 0 7px}
     @media(max-width:420px){#live43{padding:10px}.scales43{gap:5px}.scales43 span{font-size:11px}}
+      #control46{margin:15px 0 8px;flex-wrap:wrap;gap:5px}
+    #timeline46{margin:0 0 16px;padding:14px;border:1px solid #35495d;border-radius:14px;background:#0b1423}
+    #timeline46 b{font-size:15px}#caption46{line-height:1.55;margin:5px 0}#timeline46 p{line-height:1.5;margin:10px 0 0}
+    #bar46{display:flex;gap:2px;border-radius:4px;overflow:hidden;height:8px;margin:12px 0}
+    #rows46{overflow:auto;max-height:290px}
+    .segment46{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;width:100%;border:0;border-left:3px solid var(--tint46);border-radius:0 7px 7px 0;margin:4px 0;text-align:left;background:#182338;padding:10px;color:#eef4ff;min-height:44px}
+    button.segment46:hover,button.segment46:focus-visible{background:#20344a}
+    .segment46 strong{grid-column:1;grid-row:1;color:var(--tint46);font:600 14px system-ui;overflow-wrap:anywhere}
+    .segment46 span{font:12px system-ui;font-variant-numeric:tabular-nums;grid-column:1;grid-row:2}
+    .segment46 small{font:12px system-ui;color:#c9d6e9;grid-column:2;grid-row:1/3}
+    .segment46 .alt46{grid-column:1/-1;grid-row:3;color:#b9cbe1}
+    @media(max-width:420px){.segment46 .alt46{grid-row:4}#timeline46{padding:10px}.segment46 small{grid-column:1;grid-row:3}}
   </style>
 </head>
 <body>
@@ -458,7 +470,7 @@ button.event38:hover{background:#1a3048}
     <header>
       <div>
         <div class="eyebrow">Mikrotonal ezgi analizi</div>
-        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">4.5</span></h1>
+        <h1>MaqamID <span style="font-size:.42em;color:var(--accent);letter-spacing:0">4.6</span></h1>
         <p class="subtitle">Bir kayıt aç veya mikrofonla dinlet. 45 makamın seyirlerini karşılaştır, kalışları incele ve cümleleri tanbur sapında dinle.</p>
       </div>
       <div class="privacy">Sesin cihazında kalır</div>
@@ -610,6 +622,17 @@ button.event38:hover{background:#1a3048}
               <p>Yalnızca sıralama ve yorum değişir. Ham ölçümler aynı kalır. Uzman işaretleri ve ses dosyaları uygulamaya eklenmedi. Çeşni ve kalış eşleşmeleri yaklaşık yorumlardır.</p>
             </details>
           </div>
+          <div class="row head38" id="control46">
+            <label class="check38"><input type="checkbox" id="enable46" checked> Olası geçkileri göster</label>
+            <small class="small">Deneysel · 4.6</small>
+          </div>
+          <section id="timeline46" aria-label="Olası geçkiler" hidden>
+            <div class="row"><b id="count46"></b></div>
+            <div class="small" id="caption46"></div>
+            <div aria-hidden="true" id="bar46"></div>
+            <div id="rows46"></div>
+            <p class="small">Bölüm adları ve sınırlar tahminidir. Kısa geçkiler atlanabilir. Çeşni veya icracı değişimi de uyarı oluşturabilir.</p>
+          </section>
           <div id="empty38">
             <p class="copy38">Bir örnekle başla. Uygulama cümlelerin hangi perdelerde durduğunu ve hangi sırayla ilerlediğini inceler.</p>
             <div class="row" id="quick38"><button type="button" class="btn" data-m="Bayatî">Bayatî</button><button type="button" class="btn" data-m="İsfahan">İsfahan</button><button type="button" class="btn" data-m="Muhayyer">Muhayyer</button><button type="button" class="btn" data-m="Hicaz">Hicaz</button></div>
@@ -624,6 +647,8 @@ button.event38:hover{background:#1a3048}
             <div class="row head38"><span class="note38" id="hint38"></span><button class="btn" id="go38" type="button">Seyri çalış ↓</button></div>
           </div>
           <details id="about38"><summary>Seyir ipuçları nasıl okunur?</summary>
+            <p><b>Olası geçkiler</b> · En az 28 saniyeye yayılan ve seyir karşılaştırması etkin olan tamamlanmış kayıtlarda iki saniye aralıkla çevredeki perde dağılımlarına bakılır. İki bölümün yerel adayları farklıysa yaklaşık değişim zamanı gösterilir. Kısa geçkiler atlanabilir. Bölüm tahminleri ana makamın sırasını değiştirmez. Zamanlar özgün kayda aittir.</p>
+            <p>Bu deneysel özellik, aynı ahenge taşınan icra kesitleriyle geliştirildi. Gerçek geçkiler için bağımsız uzman doğrulaması henüz yoktur.</p>
             <p>Kayıttaki uzun sesler ve aralardaki sessizlikler, olası cümle sonlarını işaretler. Uygulama yaklaşan sesleri, kalış perdesini ve kalışların sırasını her makam için bir örnek seyirle karşılaştırır. Bazı makamlarda karakteristik sıçramalar ve perde değişimleri de hesaba katılır.</p>
             <p>Bir cümle atlanabilir veya farklı biçimde çalınabilir. Çeşni etiketleri, kalışa yakın aralıkların benzerliğinden çıkarılan ipuçlarıdır. Tek başına geçkiyi kanıtlamaz. Son kararın değerlendirilmesi için cümleyi bitir ve son perde ayarını açık tut.</p>
             <p>Kalibrasyon etkinse cümle eşleşmeleri açıklama amaçlıdır. “Sıralamaya kat” seçeneğini kapatarak aynı kaydı 3.7 puanlamasıyla karşılaştırabilirsin. Yüzdeler adayların göreli payıdır. Seyir eşleşmeleri doğruluk yüzdesi vermez.</p>
@@ -1276,6 +1301,7 @@ button.event38:hover{background:#1a3048}
       targetHz:r.targetIndex<0?null:midiToFrequency((5500+(ref-3)*1200+frets[k]+r.medianCents-r.targetDelta)/100)
     }));
     return {
+      passage46:{requested:el('enable46').checked,analysis:timeline46},
       intonation45:{requested:el('enable45').checked,applied:!!compare44?.groups.some(g=>g.micro),divisions:53},
       contrast44:{requested:el('enable44').checked,applied:!!compare44,analysis:compare44},
       live43:{requested:el('enable43').checked,applied:!!compare43,analysis:compare43},
@@ -5227,7 +5253,7 @@ button.event38:hover{background:#1a3048}
     const sel=el('preset40');
     ahenks36.forEach(([name,step],j)=>sel.add(new Option(name,String(j))));
     const redraw=()=>{focus38='';controls40();classify()};
-    el('enable45').onchange=el('enable44').onchange=el('enable43').onchange=el('enable42').onchange=el('enable41').onchange=el('enable40').onchange=el('mode40').onchange=redraw;
+    el('enable46').onchange=el('enable45').onchange=el('enable44').onchange=el('enable43').onchange=el('enable42').onchange=el('enable41').onchange=el('enable40').onchange=el('mode40').onchange=redraw;
     el('hz40').oninput=()=>{sel.value='custom'};
     el('hz40').onchange=redraw;
     sel.onchange=()=>{
@@ -5627,6 +5653,108 @@ button.event38:hover{background:#1a3048}
       lastTick43=elapsed;newNotes43=0;classify();
     }
   }
+  function divergence46(left,right){
+    const a=hist43(left),b=hist43(right);
+    let sx=0,sy=0,xy=0,cos=0,rare=0,hit=0;
+    for(let i=0;i<120;i++){
+      sx+=a[i];sy+=b[i];xy+=Math.sqrt(a[i]*b[i]);cos+=a[i]*b[i];
+      if(a[i]<.008)rare+=b[i];
+      if(b[i]<.008)rare+=a[i];
+      hit+=Math.min(a[i],b[i]);
+    }
+    return [1-xy/Math.sqrt(sx*sy),1-cos,rare/(sx+sy),1-2*hit/(sx+sy)];
+  }
+  function evidence46(l,r){
+    const x=l.slice(-22),y=r.slice(0,22),z=l.slice(0,22),v=r.slice(-22);
+    const f=[...divergence46(l,r),...divergence46(x,y),...divergence46(z,v),
+             ...divergence46(l.slice(-10),r.slice(0,10))];
+    const left=divergence46(z,x),right=divergence46(y,v);
+    for(let j=0;j<left.length;j++)f.push(.5*(left[j]+right[j]));
+    const a=median(x.map(e=>e.c)),b=median(y.map(e=>e.c));
+    f.push(Math.min(1200,Math.abs(a-b))/1200,
+      Math.min(1,Math.abs(Math.log(median(x.map(e=>e.duration))/median(y.map(e=>e.duration))))),
+      Math.min(1,Math.min(l.length,r.length)/70));
+    return f;
+  }
+  const weights46=[-10.334706556029776, 1.9639, 0.497156, 0.856008, 7.023918, -7.637129, 1.109606, 4.523626, 3.049496, -3.965057, -1.985409, 3.191306, 3.195483, -3.213451, 0.594917, 1.730364, 0.9783, -2.802727, 0.240312, -0.86261, 0.041257, 1.639225, 0.711483, 4.45669];
+  // Local comparison, using only observations within the selected time span.
+  // Hellinger distance tests persistent changes of the pitch vocabulary.
+  function boundaries46(notes,threshold=.44){
+    const lo=notes[0].t,hi=notes.at(-1).t+notes.at(-1).duration,points=[];
+    let j=0;
+    for(let t=lo+14;t<=hi-14;t+=2){
+      while(j<notes.length&&notes[j].t<t)j++;
+      const left=notes.slice(Math.max(0,j-125),j).filter(e=>e.t>=t-30);
+      const right=notes.slice(j,j+125).filter(e=>e.t<t+30);
+      if(left.length<18||right.length<18||distinct(left)<4||distinct(right)<4)continue;
+      if(t-left.at(-1).t>4||right[0].t-t>4)continue;
+      const z=evidence46(left,right).reduce((v,x,h)=>v+weights46[h+1]*x,weights46[0]);
+      const score=1/(1+Math.exp(-z));
+      points.push({j,t,score});
+    }
+    const found=[];
+    for(const p of points.sort((a,b)=>b.score-a.score)){
+      if(p.score<threshold)break;
+      if(found.some(x=>Math.abs(x.t-p.t)<22))continue;
+      found.push(p);
+    }
+    return found.sort((a,b)=>a.t-b.t);
+  }
+  let timeline46=null;
+  function regions46(notes,main,count){
+    const cuts=boundaries46(notes);
+    const first=notes[0].t,end=notes.at(-1).t+notes.at(-1).duration;
+    const sections=[],edges=[{t:first,j:0},...cuts,{t:end,j:notes.length}];
+    if(!cuts.length)return [{start:first,to:end,name:main,kind:'Ana makam'}];
+    for(let j=0;j<edges.length-1;j++){
+      const left=edges[j],right=edges[j+1];
+      const part=notes.slice(left.j,right.j);
+      const ctx=prepare40(context39(part));
+      if(!ctx)throw Error('Ahenk ayarı geçersiz');
+      const local=liveScore43(part,ctx,count).sort((a,b)=>b.score-a.score);
+      const winner=local[0],name=MAKAMS[winner.i].name,prev=sections.at(-1);
+      if(prev?.name===name){prev.to=right.t;continue}
+      sections.push({start:left.t,to:right.t,name,kind:j===0?'Giriş':
+        name===sections[0].name?'Olası dönüş':'Olası geçki',alternative:MAKAMS[local[1].i].name});
+    }
+    if(sections.length===1)return [{start:first,to:end,name:main,kind:'Ana makam'}];
+    return sections;
+  }
+  function render46(notes,ranking){
+    const wrap=el('timeline46'),rows=el('rows46'),bar=el('bar46');
+    timeline46=null;wrap.hidden=true;
+    rows.replaceChildren();bar.replaceChildren();
+    el('enable46').disabled=el('enable42').disabled||!el('enable42').checked||!el('enable39').checked;
+    if(!complete||!ranking[0]?.cal42||!el('enable46').checked||notes.at(-1).t-notes[0].t<28)return;
+    const main=ranking[0].name;
+    const sections=regions46(notes,main,ranking.length);
+    const n=sections.length-1;
+    timeline46={main,clock:'sourceSeconds',experimental:true,sections};
+    wrap.hidden=false;
+    el('count46').textContent=n?n+' olası değişim':'Belirgin değişim yok';
+    el('caption46').textContent='Ana tahmin · '+main+(frames.length?' · Bölümü dinlemek için satıra dokun.':' · Mikrofon sesi saklanmadı.');
+    const palette=['#5be2be','#f6bb6d','#91baf9','#ec93bf','#c5a2ff'];
+    const colors=new Map([[main,palette[0]]]);
+    for(const [j,seg] of sections.entries()){
+      if(!colors.has(seg.name))colors.set(seg.name,palette[colors.size%palette.length]);
+      const tone=colors.get(seg.name);
+      const tick=document.createElement('span');
+      tick.style.flex=String(seg.to-seg.start);tick.style.backgroundColor=tone;bar.appendChild(tick);
+      const line=document.createElement(frames.length?'button':'div');
+      line.className='segment46';line.style.setProperty('--tint46',tone);
+      if(frames.length){line.type='button';line.onclick=()=>jump38(seg)}
+      const title=document.createElement('strong'),time=document.createElement('span'),desc=document.createElement('small');
+      const timeText=timeLabel38(seg.start)+' – '+timeLabel38(seg.to);
+      title.textContent=(frames.length?'▶  ':'')+seg.name;
+      time.textContent=timeText;desc.textContent=seg.kind;
+      if(seg.alternative){
+        const alt=document.createElement('span');alt.className='alt46';alt.textContent='Diğer aday · '+seg.alternative;
+        line.appendChild(alt);
+      }
+      if(frames.length)line.setAttribute?.('aria-label',seg.name+' · '+timeText+' · '+seg.kind+' · Dinle');
+      line.append(title,time,desc);rows.appendChild(line);
+    }
+  }
   function classify(){
     adapt37();
     const total=histogram.reduce((a,b)=>a+b,0);
@@ -5647,6 +5775,7 @@ button.event38:hover{background:#1a3048}
       apply39(ranking,notes,norm);
     }
     display43();
+    render46(notes,ranking);
     const temp=.075, weights=ranking.map(x=>Math.exp((x.score-ranking[0].score)/temp)),sum=weights.reduce((a,b)=>a+b,0);
     ranking.forEach((x,i)=>x.confidence=weights[i]/sum);currentRanking=ranking;estimatedTonic=ranking[0].tonic;
     compare(ranking);updateClassificationUI(ranking);showMatches38();if(!usingMicrophone)drawTrace();drawHistogram();
@@ -5781,6 +5910,8 @@ button.event38:hover{background:#1a3048}
   }
 
   function updateEmptyRanking() {
+    timeline46=null;el('timeline46').hidden=true;
+    el('enable46').disabled=!['enable39','enable40','enable41','enable42'].every(id=>el(id).checked);
     compare43=compare44=null;display43();
     el('tonicTR').textContent=el('written36').textContent='';ui.tonicSub.textContent='Karar bekleniyor';
     currentRanking=[];estimatedTonic=null;detected36=null;showMatches38();
@@ -6284,7 +6415,7 @@ button.event38:hover{background:#1a3048}
   ui.fileInput.addEventListener("change", e => {const f=e.target.files[0];if(f)chooseLesson(-1);e.target.value="";openFile(f);});
   ui.resetButton.addEventListener("click", () => {stopAudio();chooseLesson(-1);resetAnalysis();setStatus("Hazır");});
   document.getElementById("finishButton").addEventListener("click",()=>{stopAudio();finishAnalysis();setStatus("Cümle tamamlandı");});
-  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:4.5,...export36(),selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence,applied})=>({name,score,tonic,fit,profile:names37[applied],rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  document.getElementById("exportButton").addEventListener("click",()=>{const payload={version:4.6,...export36(),selection:el("clip").hidden?null:range(),a4Hz:+ui.a4Input.value,cadenceWeighted:complete&&el("cadence").checked,voicedSeconds,complete,ranking:currentRanking.map(({name,score,tonic,fit,confidence,applied})=>({name,score,tonic,fit,profile:names37[applied],rankingShare:confidence})),notes:events,provisionalNote:pending.length?{c:median(pending.map(x=>x.c)),duration:pending.length*.04}:null};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='makam-analysis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   ui.a4Input.addEventListener('change',()=>{
     ui.a4Input.value=String(Math.max(415,Math.min(466,Number(ui.a4Input.value)||440)));
     stopAudio();populatePresets36();
